@@ -79,6 +79,8 @@ npm install
 npm start
 ```
 
+**L'uovo sul desktop:** `node crea-collegamento.cjs` (dentro `desktop/`, dopo `npm install`) disegna `kobi.ico` e crea sul desktop di Windows il collegamento «Kobi» con l'icona a uovo. Con un doppio clic l'uovo si schiude ed esce Kobi.
+
 Per le prove: `KOBI_APRI=/ddt/nuovo?caso=CASO-03` apre il gestionale dopo la schiusa; `KOBI_PROVA=1` preme anche Conferma; `KOBI_LOG=1` scrive il log.
 
 ## Il Guardiano nel gestionale
