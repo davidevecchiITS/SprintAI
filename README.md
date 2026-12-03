@@ -1,6 +1,6 @@
 # Gestionale Elettroforniture Lametine (CRM)
 
-Il CRM della demo di **Kobi** (AI Sprint, 3 dicembre 2026, squadra Fenice). Legge i dati di fantasia in `elettroforniture-lametine/dati/`. Kobi non è dentro il CRM: si aggancia dopo, dall'esterno, tramite i `name` e gli `id` qui sotto.
+Il CRM della demo di **Kobi** (AI Sprint, 3 dicembre 2026, squadra Fenice). Legge i dati di fantasia in `elettroforniture-lametine/dati/`. Kobi è fatto da Davide (`components/mascotte/`, `desktop/`). Nel CRM c'è solo `<KobiGuardiano />` in `app/layout.tsx`, che si attiva quando Kobi è acceso e si aggancia ai `name` e agli `id` qui sotto. Le pagine del CRM non dipendono da Kobi: senza Kobi funzionano uguale.
 
 ```bash
 npm install
@@ -42,7 +42,7 @@ lib/formato.ts            euro, date e giorni in italiano
 
 In `manuale/` c'è la guida del gestionale per il RAG di Kobi: una funzione per file, con i passi legati agli id qui sotto. Vedi `manuale/README.md`.
 
-## Agganci per Kobi (HTML normale, nessun codice di Kobi nel CRM)
+## Agganci per Kobi (HTML normale: name e id stabili)
 
 I `name` dei campi sono gli stessi percorsi usati dalle regole del Guardiano (`campo` in `scripts/regole.mjs`), così un documento si ricostruisce leggendo il modulo.
 

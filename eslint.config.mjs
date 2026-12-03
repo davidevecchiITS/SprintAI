@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // App desktop di Kobi (Electron, CommonJS): è un progetto a parte con il suo package.json, non fa parte del gestionale.
+    "desktop/**",
   ]),
 ]);
 
