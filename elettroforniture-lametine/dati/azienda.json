@@ -1,0 +1,147 @@
+{
+  "ragioneSociale": "Elettroforniture Lametine S.r.l.",
+  "attivita": "Commercio all'ingrosso di materiale elettrico civile e industriale, illuminazione, fotovoltaico e mobilità elettrica",
+  "fondata": 1998,
+  "sede": {
+    "indirizzo": "Via dell'Industria 12, Zona Industriale",
+    "cap": "88046",
+    "citta": "Lamezia Terme",
+    "provincia": "CZ"
+  },
+  "partitaIva": "04127830004",
+  "telefono": "0968 000120",
+  "email": "info@elettroforniturelametine.it",
+  "ibanAziendale": "IT00 A 01234 56789 000000004512",
+  "orari": {
+    "ufficio": "lun–ven 8:00–13:00 / 14:30–18:30",
+    "banco": "lun–ven 7:30–13:00 / 14:30–18:30 · sab 8:00–12:30",
+    "consegne": "lun–ven secondo i giri di zona (il sabato non si consegna)"
+  },
+  "magazzino": {
+    "superficieMq": 1800,
+    "mezzi": [
+      {
+        "id": "F1",
+        "tipo": "Furgone 35 q",
+        "portataKg": 1200,
+        "autista": "Domenico Iannazzo"
+      },
+      {
+        "id": "F2",
+        "tipo": "Furgone 35 q",
+        "portataKg": 1200,
+        "autista": "Salvatore Muraca"
+      },
+      {
+        "id": "C1",
+        "tipo": "Camion con sponda idraulica",
+        "portataKg": 4000,
+        "autista": "a rotazione"
+      }
+    ]
+  },
+  "personale": [
+    {
+      "id": "U01",
+      "nome": "Francesco Scalise",
+      "ruolo": "titolare",
+      "mansione": "Amministratore unico",
+      "dal": "1998-03-02"
+    },
+    {
+      "id": "U02",
+      "nome": "Maria Ferraro",
+      "ruolo": "responsabile_commerciale",
+      "mansione": "Responsabile commerciale",
+      "dal": "2004-09-01",
+      "note": "La memoria storica dell'azienda: conosce clienti, prezzi e abitudini."
+    },
+    {
+      "id": "U03",
+      "nome": "Valentina Mastroianni",
+      "ruolo": "addetto_vendite",
+      "mansione": "Addetta vendite e banco",
+      "dal": "2019-02-11"
+    },
+    {
+      "id": "U04",
+      "nome": "Luca Perri",
+      "ruolo": "addetto_vendite_junior",
+      "mansione": "Addetto vendite (in formazione)",
+      "dal": "2026-12-01",
+      "note": "Neoassunto: è il suo terzo giorno."
+    },
+    {
+      "id": "U05",
+      "nome": "Anna Cerra",
+      "ruolo": "amministrazione",
+      "mansione": "Amministrazione, incassi e pagamenti",
+      "dal": "2011-05-16"
+    },
+    {
+      "id": "U06",
+      "nome": "Giuseppe Villella",
+      "ruolo": "magazzino",
+      "mansione": "Responsabile magazzino",
+      "dal": "2008-01-07"
+    },
+    {
+      "id": "U07",
+      "nome": "Domenico Iannazzo",
+      "ruolo": "autista",
+      "mansione": "Autista consegne",
+      "dal": "2015-04-20"
+    },
+    {
+      "id": "U08",
+      "nome": "Salvatore Muraca",
+      "ruolo": "autista",
+      "mansione": "Autista consegne",
+      "dal": "2021-10-04"
+    }
+  ],
+  "ruoli": {
+    "titolare": {
+      "etichetta": "Titolare",
+      "scontoExtraMaxPct": 15,
+      "sbloccaFido": true,
+      "approvaCambioIban": true
+    },
+    "responsabile_commerciale": {
+      "etichetta": "Responsabile commerciale",
+      "scontoExtraMaxPct": 8,
+      "sbloccaFido": true,
+      "approvaCambioIban": false
+    },
+    "addetto_vendite": {
+      "etichetta": "Addetto vendite",
+      "scontoExtraMaxPct": 5,
+      "sbloccaFido": false,
+      "approvaCambioIban": false
+    },
+    "addetto_vendite_junior": {
+      "etichetta": "Addetto vendite junior",
+      "scontoExtraMaxPct": 3,
+      "sbloccaFido": false,
+      "approvaCambioIban": false
+    },
+    "amministrazione": {
+      "etichetta": "Amministrazione",
+      "scontoExtraMaxPct": 0,
+      "sbloccaFido": false,
+      "approvaCambioIban": true
+    },
+    "magazzino": {
+      "etichetta": "Magazzino",
+      "scontoExtraMaxPct": 0,
+      "sbloccaFido": false,
+      "approvaCambioIban": false
+    },
+    "autista": {
+      "etichetta": "Autista",
+      "scontoExtraMaxPct": 0,
+      "sbloccaFido": false,
+      "approvaCambioIban": false
+    }
+  }
+}

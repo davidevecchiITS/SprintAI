@@ -1,0 +1,83 @@
+[
+  {
+    "id": "R01",
+    "nome": "Prezzo lontano dal listino",
+    "gravita": "blocco",
+    "parametri": {
+      "scostamentoMaxPct": 15,
+      "rapportoVirgola": [
+        8,
+        12
+      ]
+    },
+    "descrizione": "Il prezzo unitario si discosta più del 15% dal prezzo atteso (listino meno lo sconto concordato del cliente). Se il rapporto è circa 10 o 1/10 si segnala una virgola spostata."
+  },
+  {
+    "id": "R02",
+    "nome": "Quantità anomala rispetto allo storico",
+    "gravita": "blocco/avviso",
+    "parametri": {
+      "avvisoDaMultiplo": 3,
+      "bloccoDaMultiplo": 10
+    },
+    "descrizione": "La quantità supera di 3 volte il consumo medio mensile del cliente per quell'articolo (avviso) o di 10 volte (blocco: probabile zero in più)."
+  },
+  {
+    "id": "R03",
+    "nome": "Consegna nel giorno di chiusura del cliente",
+    "gravita": "blocco",
+    "parametri": {},
+    "descrizione": "La data di consegna cade in un giorno di chiusura settimanale del cliente."
+  },
+  {
+    "id": "R04",
+    "nome": "Consegna in un giorno di chiusura aziendale",
+    "gravita": "blocco",
+    "parametri": {},
+    "descrizione": "La data di consegna cade in una chiusura aziendale intera (festività, inventario)."
+  },
+  {
+    "id": "R05",
+    "nome": "Consegna fuori dal giro della zona",
+    "gravita": "blocco",
+    "parametri": {},
+    "descrizione": "Il giorno di consegna non è tra i giorni del giro della zona del cliente."
+  },
+  {
+    "id": "R06",
+    "nome": "Fido del cliente",
+    "gravita": "blocco/avviso",
+    "parametri": {
+      "avvisoDaPct": 90
+    },
+    "descrizione": "Esposizione più totale del documento (IVA inclusa) oltre il fido: blocco, serve l'ok di chi può sbloccare il fido. Oltre il 90% del fido: avviso."
+  },
+  {
+    "id": "R07",
+    "nome": "Articolo non disponibile o fuori produzione",
+    "gravita": "blocco/avviso",
+    "parametri": {},
+    "descrizione": "Articolo fuori produzione (blocco, con sostituto) oppure giacenza disponibile insufficiente (avviso, con la data del prossimo arrivo)."
+  },
+  {
+    "id": "R08",
+    "nome": "Sconto oltre il proprio ruolo",
+    "gravita": "blocco",
+    "parametri": {},
+    "descrizione": "Lo sconto extra di riga supera il massimo consentito al ruolo di chi compila il documento."
+  },
+  {
+    "id": "R09",
+    "nome": "Unità di misura o confezione incoerente",
+    "gravita": "blocco",
+    "parametri": {},
+    "descrizione": "Articolo venduto solo a confezioni intere (bobine, matasse, rotoli) con una quantità che non è un multiplo della confezione."
+  },
+  {
+    "id": "R10",
+    "nome": "Cambio IBAN non verificato",
+    "gravita": "blocco",
+    "parametri": {},
+    "descrizione": "Richiesta di cambio coordinate bancarie di un fornitore senza la verifica telefonica al numero in anagrafica; segnali di frode: dominio diverso, intestatario diverso, urgenza, richiesta di riservatezza."
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "F01",
+    "ragioneSociale": "Cavi Meridionali S.p.A.",
+    "categoria": "Cavi",
+    "citta": "Modugno (BA)",
+    "dominioEmail": "cavimeridionali.it",
+    "telefonoAnagrafica": "080 0004410",
+    "referenteAmministrativo": "Rossella De Palma",
+    "referenteCommerciale": "Nicola Lorusso",
+    "iban": "IT00 B 01234 41500 000000781203",
+    "intestatarioConto": "Cavi Meridionali S.p.A.",
+    "ibanVerificato": {
+      "data": "2025-03-12",
+      "modo": "telefonata al numero in anagrafica",
+      "da": "Anna Cerra"
+    },
+    "condizioni": "Bonifico 60 gg f.m.",
+    "prossimoPagamento": {
+      "fattura": "2026/4471",
+      "importo": 18430,
+      "scadenza": "2026-12-10"
+    }
+  },
+  {
+    "id": "F02",
+    "ragioneSociale": "Componenti Elettrici Emiliani S.p.A.",
+    "categoria": "Protezioni e serie civile",
+    "citta": "Reggio Emilia",
+    "dominioEmail": "componentiemiliani.it",
+    "telefonoAnagrafica": "0522 0003120",
+    "referenteAmministrativo": "Laura Ferretti",
+    "referenteCommerciale": "Davide Bertolini",
+    "iban": "IT00 C 01234 66280 000000452219",
+    "intestatarioConto": "Componenti Elettrici Emiliani S.p.A.",
+    "ibanVerificato": {
+      "data": "2024-06-03",
+      "modo": "telefonata al numero in anagrafica",
+      "da": "Anna Cerra"
+    },
+    "condizioni": "Bonifico 90 gg f.m.",
+    "prossimoPagamento": {
+      "fattura": "E-2026/9912",
+      "importo": 9870.4,
+      "scadenza": "2026-12-31"
+    }
+  },
+  {
+    "id": "F03",
+    "ragioneSociale": "Illuminazione Tecnica Italiana S.r.l.",
+    "categoria": "Illuminazione LED",
+    "citta": "Padova",
+    "dominioEmail": "illuminazionetecnica.it",
+    "telefonoAnagrafica": "049 0007780",
+    "referenteAmministrativo": "Chiara Zanetti",
+    "referenteCommerciale": "Andrea Furlan",
+    "iban": "IT00 D 01234 62110 000000318840",
+    "intestatarioConto": "Illuminazione Tecnica Italiana S.r.l.",
+    "ibanVerificato": {
+      "data": "2025-09-22",
+      "modo": "telefonata al numero in anagrafica",
+      "da": "Anna Cerra"
+    },
+    "condizioni": "Bonifico 60 gg f.m.",
+    "prossimoPagamento": {
+      "fattura": "1188/26",
+      "importo": 4215.6,
+      "scadenza": "2026-12-31"
+    }
+  },
+  {
+    "id": "F04",
+    "ragioneSociale": "Solare Sud S.r.l.",
+    "categoria": "Fotovoltaico e accumulo",
+    "citta": "Molfetta (BA)",
+    "dominioEmail": "solaresud.it",
+    "telefonoAnagrafica": "080 0006650",
+    "referenteAmministrativo": "Vito Altamura",
+    "referenteCommerciale": "Sabrina Caputo",
+    "iban": "IT00 E 01234 41560 000000920077",
+    "intestatarioConto": "Solare Sud S.r.l.",
+    "ibanVerificato": {
+      "data": "2026-02-10",
+      "modo": "telefonata al numero in anagrafica",
+      "da": "Anna Cerra"
+    },
+    "condizioni": "Bonifico 30 gg d.f.",
+    "prossimoPagamento": {
+      "fattura": "SS-2026/702",
+      "importo": 26480,
+      "scadenza": "2026-12-15"
+    }
+  },
+  {
+    "id": "F05",
+    "ragioneSociale": "Tubi e Canaline Adriatica S.r.l.",
+    "categoria": "Tubi, canaline, scatole e centralini",
+    "citta": "San Giovanni Teatino (CH)",
+    "dominioEmail": "tubiecanaline.it",
+    "telefonoAnagrafica": "085 0002290",
+    "referenteAmministrativo": "Marta Di Pietro",
+    "referenteCommerciale": "Luca D'Alessandro",
+    "iban": "IT00 F 01234 77750 000000664501",
+    "intestatarioConto": "Tubi e Canaline Adriatica S.r.l.",
+    "ibanVerificato": {
+      "data": "2023-11-08",
+      "modo": "telefonata al numero in anagrafica",
+      "da": "Anna Cerra"
+    },
+    "condizioni": "Bonifico 60 gg f.m.",
+    "prossimoPagamento": {
+      "fattura": "A/3311",
+      "importo": 3120.9,
+      "scadenza": "2026-12-31"
+    }
+  },
+  {
+    "id": "F06",
+    "ragioneSociale": "Automazione Nord S.r.l.",
+    "categoria": "Automazione e quadri metallici",
+    "citta": "Brescia",
+    "dominioEmail": "automazionenord.it",
+    "telefonoAnagrafica": "030 0005540",
+    "referenteAmministrativo": "Elena Zanardi",
+    "referenteCommerciale": "Paolo Gatti",
+    "iban": "IT00 G 01234 11200 000000287610",
+    "intestatarioConto": "Automazione Nord S.r.l.",
+    "ibanVerificato": {
+      "data": "2025-01-15",
+      "modo": "telefonata al numero in anagrafica",
+      "da": "Anna Cerra"
+    },
+    "condizioni": "Bonifico 60 gg f.m.",
+    "prossimoPagamento": {
+      "fattura": "AN-26-1450",
+      "importo": 5340,
+      "scadenza": "2026-12-31"
+    }
+  }
+]

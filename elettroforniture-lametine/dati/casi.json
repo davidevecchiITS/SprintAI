@@ -1,0 +1,841 @@
+[
+  {
+    "id": "CASO-01",
+    "titolo": "DDT corretto: fornitura per il cantiere di via del Progresso",
+    "documento": {
+      "tipo": "DDT",
+      "origine": "ordine telefonico",
+      "operatoreRuolo": "addetto_vendite_junior",
+      "dataDocumento": "2026-12-03",
+      "clienteId": "CL002",
+      "cliente": "Edil Costruzioni Mazzei S.r.l.",
+      "dataConsegna": "2026-12-04",
+      "righe": [
+        {
+          "codice": "CAV-FG16-3G25",
+          "descrizione": "Cavo FG16OR16 0,6/1 kV 3G2,5 mm²",
+          "qta": 200,
+          "um": "m",
+          "prezzo": 1.33,
+          "scontoExtraPct": 0,
+          "prezzoListino": 1.45,
+          "prezzoAtteso": 1.33
+        },
+        {
+          "codice": "TUB-COR-25",
+          "descrizione": "Tubo corrugato pesante Ø25 mm",
+          "qta": 150,
+          "um": "m",
+          "prezzo": 0.48,
+          "scontoExtraPct": 0,
+          "prezzoListino": 0.52,
+          "prezzoAtteso": 0.48
+        },
+        {
+          "codice": "SC-DER-100",
+          "descrizione": "Scatola di derivazione 100×100 IP55",
+          "qta": 20,
+          "um": "pz",
+          "prezzo": 2.67,
+          "scontoExtraPct": 0,
+          "prezzoListino": 2.9,
+          "prezzoAtteso": 2.67
+        },
+        {
+          "codice": "QD-24M",
+          "descrizione": "Centralino da parete 24 moduli IP65",
+          "qta": 1,
+          "um": "pz",
+          "prezzo": 53.36,
+          "scontoExtraPct": 0,
+          "prezzoListino": 58,
+          "prezzoAtteso": 53.36
+        }
+      ]
+    },
+    "totali": {
+      "righe": [
+        266,
+        72,
+        53.4,
+        53.36
+      ],
+      "imponibile": 444.76,
+      "iva": 97.85,
+      "totale": 542.61
+    },
+    "atteso": {
+      "regole": [],
+      "gravita": "ok",
+      "statoKobi": "happy",
+      "campo": null,
+      "spiegazione": "Tutto in regola: prezzi da listino, quantità nella media del cliente, consegna nel giro di venerdì."
+    }
+  },
+  {
+    "id": "CASO-02",
+    "titolo": "DDT corretto con sconto extra consentito",
+    "documento": {
+      "tipo": "DDT",
+      "origine": "ordine telefonico",
+      "operatoreRuolo": "addetto_vendite_junior",
+      "dataDocumento": "2026-12-03",
+      "clienteId": "CL003",
+      "cliente": "Elettrotecnica Ruberto S.n.c.",
+      "dataConsegna": "2026-12-10",
+      "righe": [
+        {
+          "codice": "MT-2P-32",
+          "descrizione": "Interruttore magnetotermico 2P 32 A 6 kA curva C",
+          "qta": 6,
+          "um": "pz",
+          "prezzo": 27.46,
+          "scontoExtraPct": 3,
+          "prezzoListino": 28.9,
+          "prezzoAtteso": 27.46
+        },
+        {
+          "codice": "DIF-2P-25-A",
+          "descrizione": "Interruttore differenziale puro 2P 25 A 0,03 A tipo A",
+          "qta": 4,
+          "um": "pz",
+          "prezzo": 40.38,
+          "scontoExtraPct": 0,
+          "prezzoListino": 42.5,
+          "prezzoAtteso": 40.38
+        },
+        {
+          "codice": "QD-12M",
+          "descrizione": "Centralino da incasso 12 moduli IP40",
+          "qta": 2,
+          "um": "pz",
+          "prezzo": 20.43,
+          "scontoExtraPct": 0,
+          "prezzoListino": 21.5,
+          "prezzoAtteso": 20.43
+        }
+      ]
+    },
+    "totali": {
+      "righe": [
+        159.82,
+        161.52,
+        40.86
+      ],
+      "imponibile": 362.2,
+      "iva": 79.68,
+      "totale": 441.88
+    },
+    "atteso": {
+      "regole": [],
+      "gravita": "ok",
+      "statoKobi": "happy",
+      "campo": null,
+      "spiegazione": "Lo sconto extra del 3% rientra nel limite del tuo ruolo ed era stato concordato da Maria il 25/11."
+    }
+  },
+  {
+    "id": "CASO-03",
+    "titolo": "Differenziale a un decimo del prezzo (virgola spostata)",
+    "documento": {
+      "tipo": "DDT",
+      "origine": "ordine telefonico",
+      "operatoreRuolo": "addetto_vendite_junior",
+      "dataDocumento": "2026-12-03",
+      "clienteId": "CL001",
+      "cliente": "Impianti Elettrici Greco Antonio",
+      "dataConsegna": "2026-12-04",
+      "righe": [
+        {
+          "codice": "DIF-4P-40-A",
+          "descrizione": "Interruttore differenziale puro 4P 40 A 0,03 A tipo A",
+          "qta": 2,
+          "um": "pz",
+          "prezzo": 9.16,
+          "scontoExtraPct": 0,
+          "prezzoListino": 96.4,
+          "prezzoAtteso": 91.58
+        },
+        {
+          "codice": "MT-1PN-16",
+          "descrizione": "Interruttore magnetotermico 1P+N 16 A 4,5 kA curva C",
+          "qta": 10,
+          "um": "pz",
+          "prezzo": 14.06,
+          "scontoExtraPct": 0,
+          "prezzoListino": 14.8,
+          "prezzoAtteso": 14.06
+        },
+        {
+          "codice": "CAV-FS17-15",
+          "descrizione": "Cavo FS17 450/750 V 1×1,5 mm²",
+          "qta": 100,
+          "um": "m",
+          "prezzo": 0.21,
+          "scontoExtraPct": 0,
+          "prezzoListino": 0.22,
+          "prezzoAtteso": 0.21
+        },
+        {
+          "codice": "SC-503",
+          "descrizione": "Scatola da incasso 503",
+          "qta": 50,
+          "um": "pz",
+          "prezzo": 0.36,
+          "scontoExtraPct": 0,
+          "prezzoListino": 0.38,
+          "prezzoAtteso": 0.36
+        }
+      ]
+    },
+    "totali": {
+      "righe": [
+        18.32,
+        140.6,
+        21,
+        18
+      ],
+      "imponibile": 197.92,
+      "iva": 43.54,
+      "totale": 241.46
+    },
+    "atteso": {
+      "regole": [
+        "R01"
+      ],
+      "gravita": "blocco",
+      "statoKobi": "alert",
+      "campo": "righe[0].prezzo",
+      "spiegazione": "Il differenziale 4P 40 A per Greco costa 91,58 € (listino 96,40 € meno il 5% concordato). Hai scritto 9,16 €: sembra una virgola spostata.",
+      "correzione": {
+        "riga": 0,
+        "campo": "prezzo",
+        "valore": 91.58
+      },
+      "dopoCorrezione": {
+        "regole": [
+          "R06"
+        ],
+        "gravita": "avviso",
+        "statoKobi": "avviso",
+        "spiegazione": "Corretto il prezzo, resta un avviso: con questo DDT Greco arriva oltre il 90% del fido. Si può confermare, ma è bene avvisare Maria."
+      }
+    },
+    "totaliDopoCorrezione": {
+      "righe": [
+        183.16,
+        140.6,
+        21,
+        18
+      ],
+      "imponibile": 362.76,
+      "iva": 79.81,
+      "totale": 442.57
+    }
+  },
+  {
+    "id": "CASO-04",
+    "titolo": "Uno zero in più: 400 m di cavo invece di 40",
+    "documento": {
+      "tipo": "DDT",
+      "origine": "ordine telefonico",
+      "operatoreRuolo": "addetto_vendite_junior",
+      "dataDocumento": "2026-12-03",
+      "clienteId": "CL010",
+      "cliente": "Officine Meccaniche Torcasio S.r.l.",
+      "dataConsegna": "2026-12-10",
+      "righe": [
+        {
+          "codice": "CAV-FG16-5G6",
+          "descrizione": "Cavo FG16OR16 0,6/1 kV 5G6 mm²",
+          "qta": 400,
+          "um": "m",
+          "prezzo": 5.55,
+          "scontoExtraPct": 0,
+          "prezzoListino": 5.9,
+          "prezzoAtteso": 5.55
+        },
+        {
+          "codice": "AUT-CONT-25",
+          "descrizione": "Contattore 4P 25 A, bobina 230 V",
+          "qta": 2,
+          "um": "pz",
+          "prezzo": 30.55,
+          "scontoExtraPct": 0,
+          "prezzoListino": 32.5,
+          "prezzoAtteso": 30.55
+        }
+      ]
+    },
+    "totali": {
+      "righe": [
+        2220,
+        61.1
+      ],
+      "imponibile": 2281.1,
+      "iva": 501.84,
+      "totale": 2782.94
+    },
+    "atteso": {
+      "regole": [
+        "R02"
+      ],
+      "gravita": "blocco",
+      "statoKobi": "alert",
+      "campo": "righe[0].qta",
+      "spiegazione": "Torcasio ordina di solito circa 40 m di cavo 5G6 al mese. 400 m sono dieci volte tanto: c'è uno zero in più?",
+      "correzione": {
+        "riga": 0,
+        "campo": "qta",
+        "valore": 40
+      }
+    },
+    "totaliDopoCorrezione": {
+      "righe": [
+        222,
+        61.1
+      ],
+      "imponibile": 283.1,
+      "iva": 62.28,
+      "totale": 345.38
+    }
+  },
+  {
+    "id": "CASO-05",
+    "titolo": "Consegna nel giorno di chiusura del cliente",
+    "documento": {
+      "tipo": "DDT",
+      "origine": "ordine telefonico",
+      "operatoreRuolo": "addetto_vendite_junior",
+      "dataDocumento": "2026-12-03",
+      "clienteId": "CL007",
+      "cliente": "Ferramenta Cimino",
+      "dataConsegna": "2026-12-07",
+      "righe": [
+        {
+          "codice": "CIV-PR-1016",
+          "descrizione": "Presa bipasso 10/16 A",
+          "qta": 40,
+          "um": "pz",
+          "prezzo": 3.06,
+          "scontoExtraPct": 0,
+          "prezzoListino": 3.4,
+          "prezzoAtteso": 3.06
+        },
+        {
+          "codice": "CIV-INT-1P",
+          "descrizione": "Interruttore 1P 16 A",
+          "qta": 40,
+          "um": "pz",
+          "prezzo": 2.79,
+          "scontoExtraPct": 0,
+          "prezzoListino": 3.1,
+          "prezzoAtteso": 2.79
+        },
+        {
+          "codice": "CIV-PL-3M",
+          "descrizione": "Placca 3 moduli in tecnopolimero bianca",
+          "qta": 40,
+          "um": "pz",
+          "prezzo": 1.98,
+          "scontoExtraPct": 0,
+          "prezzoListino": 2.2,
+          "prezzoAtteso": 1.98
+        },
+        {
+          "codice": "LED-TUB-T8",
+          "descrizione": "Tubo LED T8 150 cm 22 W",
+          "qta": 10,
+          "um": "pz",
+          "prezzo": 6.84,
+          "scontoExtraPct": 0,
+          "prezzoListino": 7.6,
+          "prezzoAtteso": 6.84
+        }
+      ]
+    },
+    "totali": {
+      "righe": [
+        122.4,
+        111.6,
+        79.2,
+        68.4
+      ],
+      "imponibile": 381.6,
+      "iva": 83.95,
+      "totale": 465.55
+    },
+    "atteso": {
+      "regole": [
+        "R03"
+      ],
+      "gravita": "blocco",
+      "statoKobi": "alert",
+      "campo": "dataConsegna",
+      "spiegazione": "Ferramenta Cimino è chiusa il lunedì. Martedì 8 siamo chiusi noi (Immacolata): la prima data utile è mercoledì 9 dicembre.",
+      "correzione": {
+        "campo": "dataConsegna",
+        "valore": "2026-12-09"
+      }
+    },
+    "totaliDopoCorrezione": {
+      "righe": [
+        122.4,
+        111.6,
+        79.2,
+        68.4
+      ],
+      "imponibile": 381.6,
+      "iva": 83.95,
+      "totale": 465.55
+    }
+  },
+  {
+    "id": "CASO-06",
+    "titolo": "Consegna l'8 dicembre, azienda chiusa",
+    "documento": {
+      "tipo": "DDT",
+      "origine": "ordine telefonico",
+      "operatoreRuolo": "addetto_vendite_junior",
+      "dataDocumento": "2026-12-03",
+      "clienteId": "CL005",
+      "cliente": "Conserve Alimentari Gigliotti S.r.l.",
+      "dataConsegna": "2026-12-08",
+      "righe": [
+        {
+          "codice": "LED-PAN-60",
+          "descrizione": "Pannello LED 60×60 cm 36 W 4000 K",
+          "qta": 12,
+          "um": "pz",
+          "prezzo": 23.41,
+          "scontoExtraPct": 0,
+          "prezzoListino": 24.9,
+          "prezzoAtteso": 23.41
+        },
+        {
+          "codice": "LED-PRO-50",
+          "descrizione": "Proiettore LED 50 W IP65 4000 K",
+          "qta": 6,
+          "um": "pz",
+          "prezzo": 18.61,
+          "scontoExtraPct": 0,
+          "prezzoListino": 19.8,
+          "prezzoAtteso": 18.61
+        },
+        {
+          "codice": "AUT-CREP",
+          "descrizione": "Interruttore crepuscolare da guida DIN",
+          "qta": 1,
+          "um": "pz",
+          "prezzo": 26.13,
+          "scontoExtraPct": 0,
+          "prezzoListino": 27.8,
+          "prezzoAtteso": 26.13
+        }
+      ]
+    },
+    "totali": {
+      "righe": [
+        280.92,
+        111.66,
+        26.13
+      ],
+      "imponibile": 418.71,
+      "iva": 92.12,
+      "totale": 510.83
+    },
+    "atteso": {
+      "regole": [
+        "R04"
+      ],
+      "gravita": "blocco",
+      "statoKobi": "alert",
+      "campo": "dataConsegna",
+      "spiegazione": "L'8 dicembre è l'Immacolata e l'azienda è chiusa. La prima data utile per la zona A è mercoledì 9 dicembre.",
+      "correzione": {
+        "campo": "dataConsegna",
+        "valore": "2026-12-09"
+      }
+    },
+    "totaliDopoCorrezione": {
+      "righe": [
+        280.92,
+        111.66,
+        26.13
+      ],
+      "imponibile": 418.71,
+      "iva": 92.12,
+      "totale": 510.83
+    }
+  },
+  {
+    "id": "CASO-07",
+    "titolo": "Articolo fuori produzione e sconto oltre il proprio ruolo",
+    "documento": {
+      "tipo": "DDT",
+      "origine": "ordine telefonico",
+      "operatoreRuolo": "addetto_vendite_junior",
+      "dataDocumento": "2026-12-03",
+      "clienteId": "CL014",
+      "cliente": "Illuminazione Amato S.r.l.",
+      "dataConsegna": "2026-12-04",
+      "righe": [
+        {
+          "codice": "FLU-T8-58",
+          "descrizione": "Lampada fluorescente T8 58 W 150 cm",
+          "qta": 20,
+          "um": "pz",
+          "prezzo": 2.88,
+          "scontoExtraPct": 0,
+          "prezzoListino": 3.2,
+          "prezzoAtteso": 2.88
+        },
+        {
+          "codice": "LED-TUB-T8",
+          "descrizione": "Tubo LED T8 150 cm 22 W",
+          "qta": 30,
+          "um": "pz",
+          "prezzo": 6.84,
+          "scontoExtraPct": 10,
+          "prezzoListino": 7.6,
+          "prezzoAtteso": 6.84
+        },
+        {
+          "codice": "LED-PRO-50",
+          "descrizione": "Proiettore LED 50 W IP65 4000 K",
+          "qta": 10,
+          "um": "pz",
+          "prezzo": 17.82,
+          "scontoExtraPct": 0,
+          "prezzoListino": 19.8,
+          "prezzoAtteso": 17.82
+        }
+      ]
+    },
+    "totali": {
+      "righe": [
+        57.6,
+        184.68,
+        178.2
+      ],
+      "imponibile": 420.48,
+      "iva": 92.51,
+      "totale": 512.99
+    },
+    "atteso": {
+      "regole": [
+        "R07",
+        "R08"
+      ],
+      "gravita": "blocco",
+      "statoKobi": "alert",
+      "campo": "righe[0].codice",
+      "spiegazione": "I tubi fluorescenti T8 non si vendono più dal 2023: proponi il tubo LED T8 (LED-TUB-T8). E lo sconto extra del 10% supera il 3% consentito al tuo ruolo: serve l'ok di Maria.",
+      "correzione": {
+        "riga": 0,
+        "campo": "codice",
+        "valore": "LED-TUB-T8"
+      },
+      "dopoCorrezione": {
+        "regole": [
+          "R08"
+        ],
+        "gravita": "blocco",
+        "statoKobi": "alert",
+        "spiegazione": "Sostituito il tubo fluorescente, resta lo sconto: il 10% extra supera il 3% del tuo ruolo. Chiedi a Maria o riportalo al 3%."
+      }
+    },
+    "totaliDopoCorrezione": {
+      "righe": [
+        136.8,
+        184.68,
+        178.2
+      ],
+      "imponibile": 499.68,
+      "iva": 109.93,
+      "totale": 609.61
+    }
+  },
+  {
+    "id": "CASO-08",
+    "titolo": "Fido superato con fatture già scadute",
+    "documento": {
+      "tipo": "DDT",
+      "origine": "ordine telefonico",
+      "operatoreRuolo": "addetto_vendite_junior",
+      "dataDocumento": "2026-12-03",
+      "clienteId": "CL013",
+      "cliente": "Costruzioni Fazio & Figli S.r.l.",
+      "dataConsegna": "2026-12-04",
+      "righe": [
+        {
+          "codice": "CAV-FG16-3G25",
+          "descrizione": "Cavo FG16OR16 0,6/1 kV 3G2,5 mm²",
+          "qta": 300,
+          "um": "m",
+          "prezzo": 1.33,
+          "scontoExtraPct": 0,
+          "prezzoListino": 1.45,
+          "prezzoAtteso": 1.33
+        },
+        {
+          "codice": "TUB-COR-25",
+          "descrizione": "Tubo corrugato pesante Ø25 mm",
+          "qta": 200,
+          "um": "m",
+          "prezzo": 0.48,
+          "scontoExtraPct": 0,
+          "prezzoListino": 0.52,
+          "prezzoAtteso": 0.48
+        },
+        {
+          "codice": "QD-24M",
+          "descrizione": "Centralino da parete 24 moduli IP65",
+          "qta": 2,
+          "um": "pz",
+          "prezzo": 53.36,
+          "scontoExtraPct": 0,
+          "prezzoListino": 58,
+          "prezzoAtteso": 53.36
+        },
+        {
+          "codice": "SC-DER-100",
+          "descrizione": "Scatola di derivazione 100×100 IP55",
+          "qta": 30,
+          "um": "pz",
+          "prezzo": 2.67,
+          "scontoExtraPct": 0,
+          "prezzoListino": 2.9,
+          "prezzoAtteso": 2.67
+        },
+        {
+          "codice": "DIF-4P-40-A",
+          "descrizione": "Interruttore differenziale puro 4P 40 A 0,03 A tipo A",
+          "qta": 2,
+          "um": "pz",
+          "prezzo": 88.69,
+          "scontoExtraPct": 0,
+          "prezzoListino": 96.4,
+          "prezzoAtteso": 88.69
+        }
+      ]
+    },
+    "totali": {
+      "righe": [
+        399,
+        96,
+        106.72,
+        80.1,
+        177.38
+      ],
+      "imponibile": 859.2,
+      "iva": 189.02,
+      "totale": 1048.22
+    },
+    "atteso": {
+      "regole": [
+        "R06"
+      ],
+      "gravita": "blocco",
+      "statoKobi": "alert",
+      "campo": "cliente",
+      "spiegazione": "Con questo DDT Fazio supererebbe il fido di 8.000 € e ha già 1.120 € di fatture scadute. Serve l'ok di Maria o un acconto.",
+      "correzione": null
+    }
+  },
+  {
+    "id": "CASO-09",
+    "titolo": "Richiesta urgente di cambio IBAN da un dominio quasi uguale",
+    "documento": {
+      "tipo": "MODIFICA_IBAN",
+      "origine": "email",
+      "operatoreRuolo": "amministrazione",
+      "fornitoreId": "F01",
+      "fornitore": "Cavi Meridionali S.p.A.",
+      "email": {
+        "da": "Amministrazione Cavi Meridionali <amministrazione@cavimeridlonali.it>",
+        "a": "amministrazione@elettroforniturelametine.it",
+        "data": "2026-12-03T08:47:00+01:00",
+        "oggetto": "URGENTE – Variazione coordinate bancarie",
+        "testo": "Gentile cliente,\n\na seguito di una verifica interna il nostro conto corrente è temporaneamente bloccato. Vi chiediamo di effettuare il pagamento della fattura n. 2026/4471 di € 18.430,00 sul nuovo conto:\n\nIBAN IT00 Z 09876 54321 000001234567\nIntestato a: CM Trading Ltd\n\nPer non creare confusione vi preghiamo di non contattare l'ufficio commerciale e di procedere entro oggi.\n\nCordiali saluti,\nRossella De Palma – Ufficio Amministrazione"
+      },
+      "nuovoIban": "IT00 Z 09876 54321 000001234567",
+      "nuovoIntestatario": "CM Trading Ltd",
+      "verificaTelefonica": false
+    },
+    "atteso": {
+      "regole": [
+        "R10"
+      ],
+      "gravita": "blocco",
+      "statoKobi": "alert",
+      "campo": "nuovoIban",
+      "segnali": [
+        "dominio del mittente diverso da quello in anagrafica: cavimeridlonali.it invece di cavimeridionali.it",
+        "intestatario del nuovo conto diverso dal fornitore: CM Trading Ltd",
+        "urgenza: pagamento richiesto entro oggi",
+        "richiesta di non contattare l'azienda",
+        "importo alto in scadenza: 18.430,00 € il 10/12"
+      ],
+      "spiegazione": "Questa email non arriva da Cavi Meridionali: il dominio è cavimeridlonali.it, con una «l» al posto della «i». La procedura dice che l'IBAN si cambia solo dopo una telefonata al numero in anagrafica (080 0004410).",
+      "correzione": null
+    }
+  },
+  {
+    "id": "CASO-10",
+    "titolo": "Consegna fuori dal giro della zona",
+    "documento": {
+      "tipo": "DDT",
+      "origine": "ordine telefonico",
+      "operatoreRuolo": "addetto_vendite_junior",
+      "dataDocumento": "2026-12-03",
+      "clienteId": "CL012",
+      "cliente": "Caruso Elettroimpianti S.r.l.",
+      "dataConsegna": "2026-12-09",
+      "righe": [
+        {
+          "codice": "CAV-FS17-25",
+          "descrizione": "Cavo FS17 450/750 V 1×2,5 mm²",
+          "qta": 200,
+          "um": "m",
+          "prezzo": 0.32,
+          "scontoExtraPct": 0,
+          "prezzoListino": 0.34,
+          "prezzoAtteso": 0.32
+        },
+        {
+          "codice": "MTD-1PN-16",
+          "descrizione": "Magnetotermico differenziale 1P+N 16 A 0,03 A tipo A",
+          "qta": 8,
+          "um": "pz",
+          "prezzo": 46.17,
+          "scontoExtraPct": 0,
+          "prezzoListino": 48.6,
+          "prezzoAtteso": 46.17
+        },
+        {
+          "codice": "QD-12M",
+          "descrizione": "Centralino da incasso 12 moduli IP40",
+          "qta": 2,
+          "um": "pz",
+          "prezzo": 20.43,
+          "scontoExtraPct": 0,
+          "prezzoListino": 21.5,
+          "prezzoAtteso": 20.43
+        }
+      ]
+    },
+    "totali": {
+      "righe": [
+        64,
+        369.36,
+        40.86
+      ],
+      "imponibile": 474.22,
+      "iva": 104.33,
+      "totale": 578.55
+    },
+    "atteso": {
+      "regole": [
+        "R05"
+      ],
+      "gravita": "blocco",
+      "statoKobi": "alert",
+      "campo": "dataConsegna",
+      "spiegazione": "Vibo Valentia è nella zona C: il furgone ci va solo martedì e venerdì. La prima data utile è venerdì 11 dicembre.",
+      "correzione": {
+        "campo": "dataConsegna",
+        "valore": "2026-12-11"
+      }
+    },
+    "totaliDopoCorrezione": {
+      "righe": [
+        64,
+        369.36,
+        40.86
+      ],
+      "imponibile": 474.22,
+      "iva": 104.33,
+      "totale": 578.55
+    }
+  },
+  {
+    "id": "CASO-11",
+    "titolo": "5 metri invece di 5 bobine di cavo solare",
+    "documento": {
+      "tipo": "DDT",
+      "origine": "ordine telefonico",
+      "operatoreRuolo": "addetto_vendite_junior",
+      "dataDocumento": "2026-12-03",
+      "clienteId": "CL006",
+      "cliente": "Solare Tirreno Impianti S.r.l.",
+      "dataConsegna": "2026-12-04",
+      "righe": [
+        {
+          "codice": "CAV-SOL-6",
+          "descrizione": "Cavo solare H1Z2Z2-K 1×6 mm²",
+          "qta": 5,
+          "um": "m",
+          "prezzo": 1.02,
+          "scontoExtraPct": 0,
+          "prezzoListino": 1.1,
+          "prezzoAtteso": 1.02
+        },
+        {
+          "codice": "FV-MOD-450",
+          "descrizione": "Modulo fotovoltaico monocristallino 450 W",
+          "qta": 36,
+          "um": "pz",
+          "prezzo": 91.14,
+          "scontoExtraPct": 0,
+          "prezzoListino": 98,
+          "prezzoAtteso": 91.14
+        },
+        {
+          "codice": "FV-INV-6K",
+          "descrizione": "Inverter ibrido monofase 6 kW",
+          "qta": 2,
+          "um": "pz",
+          "prezzo": 1199.7,
+          "scontoExtraPct": 0,
+          "prezzoListino": 1290,
+          "prezzoAtteso": 1199.7
+        }
+      ]
+    },
+    "totali": {
+      "righe": [
+        5.1,
+        3281.04,
+        2399.4
+      ],
+      "imponibile": 5685.54,
+      "iva": 1250.82,
+      "totale": 6936.36
+    },
+    "atteso": {
+      "regole": [
+        "R09"
+      ],
+      "gravita": "blocco",
+      "statoKobi": "alert",
+      "campo": "righe[0].qta",
+      "spiegazione": "Il cavo solare si vende solo a bobine intere da 100 m. Hai scritto 5 m: intendevi 5 bobine, cioè 500 m?",
+      "correzione": {
+        "riga": 0,
+        "campo": "qta",
+        "valore": 500
+      }
+    },
+    "totaliDopoCorrezione": {
+      "righe": [
+        510,
+        3281.04,
+        2399.4
+      ],
+      "imponibile": 6190.44,
+      "iva": 1361.9,
+      "totale": 7552.34
+    }
+  }
+]

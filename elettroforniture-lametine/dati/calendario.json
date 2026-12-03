@@ -1,0 +1,136 @@
+{
+  "zone": {
+    "A": {
+      "nome": "Lamezia Terme e dintorni",
+      "comuni": [
+        "Lamezia Terme",
+        "Gizzeria",
+        "Maida",
+        "Curinga",
+        "Pianopoli",
+        "Feroleto Antico",
+        "Nocera Terinese",
+        "Falerna"
+      ],
+      "giorni": [
+        "lun",
+        "mar",
+        "mer",
+        "gio",
+        "ven"
+      ]
+    },
+    "B": {
+      "nome": "Catanzaro e costa ionica",
+      "comuni": [
+        "Catanzaro",
+        "Borgia",
+        "Girifalco",
+        "Squillace"
+      ],
+      "giorni": [
+        "mar",
+        "gio"
+      ]
+    },
+    "C": {
+      "nome": "Vibonese e costa tirrenica",
+      "comuni": [
+        "Pizzo",
+        "Vibo Valentia",
+        "Briatico",
+        "Tropea"
+      ],
+      "giorni": [
+        "mar",
+        "ven"
+      ]
+    },
+    "D": {
+      "nome": "Presila",
+      "comuni": [
+        "Soveria Mannelli",
+        "Decollatura",
+        "Serrastretta"
+      ],
+      "giorni": [
+        "gio"
+      ]
+    }
+  },
+  "chiusureAziendali": [
+    {
+      "data": "2026-12-08",
+      "motivo": "Immacolata Concezione: azienda chiusa",
+      "tipo": "intera"
+    },
+    {
+      "data": "2026-12-24",
+      "motivo": "Vigilia di Natale: chiusura pomeridiana, consegne solo entro le 12:00",
+      "tipo": "pomeriggio"
+    },
+    {
+      "data": "2026-12-25",
+      "motivo": "Natale: azienda chiusa",
+      "tipo": "intera"
+    },
+    {
+      "data": "2026-12-26",
+      "motivo": "Santo Stefano: azienda chiusa",
+      "tipo": "intera"
+    },
+    {
+      "data": "2026-12-28",
+      "motivo": "Inventario di fine anno: magazzino chiuso",
+      "tipo": "intera"
+    },
+    {
+      "data": "2026-12-31",
+      "motivo": "San Silvestro: chiusura pomeridiana, consegne solo entro le 12:00",
+      "tipo": "pomeriggio"
+    },
+    {
+      "data": "2027-01-01",
+      "motivo": "Capodanno: azienda chiusa",
+      "tipo": "intera"
+    },
+    {
+      "data": "2027-01-06",
+      "motivo": "Epifania: azienda chiusa",
+      "tipo": "intera"
+    }
+  ],
+  "consegneProgrammate": [
+    {
+      "data": "2026-12-04",
+      "mezzo": "F1",
+      "zona": "A",
+      "documenti": [
+        "DDT 2026/2318",
+        "DDT 2026/2320"
+      ]
+    },
+    {
+      "data": "2026-12-04",
+      "mezzo": "F2",
+      "zona": "C",
+      "documenti": [
+        "DDT 2026/2319"
+      ]
+    },
+    {
+      "data": "2026-12-09",
+      "mezzo": "F1",
+      "zona": "A",
+      "documenti": []
+    },
+    {
+      "data": "2026-12-10",
+      "mezzo": "F2",
+      "zona": "B",
+      "documenti": [
+        "DDT 2026/2321"
+      ]
+    }
+  ]
+}
