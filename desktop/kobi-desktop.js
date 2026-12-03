@@ -51,8 +51,13 @@ const kobi = createKobi({
       const ok = await desk.cestina(file);
       kobi.dici(ok ? `«${file.name}» è nel Cestino: se ti serve, lo recuperi da lì.` : `Non sono riuscito a buttare «${file.name}».`);
     } else if (azione === 'analizza') {
-      // TODO all'aggancio con lib/ia/kobi-client.js di Mariano: analizzaFile(file) → kobi.esegui(risposta)
-      setTimeout(() => kobi.esegui({ stato: 'parla', testo: `Ho preso «${file.name}». La lettura dei file arriva con l'IA del gestionale.` }), 1500);
+      // come analizzaFile di lib/ia/kobi-client.js: solo file di testo brevi; foto e PDF sono roadmap
+      const testuale = (file.type || '').startsWith('text/') || file.type === 'message/rfc822' || /\.(eml|txt|md|csv|html?|json|log)$/i.test(file.name || '');
+      if (!testuale || file.size > 300000) {
+        kobi.esegui({ stato: 'parla', testo: testuale ? 'Questo file è troppo grande per me: per ora leggo email e documenti di testo brevi.' : 'Per ora leggo email e file di testo. Foto e PDF li imparo presto!' });
+        return;
+      }
+      desk.analizza({ nome: file.name, testo: (await file.text()).slice(0, 20000) }); // risponde l'IA del gestionale (/api/analizza)
     }
   },
 });

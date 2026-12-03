@@ -184,6 +184,26 @@ ipcMain.on('risposta', (_e, id, valore) => { const ok = attese.get(id); if (ok) 
 ipcMain.on('campo', (_e, cosa, id, tipo) => suCampo(cosa, id, tipo));
 ipcMain.handle('rettangolo', (_e, id) => rettangoloCampo(id, false));
 ipcMain.on('azione', (_e, id) => { if (id === 'gestionale') apriCRM('/'); });
+// "Analizzalo": il testo del file va a /api/analizza; se la risposta indica un campo del gestionale aperto, Kobi ci vola
+ipcMain.handle('analizza', async (_e, dati) => {
+  try {
+    const r = await fetch(`${CRM}/api/analizza`, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ nome: String(dati?.nome || ''), testo: String(dati?.testo || '').slice(0, 20000) }),
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!r.ok) throw new Error(String(r.status));
+    const j = await r.json();
+    let indica = null;
+    if (j.indica) { const rect = await rettangoloCampo(j.indica, true); if (rect) indica = { id: String(j.indica), rect }; }
+    chiedi('esegui', [{ stato: j.stato || 'parla', indica, testo: j.testo }]);
+    return true;
+  } catch (err) {
+    log('analizza: errore', String(err));
+    chiedi('esegui', [{ stato: 'avviso', testo: 'Adesso non riesco a leggere il file. Il gestionale è acceso? Riprova tra poco, oppure chiedi a Maria.' }]);
+    return false;
+  }
+});
 // la chat scritta: se il gestionale è aperto risponde lui (sa che pagina hai davanti), altrimenti chiediamo noi a /api/ask
 ipcMain.on('domanda', async (_e, testo) => {
   const q = JSON.stringify(String(testo));

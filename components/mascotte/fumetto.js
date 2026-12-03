@@ -57,6 +57,17 @@ export function creaFumetto({ onClick } = {}) {
       visibile = true;
       return pulsanti.length ? new Promise((r) => { attesa = r; }) : Promise.resolve(null);
     },
+    // cambia il testo e lo riscrive, tenendo i pulsanti e la scelta in attesa (la spiegazione dell'IA arriva dopo quella delle regole)
+    ritesto(testo) {
+      if (!visibile) return false;
+      pieno = String(testo);
+      mostrati = 0;
+      vis.textContent = '';
+      inv.textContent = pieno;
+      sr.textContent = pieno;
+      riga.classList.remove('pronti');
+      return true;
+    },
     nascondi(id = null) {
       visibile = false;
       el.hidden = true;

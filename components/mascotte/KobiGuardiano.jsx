@@ -8,6 +8,7 @@
 import { useEffect } from 'react';
 import { controlla } from '@/elettroforniture-lametine/scripts/regole.mjs';
 import { leggiNumero } from '@/lib/calcoli';
+import { chiedi as chiediIA, spiegaProblemi } from '@/lib/ia/kobi-client';
 
 // lo stesso lettore di numeri del gestionale ("9,16", "9.16"…): le regole vedono esattamente quello che il gestionale salva
 const numero = (v) => leggiNumero(String(v ?? '')) ?? 0;
@@ -80,9 +81,23 @@ export async function guidaPassi(passi, titolo = '') {
   kobi.torna();
 }
 
+// la chat di Kobi (sul desktop arriva dall'HUD): l'IA risponde con le procedure; se ci sono i passi del manuale, Kobi li mostra
+export async function chiediAKobi(testo) {
+  const kobi = window.kobi;
+  if (!kobi) return;
+  kobi.stato('pensa');
+  const r = await chiediIA(testo);
+  const base = { stato: r.stato || 'parla', indica: r.indica || null, testo: r.testo };
+  if (r.passi && r.passi.length) {
+    const scelta = await kobi.esegui({ ...base, pulsanti: [{ id: 'guida', etichetta: 'Fammi vedere', primario: true }, { id: 'no', etichetta: 'Grazie' }] });
+    if (scelta === 'guida') await guidaPassi(r.passi);
+  } else kobi.esegui(base);
+}
+
 export default function KobiGuardiano({ dati }) {
   useEffect(() => {
     window.kobiGuida = guidaPassi;
+    window.kobiChiedi = chiediAKobi;
     const avvisati = new Set(); // con un semplice avviso, la seconda conferma passa anche senza pulsanti
 
     // un problema alla volta: Kobi lo indica e chiede che cosa fare
@@ -101,7 +116,14 @@ export default function KobiGuardiano({ dati }) {
         pulsanti.push(blocco ? { id: 'comunque', etichetta: 'Confermo comunque' } : { id: 'conferma', etichetta: 'Va bene, conferma', primario: !correggibile });
       }
       const coda = altri > 0 ? ` Poi ${altri === 1 ? "c'è un'altra cosa" : `ci sono altre ${altri} cose`} da controllare.` : '';
-      const scelta = await kobi.esegui({ stato: esito.statoKobi, indica: p.campo, testo: p.messaggio + coda, pulsanti });
+      // le regole subito, con il loro messaggio; la spiegazione dell'IA (/api/spiega, circa 5 s) riscrive il fumetto quando arriva
+      let attesa = true;
+      const promessa = kobi.esegui({ stato: esito.statoKobi, indica: p.campo, testo: p.messaggio + coda, pulsanti });
+      spiegaProblemi(esito).then((r) => {
+        if (attesa && r && r.testo && r.origine !== 'regola' && (!r.indica || r.indica === p.campo)) kobi.ritesto(r.testo + coda);
+      }).catch(() => {});
+      const scelta = await promessa;
+      attesa = false;
 
       if (scelta === 'correggi') {
         riempi(campo(form, p.campo), p.suggerimento);
@@ -169,7 +191,7 @@ export default function KobiGuardiano({ dati }) {
       guida(form, esito).catch((err) => console.error('[kobi]', err));
     }
     window.addEventListener('submit', onSubmit, true); // in cattura: prima del gestionale
-    return () => { window.removeEventListener('submit', onSubmit, true); delete window.kobiGuida; };
+    return () => { window.removeEventListener('submit', onSubmit, true); delete window.kobiGuida; delete window.kobiChiedi; };
   }, [dati]);
   return null;
 }

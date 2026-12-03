@@ -962,6 +962,7 @@ export function createKobi(opzioni = {}) {
   const api = {
     esegui, stato, vaiA, torna, dici, zitto, cambiaPersonaggio, schiudi, evolvi, distruggi,
     apriHud, chiudiHud, finestraAttiva,
+    ritesto: (testo) => { attivita(); return fumetto.ritesto(testo); }, // nuovo testo nel fumetto aperto, pulsanti compresi
     seguiFinestra(on) { o.seguiFinestra = !!on; torna(); return true; }, // si siede o no sulla finestra attiva
     // la finestra su cui sta lavorando l'utente (solo sul desktop): contesto per l'IA, non si salva
     contesto: () => (finestra ? { titolo: finestra.titolo, app: finestra.app } : null),

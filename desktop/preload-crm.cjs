@@ -2,7 +2,7 @@
 // Così il codice del Guardiano e dell'IA (window.kobi.esegui…) funziona uguale nel browser e sul desktop.
 const { contextBridge, ipcRenderer } = require('electron');
 
-const METODI = ['esegui', 'stato', 'vaiA', 'torna', 'dici', 'zitto', 'cambiaPersonaggio', 'schiudi', 'evolvi', 'apriHud', 'chiudiHud'];
+const METODI = ['esegui', 'stato', 'vaiA', 'torna', 'dici', 'ritesto', 'zitto', 'cambiaPersonaggio', 'schiudi', 'evolvi', 'apriHud', 'chiudiHud'];
 const kobi = { desktop: true, personaggi: ['pulcino', 'fenice'] };
 for (const m of METODI) kobi[m] = (...args) => ipcRenderer.invoke('kobi', m, ...args);
 contextBridge.exposeInMainWorld('kobi', kobi);
