@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { stileBottone } from "@/components/ui";
+import { stileBottone, stileCampo, stileEtichetta } from "@/components/ui";
 import type { ModificaIban } from "@/lib/dati/tipi";
 
 interface FornitoreBreve {
@@ -35,9 +35,7 @@ export function ModuloCambioIban({
     return (
       <section id="iban-registrata" className="h-fit rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900">
         <h2 className="font-semibold">Richiesta di modifica registrata</h2>
-        <p className="mt-1">
-          L&apos;IBAN in anagrafica non cambia finché non approvano: {approvatori.join(" e ")}.
-        </p>
+        <p className="mt-1">L&apos;IBAN in anagrafica non cambia finché non approvano: {approvatori.join(" e ")}.</p>
         <button type="button" onClick={() => setInviata(false)} className="mt-3 text-amber-900 underline">
           Torna al modulo
         </button>
@@ -68,15 +66,10 @@ export function ModuloCambioIban({
 
       <div className="mt-4 space-y-4 text-sm">
         <div>
-          <label htmlFor="fornitoreId" className="text-xs font-medium text-slate-600">
+          <label htmlFor="fornitoreId" className={stileEtichetta}>
             Fornitore
           </label>
-          <select
-            id="fornitoreId"
-            name="fornitoreId"
-            defaultValue={fornitore.id}
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-          >
+          <select id="fornitoreId" name="fornitoreId" defaultValue={fornitore.id} className={stileCampo}>
             {fornitori.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.ragioneSociale}
@@ -94,27 +87,17 @@ export function ModuloCambioIban({
         </div>
 
         <div>
-          <label htmlFor="nuovoIban" className="text-xs font-medium text-slate-600">
+          <label htmlFor="nuovoIban" className={stileEtichetta}>
             Nuovo IBAN
           </label>
-          <input
-            id="nuovoIban"
-            name="nuovoIban"
-            defaultValue={richiesta.nuovoIban}
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 font-mono"
-          />
+          <input id="nuovoIban" name="nuovoIban" defaultValue={richiesta.nuovoIban} className={`${stileCampo} font-mono`} />
         </div>
 
         <div>
-          <label htmlFor="nuovoIntestatario" className="text-xs font-medium text-slate-600">
+          <label htmlFor="nuovoIntestatario" className={stileEtichetta}>
             Intestatario del nuovo conto
           </label>
-          <input
-            id="nuovoIntestatario"
-            name="nuovoIntestatario"
-            defaultValue={richiesta.nuovoIntestatario}
-            className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2"
-          />
+          <input id="nuovoIntestatario" name="nuovoIntestatario" defaultValue={richiesta.nuovoIntestatario} className={stileCampo} />
         </div>
 
         <label className="flex items-start gap-2">

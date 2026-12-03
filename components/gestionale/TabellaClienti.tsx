@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useDeferredValue, useState } from "react";
 
-import { BarraFido, Bollino, stileTabella as t } from "@/components/ui";
+import { BarraFido, Bollino, stileCampo, stileTabella as t } from "@/components/ui";
 import { euro } from "@/lib/formato";
 
 export interface RigaCliente {
@@ -53,7 +53,7 @@ export function TabellaClienti({ righe }: { righe: RigaCliente[] }) {
           value={cerca}
           onChange={(e) => setCerca(e.target.value)}
           placeholder="Cerca per ragione sociale, partita IVA, città…"
-          className="w-80 rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none"
+          className={`${stileCampo} w-80!`}
         />
         <label className="sr-only" htmlFor="categoria-cliente">
           Categoria
@@ -63,7 +63,7 @@ export function TabellaClienti({ righe }: { righe: RigaCliente[] }) {
           name="categoria"
           value={categoria}
           onChange={(e) => setCategoria(e.target.value)}
-          className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+          className={`${stileCampo} w-auto!`}
         >
           <option value="">Tutte le categorie</option>
           {categorie.map((c) => (
