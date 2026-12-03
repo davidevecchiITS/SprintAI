@@ -65,7 +65,11 @@ const TONI = {
 export type Tono = keyof typeof TONI;
 
 export function Bollino({ tono = "neutro", children }: { tono?: Tono; children: ReactNode }) {
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${TONI[tono]}`}>{children}</span>;
+  return (
+    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium whitespace-nowrap ${TONI[tono]}`}>
+      {children}
+    </span>
+  );
 }
 
 /** Fido ed esposizione: barra colorata e percentuale. */
@@ -84,9 +88,7 @@ export function BarraFido({ esposizione, fido, compatta = false }: { esposizione
       >
         <div className={`h-full ${colore}`} style={{ width: `${Math.min(quota, 1) * 100}%` }} />
       </div>
-      <p className="cifre mt-1 text-xs text-slate-600">
-        {compatta ? pct(quota) : `${euro(esposizione)} su ${euro(fido)} · ${pct(quota)}`}
-      </p>
+      <p className="cifre mt-1 text-xs text-slate-600">{compatta ? pct(quota) : `${euro(esposizione)} su ${euro(fido)} · ${pct(quota)}`}</p>
     </div>
   );
 }
@@ -100,11 +102,23 @@ export function Dato({ etichetta, children }: { etichetta: string; children: Rea
   );
 }
 
-export function Numero({ etichetta, valore, nota, tono }: { etichetta: string; valore: ReactNode; nota?: ReactNode; tono?: "rosso" | "avviso" }) {
+export function Numero({
+  etichetta,
+  valore,
+  nota,
+  tono,
+}: {
+  etichetta: string;
+  valore: ReactNode;
+  nota?: ReactNode;
+  tono?: "rosso" | "avviso";
+}) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <p className="text-xs font-medium text-slate-500">{etichetta}</p>
-      <p className={`cifre mt-1 text-2xl font-semibold ${tono === "rosso" ? "text-red-700" : tono === "avviso" ? "text-amber-700" : "text-slate-900"}`}>
+      <p
+        className={`cifre mt-1 text-2xl font-semibold ${tono === "rosso" ? "text-red-700" : tono === "avviso" ? "text-amber-700" : "text-slate-900"}`}
+      >
         {valore}
       </p>
       {nota && <p className="mt-1 text-xs text-slate-500">{nota}</p>}
@@ -119,6 +133,15 @@ export const stileTabella = {
   riga: "border-b border-slate-100 last:border-0 hover:bg-slate-50",
   td: "px-3 py-2.5 align-top",
 };
+
+/** Caselle di testo, numeri e menu a tendina: grandi, leggibili, con il bordo rosso se il valore non va. */
+export const stileCampo =
+  "block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 shadow-xs transition-colors " +
+  "placeholder:text-slate-400 hover:border-slate-400 focus:border-sky-600 focus:ring-3 focus:ring-sky-600/20 focus:outline-none " +
+  "aria-invalid:border-red-500 aria-invalid:ring-3 aria-invalid:ring-red-500/20 " +
+  "read-only:border-slate-200 read-only:bg-slate-50 read-only:text-slate-600 read-only:hover:border-slate-200";
+
+export const stileEtichetta = "mb-1 block text-sm font-medium text-slate-700";
 
 export const stileBottone = {
   primario:

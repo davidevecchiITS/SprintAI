@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
-import { BarraFido, Bollino, stileBottone } from "@/components/ui";
-import { prezzoProposto, totaliDocumento } from "@/lib/calcoli";
+import { BarraFido, Bollino, stileBottone, stileCampo, stileEtichetta } from "@/components/ui";
+import { CampoNumero } from "./CampoNumero";
+import { leggiNumero, prezzoProposto, scriviNumero, totaliDocumento } from "@/lib/calcoli";
 import type { Causale, Confezione, Ddt, Giorno, RigaDdt, RuoloId, StatoProdotto } from "@/lib/dati/tipi";
 import { data, euro, giorni, num } from "@/lib/formato";
 
@@ -76,10 +77,7 @@ const CAUSALI: { valore: Causale; etichetta: string }[] = [
 let prossimaChiave = 1;
 const rigaVuota = (): RigaModulo => ({ chiave: prossimaChiave++, codice: "", qta: "", um: "", prezzo: "", scontoExtraPct: "0" });
 
-const numero = (s: string) => {
-  const x = Number(s.replace(",", "."));
-  return Number.isFinite(x) ? x : 0;
-};
+const numero = (s: string) => leggiNumero(s) ?? 0;
 
 const domani = (iso: string) => {
   const d = new Date(`${iso}T12:00:00`);
@@ -133,7 +131,7 @@ function statoIniziale(dati: DatiModuloDdt, { clienteId, casoId, data: dataConse
         codice: r.codice,
         qta: String(r.qta),
         um: r.um ?? dati.prodotti.find((p) => p.codice === r.codice)?.um ?? "",
-        prezzo: String(r.prezzo),
+        prezzo: scriviNumero(r.prezzo, 2),
         scontoExtraPct: String(r.scontoExtraPct ?? 0),
       })),
     };
@@ -175,7 +173,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
     aggiornaRiga(chiave, {
       codice,
       um: p?.um ?? "",
-      prezzo: p ? String(prezzoProposto(p, cliente)) : "",
+      prezzo: p ? scriviNumero(prezzoProposto(p, cliente), 2) : "",
     });
   };
 
@@ -187,7 +185,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
       cliente: id,
       righe: x.righe.map((r) => {
         const p = prodottoDi(r.codice);
-        return p ? { ...r, prezzo: String(prezzoProposto(p, nuovo)) } : r;
+        return p ? { ...r, prezzo: scriviNumero(prezzoProposto(p, nuovo), 2) } : r;
       }),
     }));
   };
@@ -197,8 +195,8 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
       <section id="ddt-confermato" className="max-w-2xl rounded-xl border border-emerald-200 bg-emerald-50 p-6">
         <h2 className="text-lg font-semibold text-emerald-900">DDT {confermato.numero} confermato</h2>
         <p className="mt-1 text-sm text-emerald-900">
-          {cliente?.ragioneSociale} · consegna {data(confermato.dataConsegna)} · totale {euro(totali.totale)} IVA inclusa.
-          Il documento è in coda al magazzino per la preparazione.
+          {cliente?.ragioneSociale} · consegna {data(confermato.dataConsegna)} · totale {euro(totali.totale)} IVA inclusa. Il documento è in
+          coda al magazzino per la preparazione.
         </p>
         <div className="mt-4 flex gap-2">
           <button
@@ -241,7 +239,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="sm:col-span-3">
-              <label htmlFor="cliente" className="text-xs font-medium text-slate-600">
+              <label htmlFor="cliente" className={stileEtichetta}>
                 Cliente
               </label>
               <select
@@ -250,7 +248,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
                 required
                 value={s.cliente}
                 onChange={(e) => scegliCliente(e.target.value)}
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                className={stileCampo}
               >
                 <option value="">Scegli il cliente…</option>
                 {dati.clienti.map((c) => (
@@ -261,7 +259,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
               </select>
             </div>
             <div>
-              <label htmlFor="causale" className="text-xs font-medium text-slate-600">
+              <label htmlFor="causale" className={stileEtichetta}>
                 Causale
               </label>
               <select
@@ -269,7 +267,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
                 name="causale"
                 value={s.causale}
                 onChange={(e) => setS((x) => ({ ...x, causale: e.target.value as Causale }))}
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                className={stileCampo}
               >
                 {CAUSALI.map((c) => (
                   <option key={c.valore} value={c.valore}>
@@ -279,7 +277,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
               </select>
             </div>
             <div>
-              <label htmlFor="dataConsegna" className="text-xs font-medium text-slate-600">
+              <label htmlFor="dataConsegna" className={stileEtichetta}>
                 Data di consegna
               </label>
               <input
@@ -290,47 +288,45 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
                 min={dati.oggi}
                 value={s.dataConsegna}
                 onChange={(e) => setS((x) => ({ ...x, dataConsegna: e.target.value }))}
-                className="mt-1 w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
+                className={stileCampo}
               />
             </div>
             <div>
-              <p className="text-xs font-medium text-slate-600">Data documento</p>
-              <p className="mt-1 px-1 py-2 text-sm">{data(dati.oggi)}</p>
+              <p className={stileEtichetta}>Data documento</p>
+              <p className="px-1 py-2.5 text-base">{data(dati.oggi)}</p>
             </div>
           </div>
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+        <section className="@container rounded-xl border border-slate-200 bg-white shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
             <h2 className="text-sm font-semibold">Righe</h2>
-            <button id="ddt-aggiungi-riga" type="button" onClick={() => setS((x) => ({ ...x, righe: [...x.righe, rigaVuota()] }))} className="text-sm text-sky-700 hover:underline">
+            <button
+              id="ddt-aggiungi-riga"
+              type="button"
+              onClick={() => setS((x) => ({ ...x, righe: [...x.righe, rigaVuota()] }))}
+              className="rounded-md px-2 py-1 text-sm font-medium text-sky-700 hover:bg-sky-50"
+            >
               + Aggiungi riga
             </button>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead className="border-b border-slate-200 text-left text-xs text-slate-500">
-                <tr>
-                  <th className="px-3 py-2 font-medium">Articolo</th>
-                  <th className="w-28 px-3 py-2 font-medium">Quantità</th>
-                  <th className="w-16 px-3 py-2 font-medium">U.M.</th>
-                  <th className="w-28 px-3 py-2 font-medium">Prezzo €</th>
-                  <th className="w-24 px-3 py-2 font-medium">Sconto extra %</th>
-                  <th className="w-28 px-3 py-2 text-right font-medium">Importo</th>
-                  <th className="w-10" />
-                </tr>
-              </thead>
-              <tbody>
-                {s.righe.map((r, i) => {
-                  const p = prodottoDi(r.codice);
-                  const atteso = p ? prezzoProposto(p, cliente) : null;
-                  const base = `righe[${i}]`;
-                  const idCampo = (nome: string) => `${base}.${nome}`;
-                  return (
-                    <tr key={r.chiave} className="border-b border-slate-100 align-top last:border-0">
-                      <td className="px-3 py-2">
-                        <label htmlFor={idCampo("codice")} className="sr-only">
-                          Articolo della riga {i + 1}
+          <ol className="divide-y divide-slate-100">
+            {s.righe.map((r, i) => {
+              const p = prodottoDi(r.codice);
+              const atteso = p ? prezzoProposto(p, cliente) : null;
+              const base = `righe[${i}]`;
+              const idCampo = (nome: string) => `${base}.${nome}`;
+              const importo = r.codice ? (totali.righe[indiceTraCompilate(s.righe, i)] ?? 0) : null;
+              return (
+                <li key={r.chiave} className="px-5 py-4" aria-label={`Riga ${i + 1}`}>
+                  <div className="flex items-start gap-3">
+                    <span className="mt-8 flex size-6 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-slate-600">
+                      {i + 1}
+                    </span>
+                    <div className="grid min-w-0 flex-1 grid-cols-2 gap-x-3 gap-y-3 @2xl:grid-cols-12">
+                      <div className="col-span-2 @2xl:col-span-12">
+                        <label htmlFor={idCampo("codice")} className={stileEtichetta}>
+                          Articolo
                         </label>
                         <select
                           id={idCampo("codice")}
@@ -338,7 +334,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
                           required={i === 0}
                           value={r.codice}
                           onChange={(e) => scegliArticolo(r.chiave, e.target.value)}
-                          className="w-full min-w-64 rounded-md border border-slate-300 px-2 py-1.5"
+                          className={stileCampo}
                         >
                           <option value="">Scegli l&apos;articolo…</option>
                           {categorie.map((cat) => (
@@ -348,7 +344,11 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
                                 .map((x) => (
                                   <option key={x.codice} value={x.codice}>
                                     {x.codice} · {x.descrizione}
-                                    {x.stato === "fuori_produzione" ? " (fuori produzione)" : x.stato === "su_ordinazione" ? " (su ordinazione)" : ""}
+                                    {x.stato === "fuori_produzione"
+                                      ? " (fuori produzione)"
+                                      : x.stato === "su_ordinazione"
+                                        ? " (su ordinazione)"
+                                        : ""}
                                   </option>
                                 ))}
                             </optgroup>
@@ -357,102 +357,79 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
                         {p && (
                           <p className="mt-1 text-xs text-slate-500">
                             Listino {euro(p.prezzo)}/{p.um}
-                            {cliente ? ` · per il cliente ${euro(atteso!)}` : ""}
-                            {p.confezione ? ` · ${p.confezione.tipo} da ${num(p.confezione.quantita)} ${p.um}${p.confezione.soloIntera ? ", solo intere" : ""}` : ""}
+                            {p.confezione
+                              ? ` · ${p.confezione.tipo} da ${num(p.confezione.quantita)} ${p.um}${p.confezione.soloIntera ? ", solo confezioni intere" : ""}`
+                              : ""}
                           </p>
                         )}
-                      </td>
-                      <td className="px-3 py-2">
-                        <label htmlFor={idCampo("qta")} className="sr-only">
-                          Quantità della riga {i + 1}
-                        </label>
-                        <input
+                      </div>
+
+                      <div className="@2xl:col-span-3">
+                        <CampoNumero
                           id={idCampo("qta")}
-                          name={idCampo("qta")}
-                          type="number"
-                          inputMode="decimal"
-                          min={0}
-                          step="any"
-                          required={Boolean(r.codice)}
-                          value={r.qta}
-                          onChange={(e) => aggiornaRiga(r.chiave, { qta: e.target.value })}
-                          className="cifre w-full rounded-md border border-slate-300 px-2 py-1.5 text-right"
+                          etichetta="Quantità"
+                          valore={r.qta}
+                          onCambia={(v) => aggiornaRiga(r.chiave, { qta: v })}
+                          suffisso={r.um || undefined}
+                          obbligatorio={Boolean(r.codice)}
+                          aiuto={p ? `Disponibili ${num(p.disponibile)} ${p.um}` : undefined}
                         />
-                        {p && (
-                          <p className="mt-1 text-xs text-slate-500">
-                            disp. {num(p.disponibile)} {p.um}
-                          </p>
-                        )}
-                      </td>
-                      <td className="px-3 py-2">
-                        <label htmlFor={idCampo("um")} className="sr-only">
-                          Unità di misura della riga {i + 1}
+                      </div>
+                      <div className="@2xl:col-span-2">
+                        <label htmlFor={idCampo("um")} className={stileEtichetta}>
+                          U.M.
                         </label>
-                        <input
-                          id={idCampo("um")}
-                          name={idCampo("um")}
-                          readOnly
-                          value={r.um}
-                          className="w-full rounded-md border border-transparent bg-slate-50 px-2 py-1.5 text-slate-600"
-                        />
-                      </td>
-                      <td className="px-3 py-2">
-                        <label htmlFor={idCampo("prezzo")} className="sr-only">
-                          Prezzo della riga {i + 1}
-                        </label>
-                        <input
+                        <input id={idCampo("um")} name={idCampo("um")} readOnly value={r.um} className={`${stileCampo} text-center`} />
+                      </div>
+                      <div className="@2xl:col-span-3">
+                        <CampoNumero
                           id={idCampo("prezzo")}
-                          name={idCampo("prezzo")}
-                          type="number"
-                          inputMode="decimal"
-                          min={0}
-                          step="0.01"
-                          required={Boolean(r.codice)}
-                          value={r.prezzo}
-                          onChange={(e) => aggiornaRiga(r.chiave, { prezzo: e.target.value })}
-                          className="cifre w-full rounded-md border border-slate-300 px-2 py-1.5 text-right"
+                          etichetta="Prezzo €"
+                          valore={r.prezzo}
+                          onCambia={(v) => aggiornaRiga(r.chiave, { prezzo: v })}
+                          suffisso="€"
+                          decimali={2}
+                          obbligatorio={Boolean(r.codice)}
+                          aiuto={atteso !== null && cliente ? `Proposto ${euro(atteso)}` : undefined}
                         />
-                      </td>
-                      <td className="px-3 py-2">
-                        <label htmlFor={idCampo("scontoExtraPct")} className="sr-only">
-                          Sconto extra della riga {i + 1}
-                        </label>
-                        <input
+                      </div>
+                      <div className="@2xl:col-span-2">
+                        <CampoNumero
                           id={idCampo("scontoExtraPct")}
-                          name={idCampo("scontoExtraPct")}
-                          type="number"
-                          inputMode="decimal"
-                          min={0}
+                          etichetta="Sconto extra %"
+                          valore={r.scontoExtraPct}
+                          onCambia={(v) => aggiornaRiga(r.chiave, { scontoExtraPct: v })}
+                          suffisso="%"
                           max={100}
-                          step="0.5"
-                          value={r.scontoExtraPct}
-                          onChange={(e) => aggiornaRiga(r.chiave, { scontoExtraPct: e.target.value })}
-                          className="cifre w-full rounded-md border border-slate-300 px-2 py-1.5 text-right"
                         />
-                      </td>
-                      <td className="cifre px-3 py-3.5 text-right">{r.codice ? euro(totali.righe[indiceTraCompilate(s.righe, i)] ?? 0) : "—"}</td>
-                      <td className="px-1 py-2 text-right">
-                        {s.righe.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() => setS((x) => ({ ...x, righe: x.righe.filter((y) => y.chiave !== r.chiave) }))}
-                            className="rounded px-2 py-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
-                            aria-label={`Togli la riga ${i + 1}`}
-                          >
-                            ×
-                          </button>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                      </div>
+                      <div className="col-span-2 flex flex-col items-end @2xl:col-span-2">
+                        <span className={stileEtichetta}>Importo</span>
+                        <span className="cifre py-2 text-lg font-semibold text-slate-900">{importo !== null ? euro(importo) : "—"}</span>
+                      </div>
+                    </div>
+                    {s.righe.length > 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => setS((x) => ({ ...x, righe: x.righe.filter((y) => y.chiave !== r.chiave) }))}
+                        className="mt-7 rounded-md px-2 py-1 text-lg leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                        aria-label={`Togli la riga ${i + 1}`}
+                        title="Togli la riga"
+                      >
+                        ×
+                      </button>
+                    ) : (
+                      <span className="w-8 shrink-0" aria-hidden />
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
         </section>
 
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <label htmlFor="note" className="text-xs font-medium text-slate-600">
+          <label htmlFor="note" className={stileEtichetta}>
             Note
           </label>
           <textarea
@@ -461,13 +438,17 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
             rows={2}
             value={s.note}
             onChange={(e) => setS((x) => ({ ...x, note: e.target.value }))}
-            className="mt-1 w-full rounded-md border border-slate-300 p-2 text-sm"
+            className={stileCampo}
           />
         </section>
       </div>
 
       <aside className="min-w-0 space-y-6">
-        <section id="ddt-scheda-cliente" className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Scheda del cliente">
+        <section
+          id="ddt-scheda-cliente"
+          className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+          aria-label="Scheda del cliente"
+        >
           {cliente ? (
             <>
               <div className="flex items-start justify-between gap-2">
