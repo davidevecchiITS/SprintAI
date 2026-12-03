@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+/* Font di sistema: la demo gira anche senza internet. */
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", ui-monospace, Consolas, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+/* La pagina non scorre e non "rimbalza": scorre solo l'area del contenuto. */
+html,
+body {
+  height: 100%;
+  overscroll-behavior: none;
+}
+
+body {
+  @apply bg-slate-50 font-sans text-slate-900 antialiased;
+}
+
+/* Numeri allineati nelle tabelle */
+.cifre {
+  font-variant-numeric: tabular-nums;
+}
