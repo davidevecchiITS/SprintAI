@@ -21,7 +21,7 @@ export function creaFumetto({ onClick } = {}) {
   riga.className = 'kobi-pulsanti';
   el.append(sr, p, riga);
   document.body.append(el);
-  el.addEventListener('click', () => { if (!attesa) onClick && onClick(); }); // con i pulsanti si chiude solo scegliendo
+  el.addEventListener('click', () => { if (!attesa && onClick) onClick(); }); // con i pulsanti si chiude solo scegliendo
 
   let pieno = '', mostrati = 0, scade = 0, visibile = false, resta = false, scelta = 0, attesa = null;
   const chiudiAttesa = (id) => { const a = attesa; attesa = null; if (a) a(id); };
