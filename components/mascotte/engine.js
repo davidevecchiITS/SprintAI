@@ -13,6 +13,7 @@ import { PERSONAGGI } from './personaggi.js';
 import { creaFumetto } from './fumetto.js';
 import { creaUovo, creaScintille, pulcinoInSchiusa, SCHIUSA, UOVO_DX } from './schiusa.js';
 import { creaHud, creaCarta, VOCI_HUD, VOCI_FILE, STILE_HUD } from './hud.js';
+import { creaChat, STILE_CHAT } from './chat.js';
 
 export const STATI = ['riposo', 'ascolta', 'pensa', 'parla', 'felice', 'allerta', 'avviso', 'dorme'];
 const ALIAS = {
@@ -28,7 +29,8 @@ export function normalizzaStato(s) {
 }
 
 // pose: un bersaglio di parametri per umore, smorzato a ogni fotogramma (come nel prototipo)
-const BASE = { bob: 1, open: 1, happy: 0, wide: 0, mouth: 0, talk: 0, think: 0, alert: 0, warn: 0, sleep: 0, jump: 0, lean: 0, point: 0, fly: 0, hang: 0 };
+const BASE = { bob: 1, open: 1, happy: 0, wide: 0, mouth: 0, talk: 0, think: 0, alert: 0, warn: 0, sleep: 0, jump: 0, lean: 0, point: 0, fly: 0, hang: 0, ali: 0, fiamma: 0 };
+const GESTI = ['guarda', 'saltello', 'ali', 'fiamma']; // piccoli gesti a riposo: si guarda intorno, saltella, stiracchia le ali, ravviva il fuoco
 const POSE = {
   riposo: {},
   ascolta: { wide: 0.55, lean: 1, bob: 0.6 },
@@ -54,6 +56,14 @@ const STILE = `
   border:inherit;border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
 .kobi-fumetto[data-umore=allerta]{border-color:#c41616}
 .kobi-fumetto[data-umore=avviso]{border-color:#d98200}
+.kobi-fumetto[data-coda=no]::after{display:none}
+.kobi-pulsanti{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;opacity:.35;pointer-events:none;transition:opacity .2s}
+.kobi-pulsanti.pronti{opacity:1;pointer-events:auto}
+.kobi-pulsanti[hidden]{display:none}
+.kobi-pulsanti button{font:600 13px/1 system-ui,"Segoe UI",sans-serif;color:#24161c;background:#fff;border:2px solid #24161c;border-radius:8px;padding:8px 12px;cursor:pointer}
+.kobi-pulsanti button:hover,.kobi-pulsanti button:focus-visible{background:#ffe9d6;outline:none}
+.kobi-pulsanti button[data-primario]{background:#24161c;color:#fff}
+.kobi-fumetto[data-umore=allerta] .kobi-pulsanti button[data-primario]{background:#c41616;border-color:#c41616}
 .kobi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .kobi-menu{position:fixed;min-width:180px;padding:6px;background:#fffdf8;border:2px solid #24161c;border-radius:12px;
   box-shadow:0 6px 20px rgba(36,22,28,.18);font:500 14px/1.3 system-ui,"Segoe UI",sans-serif;color:#24161c}
@@ -82,6 +92,7 @@ export function createKobi(opzioni = {}) {
     voci: VOCI_HUD, // le voci dell'HUD ad arco che si apre cliccando Kobi
     onAzione: null, // (detail: { id }) quando si sceglie una voce dell'HUD; c'è anche l'evento window «kobi:azione»
     onFile: null, // (detail: { azione: 'analizza' | 'elimina', file }) quando gli consegni un file; evento «kobi:file»
+    onDomanda: null, // (detail: { testo }) la domanda scritta nella chat dell'HUD; senza, «Scrivi a Kobi» manda solo kobi:azione
     ...opzioni,
   };
   const { damp, clamp, lerp } = THREE.MathUtils;
@@ -91,7 +102,7 @@ export function createKobi(opzioni = {}) {
   if (!document.getElementById('kobi-stile')) {
     const st = document.createElement('style');
     st.id = 'kobi-stile';
-    st.textContent = STILE + STILE_HUD;
+    st.textContent = STILE + STILE_HUD + STILE_CHAT;
     document.head.append(st);
   }
   const canvas = document.createElement('canvas');
@@ -248,13 +259,14 @@ export function createKobi(opzioni = {}) {
   const COL_FUOCO = FUOCO.norm.map((h) => new THREE.Color(h));
   let hudModo = null, carta = null, rogo = null, fileDrag = null;
   function emetti(tipo, detail) {
-    const cb = tipo === 'azione' ? o.onAzione : o.onFile;
+    const cb = { azione: o.onAzione, file: o.onFile, domanda: o.onDomanda }[tipo];
     try { cb?.(detail); } catch (err) { console.error('[kobi]', err); }
     window.dispatchEvent(new CustomEvent(`kobi:${tipo}`, { detail }));
   }
   const centroKobi = () => ({ cx: sx(S.x), cy: sy(S.y) - 0.95 * PPU });
   function apriHud() {
     if (schiusa || evo) return;
+    zitto(); // il fumetto non resta sotto l'arco
     const { cx, cy } = centroKobi();
     const verso = Math.atan2(view.h / 2 - cy, view.w / 2 - cx); // il ventaglio si apre verso il centro dello schermo
     hud.apri(o.voci, { cx, cy, raggio: 2.6 * PPU, verso, passo: 0.6, vw: view.w, vh: view.h });
@@ -276,9 +288,12 @@ export function createKobi(opzioni = {}) {
     hud.chiudi();
     if (modo === 'file') return decidiFile(id);
     if (id === 'personaggio') { const { cx, cy } = centroKobi(); apriMenu(cx - 220, cy - 140); stato('riposo'); return; }
+    if (id === 'chat' && o.onDomanda) { const t = pg.top(); chat.apri(sx(t.x), sy(t.y), view.w); stato('ascolta'); return; }
     if (id !== 'chat' && id !== 'voce') stato('riposo'); // chat e voce: resta in ascolto
     emetti('azione', { id });
   }
+  // la chat scritta: la domanda va a chi monta Kobi (o.onDomanda), Kobi intanto pensa
+  const chat = creaChat({ zIndex: o.zIndex + 3, onInvia: (testo) => { stato('pensa'); emetti('domanda', { testo }); } });
   // un file lasciato su Kobi: lo tiene sopra la testa e chiede che cosa farne
   function riceviFile(file) {
     zitto();
@@ -353,7 +368,10 @@ export function createKobi(opzioni = {}) {
   let tempo = 0, facing = -0.45, swing = 0, squash = 1, squashV = 0, blinkIn = rand(1, 3), blinkOn = 0;
   let volo = null, press = null, hover = false, grabVX = 0, giro = 0;
   let schiusa = null, evo = null; // le due grandi animazioni: l'uovo che si schiude, il pulcino che diventa fenice
+  let gesto = null, gestoT = 0, gestoIn = 6 + Math.random() * 4;
   const tmpV = new THREE.Vector3();
+  const corpo = { left: 0, top: 0, right: 0, bottom: 0 }, ostacoli = [];
+  let zonaT = 0, zonaK = '';
   const casa = { ...o.casa };
 
   function attivita() {
@@ -389,6 +407,9 @@ export function createKobi(opzioni = {}) {
   }
   function trovaCampo(id) {
     if (id instanceof Element) return id;
+    // un campo di un'altra finestra (app desktop: il CRM aperto accanto). Lo costruisce l'app con o.campoRemoto:
+    // ha getBoundingClientRect(), isConnected, scrollIntoView() e, al posto degli attributi, kobiEvidenzia(tipo) e kobiTogli()
+    if (id && typeof id === 'object') return id.getBoundingClientRect ? id : (o.campoRemoto ? o.campoRemoto(id) : null);
     // prima data-kobi, poi name, poi id: il CRM usa name e id uguali ai percorsi delle regole ("righe[0].prezzo", "dataConsegna"…)
     const k = CSS.escape(String(id));
     const el = document.querySelector(`[data-kobi="${k}"]`) || document.querySelector(`[name="${k}"]`) || document.getElementById(String(id));
@@ -396,16 +417,20 @@ export function createKobi(opzioni = {}) {
     return el;
   }
   function evidenzia() {
-    if (S.campo) S.campo.setAttribute('data-kobi-evidenzia', S.umore === 'allerta' ? 'allerta' : S.umore === 'avviso' ? 'avviso' : 'si');
+    if (!S.campo) return;
+    const tipo = S.umore === 'allerta' ? 'allerta' : S.umore === 'avviso' ? 'avviso' : 'si';
+    if (S.campo.kobiEvidenzia) S.campo.kobiEvidenzia(tipo);
+    else S.campo.setAttribute('data-kobi-evidenzia', tipo);
   }
   function lasciaCampo() {
-    if (S.campo) S.campo.removeAttribute('data-kobi-evidenzia');
+    if (S.campo) { if (S.campo.kobiTogli) S.campo.kobiTogli(); else S.campo.removeAttribute('data-kobi-evidenzia'); }
     S.campo = null;
     S.pointDir = 0;
   }
 
   // ---------------------------------------------------------------- volo: un arco dal punto attuale al bersaglio (che può muoversi)
-  function vola(meta, el) {
+  // arrivo = che cosa diventa una volta atterrato senza campo: 'casa' o 'finestra' (seduto sulla finestra attiva)
+  function vola(meta, el, arrivo = 'casa') {
     if (volo) volo.risolvi(false); // un nuovo volo annulla quello in corso
     if (hud.aperto && hudModo === 'hud') { hudModo = null; hud.chiudi(); }
     lasciaCampo();
@@ -413,7 +438,7 @@ export function createKobi(opzioni = {}) {
     return new Promise((risolvi) => {
       const m = meta() || metaCasa();
       const d = Math.hypot(m.px - sx(S.x), m.py - sy(S.y));
-      volo = { x0: S.x, y0: S.y, t: 0, dur: clamp(0.45 + d / 800, 0.55, 1.6), meta, el, risolvi };
+      volo = { x0: S.x, y0: S.y, t: 0, dur: clamp(0.45 + d / 800, 0.55, 1.6), meta, el, risolvi, arrivo };
     });
   }
   function atterra(m) {
@@ -422,9 +447,10 @@ export function createKobi(opzioni = {}) {
     S.x = wx(m.px); S.y = wy(m.py);
     squashV = -5;
     if (v.el) { S.modo = 'posato'; S.campo = v.el; S.pointDir = m.dir; evidenzia(); }
-    else S.modo = 'casa';
+    else S.modo = v.arrivo;
     v.risolvi(true);
   }
+  const aRiposo = () => S.modo === 'casa' || S.modo === 'finestra'; // non ha niente da fare
   function vaiA(id) {
     attivita();
     chiudiMenu();
@@ -434,17 +460,52 @@ export function createKobi(opzioni = {}) {
     if (r.bottom < 0 || r.top > view.h) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return vola(() => metaCampo(el), el);
   }
+  // torna a riposo: sulla finestra attiva se la segue e c'è posto, altrimenti a casa
   function torna() {
     attivita();
-    if (S.modo === 'casa' && !volo) return Promise.resolve(true);
-    return vola(metaCasa, null);
+    const mf = o.seguiFinestra && metaFinestra();
+    const arrivo = mf ? 'finestra' : 'casa';
+    if (S.modo === arrivo && !volo) return Promise.resolve(true);
+    return vola(mf ? metaFinestra : metaCasa, null, arrivo);
+  }
+
+  // ---------------------------------------------------------------- la finestra attiva del desktop (la manda l'app desktop)
+  // info = { titolo, app, rect: { left, top, width, height } in pixel della finestra di Kobi, massimizzata, minimizzata } oppure null
+  // Il titolo resta sul PC: serve solo a Kobi per sedersi sulla finestra e come contesto per l'IA, e non si salva.
+  let finestra = null;
+  const salutate = new Set(); // programmi già salutati in questa sessione (solo in memoria)
+  const SUGGERIMENTI = [
+    [/outlook|thunderbird|posta|mail/i, 'Se una mail chiede di cambiare IBAN o di pagare in fretta, trascinala su di me prima di rispondere.'],
+    [/gestionale|elettroforniture|kobi crm/i, 'Sono qui: controllo i DDT prima che li confermi.'],
+  ];
+  function metaFinestra() {
+    if (!finestra || finestra.massimizzata || finestra.minimizzata || !finestra.rect) return null;
+    const r = finestra.rect;
+    if (r.top < 2.3 * PPU || r.width < 4 * PPU) return null; // nessuno spazio sopra la finestra: meglio a casa
+    const px = r.left + r.width - 190; // a destra, ma lontano dai pulsanti riduci / ingrandisci / chiudi
+    if (px < PPU || px > view.w - PPU || r.top > view.h - 4) return null;
+    return { px, py: r.top + 1, dir: 0 };
+  }
+  function finestraAttiva(info) {
+    finestra = info && info.rect ? info : null;
+    emetti('finestra', finestra ? { titolo: finestra.titolo, app: finestra.app } : null);
+    if (!aRiposo() || schiusa || evo || press) return; // se sta facendo qualcosa, non lo interrompe
+    if (o.seguiFinestra) torna();
+    if (!finestra) return;
+    const chi = `${finestra.app || ''} ${finestra.titolo || ''}`;
+    const s = SUGGERIMENTI.find(([re]) => re.test(chi));
+    if (s && !salutate.has(s[1]) && S.umore !== 'dorme' && !fumetto.visibile) {
+      salutate.add(s[1]);
+      setTimeout(() => { if (aRiposo() && !fumetto.visibile) dici(s[1]); }, 1300);
+    }
   }
 
   // ---------------------------------------------------------------- parole
+  // opz.pulsanti = [{ id, etichetta, primario }]: restituisce una Promise con l'id scelto (null se il fumetto si chiude prima)
   function dici(testo, opz = {}) {
-    if (testo == null || testo === '') return;
+    if (testo == null || testo === '') return Promise.resolve(null);
     attivita();
-    fumetto.mostra(testo, { resta: opz.resta ?? S.modo !== 'casa' });
+    return fumetto.mostra(testo, { resta: opz.resta ?? !aRiposo(), pulsanti: opz.pulsanti });
   }
   function zitto() { fumetto.nascondi(); }
 
@@ -458,19 +519,22 @@ export function createKobi(opzioni = {}) {
     const el = intenzione.indica ? trovaCampo(intenzione.indica) : null;
     const ok = el ? await vaiA(el) : await torna();
     if (mio !== giro) return false; // nel frattempo è arrivata un'intenzione più nuova
+    // con i pulsanti esegui restituisce la scelta dell'utente (o null); senza, true se è arrivato dove doveva
+    if (intenzione.pulsanti && intenzione.pulsanti.length) return dici(testo || '…', { pulsanti: intenzione.pulsanti });
     if (testo) dici(testo);
     return ok && (!intenzione.indica || !!el);
   }
 
   // ---------------------------------------------------------------- la schiusa: l'uovo cade accanto alla casa ed esce il pulcino
-  function schiudi() {
+  // dall'uovo esce il pulcino; all'avvio dell'app desktop può uscire il personaggio già scelto (la fenice che rinasce)
+  function schiudi(nome = 'pulcino') {
     if (schiusa) return schiusa.promessa;
     if (evo) fineEvoluzione();
     if (volo) { volo.risolvi(false); volo = null; }
     lasciaCampo();
     zitto();
     chiudiMenu();
-    cambiaPersonaggio('pulcino');
+    cambiaPersonaggio(PERSONAGGI[nome] ? nome : 'pulcino');
     const uovo = creaUovo(K, TX);
     uovo.group.rotation.x = 0.16;
     scene.add(uovo.group);
@@ -553,7 +617,16 @@ export function createKobi(opzioni = {}) {
     }
     if (!press) setHover(hit(e.clientX, e.clientY));
     else setHover(true);
+    aggiornaInterattivo(e.target && e.target.closest && e.target.closest('.kobi-hud-btn, .kobi-fumetto, .kobi-menu, .kobi-chat'));
   };
+  // sul desktop la finestra di Kobi lascia passare i clic: l'app deve sapere quando il mouse è su qualcosa di cliccabile
+  let interattivo = false;
+  function aggiornaInterattivo(sopraUI) {
+    const on = hover || !!press || !!sopraUI;
+    if (on === interattivo) return;
+    interattivo = on;
+    o.onInterattivo?.(on);
+  }
   const onDown = (e) => {
     if (e.button !== 0 || !hover || schiusa || evo) return;
     e.preventDefault();
@@ -570,6 +643,7 @@ export function createKobi(opzioni = {}) {
     } else if (hud.aperto && hudModo === 'hud') chiudiHud(); // clic su Kobi: apre e chiude l'HUD ad arco
     else if (!carta) { if (S.umore === 'dorme') stato('riposo'); apriHud(); }
     setHover(hit(e.clientX, e.clientY));
+    aggiornaInterattivo(false);
   };
   const onMenu = (e) => {
     if (!o.menu || !hit(e.clientX, e.clientY)) return;
@@ -581,6 +655,7 @@ export function createKobi(opzioni = {}) {
   const onDocDown = (e) => {
     if (!menu.hidden && !menu.contains(e.target)) chiudiMenu();
     if (hud.aperto && !hud.contiene(e.target) && e.target !== canvas) chiudiHud();
+    if (chat.aperta && !chat.contiene(e.target) && e.target !== canvas) { chat.chiudi(); if (S.umore === 'ascolta') stato('riposo'); }
   };
   // un file trascinato sopra la pagina: Kobi lo guarda quando si avvicina, lo prende se lo lasci su di lui
   const haFile = (e) => !!e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
@@ -619,13 +694,13 @@ export function createKobi(opzioni = {}) {
     S.tUmore += dt;
     if (DURATA[S.umore] && S.tUmore > DURATA[S.umore]) stato('riposo', { daSolo: true });
     if (S.umore === 'parla' && !fumetto.scrive && S.tUmore > 3) stato('riposo', { daSolo: true });
-    if (o.inattivo && S.umore === 'riposo' && S.modo === 'casa' && !fumetto.visibile && tempo - S.ultimo > o.inattivo) stato('dorme', { daSolo: true });
+    if (o.inattivo && S.umore === 'riposo' && aRiposo() && !fumetto.visibile && tempo - S.ultimo > o.inattivo) stato('dorme', { daSolo: true });
 
     // dove sta
     let swingT = 0;
     if (S.modo === 'volo' && volo) {
       const m = volo.meta();
-      if (!m) { const v = volo; volo = null; v.risolvi(false); vola(metaCasa, null); } // il campo è sparito: torna a casa
+      if (!m) { const v = volo; volo = null; v.risolvi(false); S.modo = 'casa'; torna(); } // il bersaglio è sparito: torna a riposo
       else {
         volo.t += dt;
         const k = Math.min(1, volo.t / volo.dur), e = k * k * (3 - 2 * k);
@@ -639,11 +714,15 @@ export function createKobi(opzioni = {}) {
       }
     } else if (S.modo === 'posato') {
       const m = S.campo && metaCampo(S.campo); // segue il campo se la pagina scorre
-      if (!m) vola(metaCasa, null);
+      if (!m) { lasciaCampo(); S.modo = 'casa'; torna(); }
       else { S.x = wx(m.px); S.y = wy(m.py); S.pointDir = m.dir; }
     } else if (S.modo === 'casa') {
       const m = metaCasa();
       S.x = wx(m.px); S.y = wy(m.py);
+    } else if (S.modo === 'finestra') { // seduto sulla barra del titolo della finestra attiva: la segue se la sposti
+      const m = metaFinestra();
+      if (!m) { S.modo = 'casa'; torna(); }
+      else { S.x = damp(S.x, wx(m.px), 14, dt); S.y = damp(S.y, wy(m.py), 14, dt); }
     } else if (S.modo === 'trascina') {
       const nx = wx(mouse.x);
       grabVX = lerp(grabVX, (nx - S.x) / Math.max(dt, 1e-3), 0.25);
@@ -690,13 +769,16 @@ export function createKobi(opzioni = {}) {
     // verso dove guarda il corpo
     const lato = S.modo === 'posato' && S.pointDir ? S.pointDir
       : S.modo === 'schiusa' ? 1
-      : S.modo === 'casa' ? (sx(S.x) > view.w / 2 ? -1 : 1) : S.dir;
+      : S.modo === 'casa' ? (sx(S.x) > view.w / 2 ? -1 : 1)
+      : S.modo === 'finestra' && finestra ? (finestra.rect.left + finestra.rect.width / 2 < sx(S.x) ? -1 : 1) // guarda dentro la finestra
+      : S.dir;
     facing = damp(facing, lato * (S.modo === 'volo' ? 1.0 : 0.45), 6, dt);
 
     // dove guardano gli occhi
     let lx = 0, ly = 0;
     if (S.modo === 'posato' && S.pointDir) { lx = S.pointDir * 0.9; ly = -0.15; }
     else if (schiusa) { lx = 0; ly = 0.2; }
+    else if (gesto === 'guarda') { lx = Math.sin(gestoT * 3.2) * 0.9; ly = 0.15; } // si guarda intorno
     else if (evo) { lx = 0; ly = evo.h < EVO.cambio ? 0.9 : 0; } // guarda in su, verso il fuoco
     else if (S.umore === 'pensa') { lx = 0.4; ly = 0.7; }
     else if (S.umore === 'allerta' || S.umore === 'dorme') { lx = 0; ly = 0; } // ti guarda fisso, o dorme
@@ -730,6 +812,18 @@ export function createKobi(opzioni = {}) {
     }
     if (carta && !carta.via) T.jump = 0; // tiene fermo il file sopra la testa
     if (rogo) Object.assign(T, { mouth: 0.75, wide: 0.9, happy: 0, jump: 0 }); // soffia fuoco
+    // piccoli gesti quando non ha niente da fare, ogni 7-14 secondi
+    const libero = S.umore === 'riposo' && aRiposo() && !volo && !press && !carta && !hud.aperto && !chat.aperta
+      && !fumetto.visibile && !evo && !schiusa && !fileDrag;
+    if (!libero) { if (gesto) { gesto = null; gestoIn = 7 + Math.random() * 7; } }
+    else if (!gesto && (gestoIn -= dt) <= 0) { gesto = GESTI[Math.floor(Math.random() * GESTI.length)]; gestoT = 0; }
+    if (gesto) {
+      gestoT += dt;
+      if (gesto === 'saltello') T.jump = gestoT < 0.75 ? 0.6 : 0;
+      if (gesto === 'ali') T.ali = gestoT < 1.1 ? 1 : 0;
+      if (gesto === 'fiamma') T.fiamma = gestoT < 1.2 ? 1 : 0;
+      if (gestoT > 1.9) { gesto = null; gestoIn = 7 + Math.random() * 7; }
+    }
     const k = S.umore === 'dorme' ? 2.5 : 6;
     for (const key in BASE) P[key] = damp(P[key], T[key], key === 'fly' || key === 'hang' || key === 'point' ? 9 : k, dt);
 
@@ -790,8 +884,25 @@ export function createKobi(opzioni = {}) {
       if (rogo.t > 2.0) fineRogo();
     }
     fx.update(tempo, P, top, sx(S.x) > view.w - 1.6 * PPU ? -1 : 1);
-    fumetto.update(dt, sx(top.x), sy(top.y), view.w, view.h, S.umore, fx.alto(P) * PPU);
+    // il fumetto evita il campo indicato, Kobi, l'HUD e la scheda del file
+    const kx = sx(S.x), ky = sy(S.y);
+    corpo.left = kx - PPU; corpo.right = kx + PPU; corpo.top = ky - 2.5 * PPU; corpo.bottom = ky;
+    ostacoli.length = 0;
+    ostacoli.push(corpo);
+    if (S.campo) { const r = S.campo.getBoundingClientRect(); ostacoli.push({ left: r.left - 8, top: r.top - 8, right: r.right + 8, bottom: r.bottom + 8 }); }
+    if (carta && carta.rect) ostacoli.push({ left: carta.rect.left, top: carta.rect.top, right: carta.rect.left + carta.rect.width, bottom: carta.rect.top + carta.rect.height });
+    if (hud.aperto && hud.rect) ostacoli.push(hud.rect);
+    fumetto.update(dt, sx(top.x), sy(top.y), view.w, view.h, S.umore, fx.alto(P) * PPU, ostacoli, corpo);
     S.parlando = fumetto.scrive;
+    // la zona di Kobi sullo schermo: all'app desktop serve per non far passare sotto clic e file trascinati
+    if (o.onZona) {
+      zonaT -= dt;
+      if (zonaT <= 0) {
+        zonaT = 0.1;
+        const z = holder.visible ? `${Math.round(corpo.left)},${Math.round(corpo.top)},${Math.round(2 * PPU)},${Math.round(2.5 * PPU)}` : '';
+        if (z !== zonaK) { zonaK = z; o.onZona(z ? { x: Math.round(corpo.left), y: Math.round(corpo.top), w: Math.round(2 * PPU), h: Math.round(2.5 * PPU) } : null); }
+      }
+    }
   }
 
   // ---------------------------------------------------------------- avvio e ciclo
@@ -807,7 +918,7 @@ export function createKobi(opzioni = {}) {
     timer.update();
     acc += Math.max(0, Math.min(timer.getDelta(), 0.1));
     // a riposo bastano 30 fotogrammi al secondo: meno lavoro per la GPU integrata
-    const calmo = (S.umore === 'riposo' || S.umore === 'dorme') && S.modo === 'casa' && !press && !evo && !fumetto.visibile
+    const calmo = (S.umore === 'riposo' || S.umore === 'dorme') && aRiposo() && !press && !evo && !fumetto.visibile
       && !scintille.attive && !hud.aperto && !carta && !rogo && !fileDrag;
     if (calmo && acc < 1 / 30) return;
     const dt = Math.min(acc, 0.05);
@@ -827,6 +938,7 @@ export function createKobi(opzioni = {}) {
     window.removeEventListener('drop', onDrop, true);
     document.removeEventListener('pointerdown', onDocDown, true);
     hud.distruggi();
+    chat.distruggi();
     if (carta) carta.el.remove();
     if (rogo) rogo.c.el.remove();
     if (volo) { volo.risolvi(false); volo = null; }
@@ -849,6 +961,13 @@ export function createKobi(opzioni = {}) {
 
   const api = {
     esegui, stato, vaiA, torna, dici, zitto, cambiaPersonaggio, schiudi, evolvi, distruggi,
+    apriHud, chiudiHud, finestraAttiva,
+    ritesto: (testo) => { attivita(); return fumetto.ritesto(testo); }, // nuovo testo nel fumetto aperto, pulsanti compresi
+    seguiFinestra(on) { o.seguiFinestra = !!on; torna(); return true; }, // si siede o no sulla finestra attiva
+    // la finestra su cui sta lavorando l'utente (solo sul desktop): contesto per l'IA, non si salva
+    contesto: () => (finestra ? { titolo: finestra.titolo, app: finestra.app } : null),
+    consegna: riceviFile, // come se l'utente lasciasse un file su Kobi
+    scegli: (id) => { if (hud.aperto) scegli(id); }, // sceglie una voce dell'HUD aperto (anche da comando vocale)
     get umore() { return S.umore; },
     get modo() { return S.modo; },
     get personaggio() { return pg?.nome; },

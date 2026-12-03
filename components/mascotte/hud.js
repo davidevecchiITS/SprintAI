@@ -64,21 +64,25 @@ export function creaHud({ zIndex, onScegli }) {
   el.setAttribute('aria-label', 'Kobi');
   el.style.zIndex = String(zIndex);
   document.body.append(el);
-  let aperto = false, timer = 0;
+  let aperto = false, timer = 0, rect = null;
   return {
     el,
     get aperto() { return aperto; },
+    get rect() { return rect; }, // il rettangolo occupato dai pulsanti (per non metterci sopra il fumetto)
     contiene: (n) => el.contains(n),
     // cx, cy = centro dell'arco (pixel); verso = direzione di mezzo (radianti, y verso il basso); passo = distanza tra i pulsanti
     apri(voci, { cx, cy, raggio, verso, passo = 0.62, vw, vh, modo = 'hud' }) {
       clearTimeout(timer);
       el.replaceChildren();
       el.dataset.modo = modo;
+      rect = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
       const a0 = verso - (passo * (voci.length - 1)) / 2;
       voci.forEach((v, i) => {
         const a = a0 + passo * i;
         const x = Math.min(Math.max(cx + Math.cos(a) * raggio, 32), vw - 32);
         const y = Math.min(Math.max(cy + Math.sin(a) * raggio, 32), vh - 32);
+        rect.left = Math.min(rect.left, x - 30); rect.right = Math.max(rect.right, x + 30);
+        rect.top = Math.min(rect.top, y - 30); rect.bottom = Math.max(rect.bottom, y + 30);
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'kobi-hud-btn';

@@ -6,6 +6,7 @@ Una funzione per file, al massimo 200 parole. Le regole dell'azienda (prezzi, so
 |---|---|---|
 | `01-reso-da-cliente.md` | Registrare un reso da cliente | `/ddt/nuovo` |
 | `02-nuovo-ddt.md` | Compilare e confermare un nuovo DDT | `/ddt/nuovo` |
+| `03-avvisi-di-kobi.md` | Che cosa fare quando Kobi ferma un documento | `/ddt/nuovo` |
 | `04-fornitori-iban.md` | Gestire una richiesta di cambio IBAN | `/posta/[id]` |
 | `05-posta.md` | Leggere un'email | `/posta` |
 | `06-scheda-cliente.md` | Consultare la scheda di un cliente | `/clienti/[id]` |
