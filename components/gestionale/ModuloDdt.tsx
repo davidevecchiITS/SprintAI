@@ -129,10 +129,10 @@ function statoIniziale(dati: DatiModuloDdt, { clienteId, casoId, data: dataConse
       righe: d.righe.map((r: RigaDdt) => ({
         chiave: prossimaChiave++,
         codice: r.codice,
-        qta: String(r.qta),
+        qta: scriviNumero(r.qta),
         um: r.um ?? dati.prodotti.find((p) => p.codice === r.codice)?.um ?? "",
         prezzo: scriviNumero(r.prezzo, 2),
-        scontoExtraPct: String(r.scontoExtraPct ?? 0),
+        scontoExtraPct: scriviNumero(r.scontoExtraPct ?? 0),
       })),
     };
   }
