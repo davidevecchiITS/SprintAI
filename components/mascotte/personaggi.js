@@ -91,6 +91,7 @@ function creaBase(K) {
         if (wg.s === c.pointDir) a += (1.65 + Math.sin(t * 7) * 0.1 - a) * P.point; // l'ala dalla parte del campo lo indica
         a += (0.75 + Math.sin(t * 26 + wg.s * 0.4) * 0.8) * P.fly; // in volo sbattono veloci
         a += (0.9 + Math.sin(t * 5 + wg.s) * 0.25) * P.hang; // appeso al mouse: ali aperte
+        a += (0.85 + Math.sin(t * 9 + wg.s) * 0.12) * P.ali; // si stiracchia le ali
         wg.p.rotation.set(0, 0, wg.s * a);
       }
       // «sto pensando»: un'ala al becco (se non sta indicando con quella)
@@ -98,8 +99,8 @@ function creaBase(K) {
         wings[0].p.rotation.x = -1.0 * P.think;
         wings[0].p.rotation.z -= wings[0].s * 0.5 * P.think;
       }
-      const fs = 1 + 0.35 * P.happy + 0.45 * P.alert + 0.2 * P.warn - 0.5 * P.sleep + 0.1 * P.wide;
-      const flick = 1 + 1.2 * P.alert + 0.5 * P.warn + 0.3 * P.happy - 0.6 * P.sleep + 0.3 * P.think + 0.6 * P.fly;
+      const fs = 1 + 0.35 * P.happy + 0.45 * P.alert + 0.2 * P.warn - 0.5 * P.sleep + 0.1 * P.wide + 0.4 * P.fiamma;
+      const flick = 1 + 1.2 * P.alert + 0.5 * P.warn + 0.3 * P.happy - 0.6 * P.sleep + 0.3 * P.think + 0.6 * P.fly + 0.7 * P.fiamma;
       for (const x of plumes) {
         const amp = (x.kind === 'wing' ? 0.05 : 0.07) * flick;
         x.pl.pivot.rotation.z = x.rz + Math.sin(t * (7 + (x.i % 4)) + x.i * 1.7) * amp + Math.sin(t * 31 + x.i * 5) * 0.12 * P.alert;

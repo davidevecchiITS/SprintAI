@@ -29,7 +29,8 @@ export function normalizzaStato(s) {
 }
 
 // pose: un bersaglio di parametri per umore, smorzato a ogni fotogramma (come nel prototipo)
-const BASE = { bob: 1, open: 1, happy: 0, wide: 0, mouth: 0, talk: 0, think: 0, alert: 0, warn: 0, sleep: 0, jump: 0, lean: 0, point: 0, fly: 0, hang: 0 };
+const BASE = { bob: 1, open: 1, happy: 0, wide: 0, mouth: 0, talk: 0, think: 0, alert: 0, warn: 0, sleep: 0, jump: 0, lean: 0, point: 0, fly: 0, hang: 0, ali: 0, fiamma: 0 };
+const GESTI = ['guarda', 'saltello', 'ali', 'fiamma']; // piccoli gesti a riposo: si guarda intorno, saltella, stiracchia le ali, ravviva il fuoco
 const POSE = {
   riposo: {},
   ascolta: { wide: 0.55, lean: 1, bob: 0.6 },
@@ -367,6 +368,7 @@ export function createKobi(opzioni = {}) {
   let tempo = 0, facing = -0.45, swing = 0, squash = 1, squashV = 0, blinkIn = rand(1, 3), blinkOn = 0;
   let volo = null, press = null, hover = false, grabVX = 0, giro = 0;
   let schiusa = null, evo = null; // le due grandi animazioni: l'uovo che si schiude, il pulcino che diventa fenice
+  let gesto = null, gestoT = 0, gestoIn = 6 + Math.random() * 4;
   const tmpV = new THREE.Vector3();
   const corpo = { left: 0, top: 0, right: 0, bottom: 0 }, ostacoli = [];
   let zonaT = 0, zonaK = '';
@@ -776,6 +778,7 @@ export function createKobi(opzioni = {}) {
     let lx = 0, ly = 0;
     if (S.modo === 'posato' && S.pointDir) { lx = S.pointDir * 0.9; ly = -0.15; }
     else if (schiusa) { lx = 0; ly = 0.2; }
+    else if (gesto === 'guarda') { lx = Math.sin(gestoT * 3.2) * 0.9; ly = 0.15; } // si guarda intorno
     else if (evo) { lx = 0; ly = evo.h < EVO.cambio ? 0.9 : 0; } // guarda in su, verso il fuoco
     else if (S.umore === 'pensa') { lx = 0.4; ly = 0.7; }
     else if (S.umore === 'allerta' || S.umore === 'dorme') { lx = 0; ly = 0; } // ti guarda fisso, o dorme
@@ -809,6 +812,18 @@ export function createKobi(opzioni = {}) {
     }
     if (carta && !carta.via) T.jump = 0; // tiene fermo il file sopra la testa
     if (rogo) Object.assign(T, { mouth: 0.75, wide: 0.9, happy: 0, jump: 0 }); // soffia fuoco
+    // piccoli gesti quando non ha niente da fare, ogni 7-14 secondi
+    const libero = S.umore === 'riposo' && aRiposo() && !volo && !press && !carta && !hud.aperto && !chat.aperta
+      && !fumetto.visibile && !evo && !schiusa && !fileDrag;
+    if (!libero) { if (gesto) { gesto = null; gestoIn = 7 + Math.random() * 7; } }
+    else if (!gesto && (gestoIn -= dt) <= 0) { gesto = GESTI[Math.floor(Math.random() * GESTI.length)]; gestoT = 0; }
+    if (gesto) {
+      gestoT += dt;
+      if (gesto === 'saltello') T.jump = gestoT < 0.75 ? 0.6 : 0;
+      if (gesto === 'ali') T.ali = gestoT < 1.1 ? 1 : 0;
+      if (gesto === 'fiamma') T.fiamma = gestoT < 1.2 ? 1 : 0;
+      if (gestoT > 1.9) { gesto = null; gestoIn = 7 + Math.random() * 7; }
+    }
     const k = S.umore === 'dorme' ? 2.5 : 6;
     for (const key in BASE) P[key] = damp(P[key], T[key], key === 'fly' || key === 'hang' || key === 'point' ? 9 : k, dt);
 
