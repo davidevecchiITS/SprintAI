@@ -56,6 +56,30 @@ export const STILE_HUD = `
 @media (prefers-reduced-motion:reduce){.kobi-hud-btn{transition:opacity .15s}}
 `;
 
+// dove mettere n pulsanti sull'arco senza che escano dallo schermo né si sovrappongano.
+// Nell'angolo lo spazio libero è un quarto di cerchio: prima si ruota il ventaglio verso lo spazio libero,
+// poi si stringono i pulsanti (mai sotto DISTANZA px tra i centri), poi si allarga l'arco. Il limite ai bordi solo alla fine.
+const MARGINE = 34, DISTANZA = 62;
+export function disponi(n, { cx, cy, raggio, verso, passo, vw, vh }) {
+  const posizioni = (r, v, p) => Array.from({ length: n }, (_, i) => {
+    const a = v - (p * (n - 1)) / 2 + p * i;
+    return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
+  });
+  const dentro = ([x, y]) => x >= MARGINE && x <= vw - MARGINE && y >= MARGINE && y <= vh - MARGINE;
+  for (let r = raggio; r <= raggio * 2; r += 10) {
+    const pMin = 2 * Math.asin(Math.min(1, DISTANZA / (2 * r))); // l'angolo che tiene i centri a DISTANZA px
+    for (let p = Math.max(passo, pMin); p >= pMin - 1e-9; p -= 0.03) {
+      for (let k = 0; k <= 40; k++) { // 0, +0.1, -0.1, +0.2, -0.2 … rad attorno al verso di partenza
+        const pos = posizioni(r, verso + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.1, p);
+        if (pos.every(dentro)) return pos;
+      }
+      if (n < 2) break;
+    }
+  }
+  const lim = (v, max) => Math.min(Math.max(v, MARGINE), max - MARGINE); // schermo minuscolo: almeno dentro
+  return posizioni(raggio, verso, passo).map(([x, y]) => [lim(x, vw), lim(y, vh)]);
+}
+
 export function creaHud({ zIndex, onScegli }) {
   const el = document.createElement('div');
   el.className = 'kobi-hud';
@@ -76,11 +100,9 @@ export function creaHud({ zIndex, onScegli }) {
       el.replaceChildren();
       el.dataset.modo = modo;
       rect = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
-      const a0 = verso - (passo * (voci.length - 1)) / 2;
+      const pos = disponi(voci.length, { cx, cy, raggio, verso, passo, vw, vh });
       voci.forEach((v, i) => {
-        const a = a0 + passo * i;
-        const x = Math.min(Math.max(cx + Math.cos(a) * raggio, 32), vw - 32);
-        const y = Math.min(Math.max(cy + Math.sin(a) * raggio, 32), vh - 32);
+        const [x, y] = pos[i];
         rect.left = Math.min(rect.left, x - 30); rect.right = Math.max(rect.right, x + 30);
         rect.top = Math.min(rect.top, y - 30); rect.bottom = Math.max(rect.bottom, y + 30);
         const b = document.createElement('button');
