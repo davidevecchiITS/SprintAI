@@ -8,6 +8,8 @@ npm run dev     # http://localhost:3000
 npm run build   # controllo completo: tipi, lint, prerender
 ```
 
+Il gestionale ascolta solo su `127.0.0.1`: si apre da questo PC (http://localhost:3000), non dagli altri della stessa rete. Vale anche per le route `/api/*`. Per avviarlo a mano su un'altra porta: `npx next dev -H 127.0.0.1 -p 3100`.
+
 Next.js 16.5 (App Router, Cache Components, Turbopack) · React 19 · TypeScript strict · Tailwind CSS 4. Nessun database e nessun log: i dati si leggono dai JSON e basta. Nessuna dipendenza da internet: niente font remoti.
 
 ## Pagine
