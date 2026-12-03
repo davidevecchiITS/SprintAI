@@ -1,0 +1,467 @@
+[
+  {
+    "codice": "CAV-FG16-3G25",
+    "descrizione": "Cavo FG16OR16 0,6/1 kV 3G2,5 mm²",
+    "categoria": "Cavi",
+    "um": "m",
+    "prezzo": 1.45,
+    "iva": 22,
+    "pesoKgPerUm": 0.17,
+    "fornitoreId": "F01",
+    "confezione": {
+      "tipo": "bobina",
+      "quantita": 100,
+      "soloIntera": false
+    },
+    "stato": "attivo",
+    "note": "Si vende anche a taglio (minimo 10 m)."
+  },
+  {
+    "codice": "CAV-FG16-5G6",
+    "descrizione": "Cavo FG16OR16 0,6/1 kV 5G6 mm²",
+    "categoria": "Cavi",
+    "um": "m",
+    "prezzo": 5.9,
+    "iva": 22,
+    "pesoKgPerUm": 0.45,
+    "fornitoreId": "F01",
+    "confezione": {
+      "tipo": "bobina",
+      "quantita": 100,
+      "soloIntera": false
+    },
+    "stato": "attivo",
+    "note": "Si vende anche a taglio (minimo 10 m)."
+  },
+  {
+    "codice": "CAV-FS17-15",
+    "descrizione": "Cavo FS17 450/750 V 1×1,5 mm²",
+    "categoria": "Cavi",
+    "um": "m",
+    "prezzo": 0.22,
+    "iva": 22,
+    "pesoKgPerUm": 0.02,
+    "fornitoreId": "F01",
+    "confezione": {
+      "tipo": "matassa",
+      "quantita": 100,
+      "soloIntera": true
+    },
+    "stato": "attivo"
+  },
+  {
+    "codice": "CAV-FS17-25",
+    "descrizione": "Cavo FS17 450/750 V 1×2,5 mm²",
+    "categoria": "Cavi",
+    "um": "m",
+    "prezzo": 0.34,
+    "iva": 22,
+    "pesoKgPerUm": 0.03,
+    "fornitoreId": "F01",
+    "confezione": {
+      "tipo": "matassa",
+      "quantita": 100,
+      "soloIntera": true
+    },
+    "stato": "attivo"
+  },
+  {
+    "codice": "CAV-FS17-6",
+    "descrizione": "Cavo FS17 450/750 V 1×6 mm²",
+    "categoria": "Cavi",
+    "um": "m",
+    "prezzo": 0.85,
+    "iva": 22,
+    "pesoKgPerUm": 0.07,
+    "fornitoreId": "F01",
+    "confezione": {
+      "tipo": "matassa",
+      "quantita": 100,
+      "soloIntera": true
+    },
+    "stato": "attivo"
+  },
+  {
+    "codice": "CAV-SOL-6",
+    "descrizione": "Cavo solare H1Z2Z2-K 1×6 mm²",
+    "categoria": "Cavi",
+    "um": "m",
+    "prezzo": 1.1,
+    "iva": 22,
+    "pesoKgPerUm": 0.08,
+    "fornitoreId": "F01",
+    "confezione": {
+      "tipo": "bobina",
+      "quantita": 100,
+      "soloIntera": true
+    },
+    "stato": "attivo"
+  },
+  {
+    "codice": "CAV-UTP6",
+    "descrizione": "Cavo dati U/UTP categoria 6",
+    "categoria": "Cavi",
+    "um": "m",
+    "prezzo": 0.48,
+    "iva": 22,
+    "pesoKgPerUm": 0.04,
+    "fornitoreId": "F01",
+    "confezione": {
+      "tipo": "matassa",
+      "quantita": 305,
+      "soloIntera": false
+    },
+    "stato": "attivo"
+  },
+  {
+    "codice": "MT-1PN-16",
+    "descrizione": "Interruttore magnetotermico 1P+N 16 A 4,5 kA curva C",
+    "categoria": "Protezioni",
+    "um": "pz",
+    "prezzo": 14.8,
+    "iva": 22,
+    "pesoKgPerUm": 0.15,
+    "fornitoreId": "F02",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "MT-2P-32",
+    "descrizione": "Interruttore magnetotermico 2P 32 A 6 kA curva C",
+    "categoria": "Protezioni",
+    "um": "pz",
+    "prezzo": 28.9,
+    "iva": 22,
+    "pesoKgPerUm": 0.25,
+    "fornitoreId": "F02",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "DIF-2P-25-A",
+    "descrizione": "Interruttore differenziale puro 2P 25 A 0,03 A tipo A",
+    "categoria": "Protezioni",
+    "um": "pz",
+    "prezzo": 42.5,
+    "iva": 22,
+    "pesoKgPerUm": 0.25,
+    "fornitoreId": "F02",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "DIF-4P-40-A",
+    "descrizione": "Interruttore differenziale puro 4P 40 A 0,03 A tipo A",
+    "categoria": "Protezioni",
+    "um": "pz",
+    "prezzo": 96.4,
+    "iva": 22,
+    "pesoKgPerUm": 0.45,
+    "fornitoreId": "F02",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "MTD-1PN-16",
+    "descrizione": "Magnetotermico differenziale 1P+N 16 A 0,03 A tipo A",
+    "categoria": "Protezioni",
+    "um": "pz",
+    "prezzo": 48.6,
+    "iva": 22,
+    "pesoKgPerUm": 0.2,
+    "fornitoreId": "F02",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "SPD-2P-T2",
+    "descrizione": "Scaricatore di sovratensione 2P tipo 2",
+    "categoria": "Protezioni",
+    "um": "pz",
+    "prezzo": 64,
+    "iva": 22,
+    "pesoKgPerUm": 0.25,
+    "fornitoreId": "F02",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "QD-12M",
+    "descrizione": "Centralino da incasso 12 moduli IP40",
+    "categoria": "Quadri",
+    "um": "pz",
+    "prezzo": 21.5,
+    "iva": 22,
+    "pesoKgPerUm": 0.9,
+    "fornitoreId": "F05",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "QD-24M",
+    "descrizione": "Centralino da parete 24 moduli IP65",
+    "categoria": "Quadri",
+    "um": "pz",
+    "prezzo": 58,
+    "iva": 22,
+    "pesoKgPerUm": 1.8,
+    "fornitoreId": "F05",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "QD-54M",
+    "descrizione": "Quadro metallico 54 moduli con porta",
+    "categoria": "Quadri",
+    "um": "pz",
+    "prezzo": 245,
+    "iva": 22,
+    "pesoKgPerUm": 9.5,
+    "fornitoreId": "F06",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "SC-503",
+    "descrizione": "Scatola da incasso 503",
+    "categoria": "Serie civile",
+    "um": "pz",
+    "prezzo": 0.38,
+    "iva": 22,
+    "pesoKgPerUm": 0.03,
+    "fornitoreId": "F05",
+    "confezione": {
+      "tipo": "scatola",
+      "quantita": 50,
+      "soloIntera": false
+    },
+    "stato": "attivo"
+  },
+  {
+    "codice": "SC-DER-100",
+    "descrizione": "Scatola di derivazione 100×100 IP55",
+    "categoria": "Serie civile",
+    "um": "pz",
+    "prezzo": 2.9,
+    "iva": 22,
+    "pesoKgPerUm": 0.12,
+    "fornitoreId": "F05",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "CIV-PR-1016",
+    "descrizione": "Presa bipasso 10/16 A",
+    "categoria": "Serie civile",
+    "um": "pz",
+    "prezzo": 3.4,
+    "iva": 22,
+    "pesoKgPerUm": 0.04,
+    "fornitoreId": "F02",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "CIV-INT-1P",
+    "descrizione": "Interruttore 1P 16 A",
+    "categoria": "Serie civile",
+    "um": "pz",
+    "prezzo": 3.1,
+    "iva": 22,
+    "pesoKgPerUm": 0.04,
+    "fornitoreId": "F02",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "CIV-PL-3M",
+    "descrizione": "Placca 3 moduli in tecnopolimero bianca",
+    "categoria": "Serie civile",
+    "um": "pz",
+    "prezzo": 2.2,
+    "iva": 22,
+    "pesoKgPerUm": 0.03,
+    "fornitoreId": "F02",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "TUB-COR-25",
+    "descrizione": "Tubo corrugato pesante Ø25 mm",
+    "categoria": "Tubi e canaline",
+    "um": "m",
+    "prezzo": 0.52,
+    "iva": 22,
+    "pesoKgPerUm": 0.08,
+    "fornitoreId": "F05",
+    "confezione": {
+      "tipo": "rotolo",
+      "quantita": 50,
+      "soloIntera": true
+    },
+    "stato": "attivo"
+  },
+  {
+    "codice": "TUB-RIG-20",
+    "descrizione": "Tubo rigido PVC Ø20 mm, barra da 3 m",
+    "categoria": "Tubi e canaline",
+    "um": "pz",
+    "prezzo": 1.95,
+    "iva": 22,
+    "pesoKgPerUm": 0.45,
+    "fornitoreId": "F05",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "CAN-60X40",
+    "descrizione": "Canalina PVC 60×40 mm con coperchio, 2 m",
+    "categoria": "Tubi e canaline",
+    "um": "pz",
+    "prezzo": 9.8,
+    "iva": 22,
+    "pesoKgPerUm": 1.1,
+    "fornitoreId": "F05",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "LED-PAN-60",
+    "descrizione": "Pannello LED 60×60 cm 36 W 4000 K",
+    "categoria": "Illuminazione",
+    "um": "pz",
+    "prezzo": 24.9,
+    "iva": 22,
+    "pesoKgPerUm": 2.4,
+    "fornitoreId": "F03",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "LED-PRO-50",
+    "descrizione": "Proiettore LED 50 W IP65 4000 K",
+    "categoria": "Illuminazione",
+    "um": "pz",
+    "prezzo": 19.8,
+    "iva": 22,
+    "pesoKgPerUm": 0.9,
+    "fornitoreId": "F03",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "LED-TUB-T8",
+    "descrizione": "Tubo LED T8 150 cm 22 W",
+    "categoria": "Illuminazione",
+    "um": "pz",
+    "prezzo": 7.6,
+    "iva": 22,
+    "pesoKgPerUm": 0.25,
+    "fornitoreId": "F03",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "FLU-T8-58",
+    "descrizione": "Lampada fluorescente T8 58 W 150 cm",
+    "categoria": "Illuminazione",
+    "um": "pz",
+    "prezzo": 3.2,
+    "iva": 22,
+    "pesoKgPerUm": 0.3,
+    "fornitoreId": "F03",
+    "confezione": null,
+    "stato": "fuori_produzione",
+    "sostituto": "LED-TUB-T8",
+    "note": "Le lampade fluorescenti lineari T8 non si possono più immettere sul mercato UE dal 2023. Sostituire con LED-TUB-T8."
+  },
+  {
+    "codice": "FV-MOD-450",
+    "descrizione": "Modulo fotovoltaico monocristallino 450 W",
+    "categoria": "Fotovoltaico",
+    "um": "pz",
+    "prezzo": 98,
+    "iva": 22,
+    "pesoKgPerUm": 22,
+    "fornitoreId": "F04",
+    "confezione": {
+      "tipo": "pallet",
+      "quantita": 36,
+      "soloIntera": false
+    },
+    "stato": "attivo"
+  },
+  {
+    "codice": "FV-INV-6K",
+    "descrizione": "Inverter ibrido monofase 6 kW",
+    "categoria": "Fotovoltaico",
+    "um": "pz",
+    "prezzo": 1290,
+    "iva": 22,
+    "pesoKgPerUm": 21,
+    "fornitoreId": "F04",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "FV-BAT-5K",
+    "descrizione": "Batteria di accumulo al litio 5 kWh",
+    "categoria": "Fotovoltaico",
+    "um": "pz",
+    "prezzo": 1850,
+    "iva": 22,
+    "pesoKgPerUm": 48,
+    "fornitoreId": "F04",
+    "confezione": null,
+    "stato": "su_ordinazione",
+    "note": "Disponibile su ordinazione: prossimo arrivo il 14/12/2026."
+  },
+  {
+    "codice": "EV-WB-7K",
+    "descrizione": "Wallbox 7,4 kW monofase con cavo tipo 2",
+    "categoria": "Mobilità elettrica",
+    "um": "pz",
+    "prezzo": 690,
+    "iva": 22,
+    "pesoKgPerUm": 6.5,
+    "fornitoreId": "F04",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "AUT-CONT-25",
+    "descrizione": "Contattore 4P 25 A, bobina 230 V",
+    "categoria": "Automazione",
+    "um": "pz",
+    "prezzo": 32.5,
+    "iva": 22,
+    "pesoKgPerUm": 0.35,
+    "fornitoreId": "F06",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "AUT-CREP",
+    "descrizione": "Interruttore crepuscolare da guida DIN",
+    "categoria": "Automazione",
+    "um": "pz",
+    "prezzo": 27.8,
+    "iva": 22,
+    "pesoKgPerUm": 0.15,
+    "fornitoreId": "F06",
+    "confezione": null,
+    "stato": "attivo"
+  },
+  {
+    "codice": "AUT-ORARIO",
+    "descrizione": "Interruttore orario digitale da guida DIN",
+    "categoria": "Automazione",
+    "um": "pz",
+    "prezzo": 39.9,
+    "iva": 22,
+    "pesoKgPerUm": 0.15,
+    "fornitoreId": "F06",
+    "confezione": null,
+    "stato": "attivo"
+  }
+]

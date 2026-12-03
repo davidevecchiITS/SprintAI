@@ -1,0 +1,250 @@
+[
+  {
+    "codice": "CAV-FG16-3G25",
+    "giacenza": 2300,
+    "impegnato": 400,
+    "ubicazione": "A-01",
+    "inArrivo": null
+  },
+  {
+    "codice": "CAV-FG16-5G6",
+    "giacenza": 650,
+    "impegnato": 100,
+    "ubicazione": "A-02",
+    "inArrivo": null
+  },
+  {
+    "codice": "CAV-FS17-15",
+    "giacenza": 4000,
+    "impegnato": 600,
+    "ubicazione": "A-03",
+    "inArrivo": null
+  },
+  {
+    "codice": "CAV-FS17-25",
+    "giacenza": 3500,
+    "impegnato": 500,
+    "ubicazione": "A-04",
+    "inArrivo": null
+  },
+  {
+    "codice": "CAV-FS17-6",
+    "giacenza": 1200,
+    "impegnato": 200,
+    "ubicazione": "A-05",
+    "inArrivo": null
+  },
+  {
+    "codice": "CAV-SOL-6",
+    "giacenza": 1500,
+    "impegnato": 300,
+    "ubicazione": "A-06",
+    "inArrivo": null
+  },
+  {
+    "codice": "CAV-UTP6",
+    "giacenza": 915,
+    "impegnato": 0,
+    "ubicazione": "A-07",
+    "inArrivo": null
+  },
+  {
+    "codice": "MT-1PN-16",
+    "giacenza": 240,
+    "impegnato": 30,
+    "ubicazione": "B-01",
+    "inArrivo": null
+  },
+  {
+    "codice": "MT-2P-32",
+    "giacenza": 90,
+    "impegnato": 10,
+    "ubicazione": "B-02",
+    "inArrivo": null
+  },
+  {
+    "codice": "DIF-2P-25-A",
+    "giacenza": 60,
+    "impegnato": 8,
+    "ubicazione": "B-03",
+    "inArrivo": null
+  },
+  {
+    "codice": "DIF-4P-40-A",
+    "giacenza": 18,
+    "impegnato": 2,
+    "ubicazione": "B-04",
+    "inArrivo": null
+  },
+  {
+    "codice": "MTD-1PN-16",
+    "giacenza": 70,
+    "impegnato": 6,
+    "ubicazione": "B-05",
+    "inArrivo": null
+  },
+  {
+    "codice": "SPD-2P-T2",
+    "giacenza": 25,
+    "impegnato": 0,
+    "ubicazione": "B-06",
+    "inArrivo": null
+  },
+  {
+    "codice": "QD-12M",
+    "giacenza": 45,
+    "impegnato": 5,
+    "ubicazione": "C-01",
+    "inArrivo": null
+  },
+  {
+    "codice": "QD-24M",
+    "giacenza": 22,
+    "impegnato": 2,
+    "ubicazione": "C-02",
+    "inArrivo": null
+  },
+  {
+    "codice": "QD-54M",
+    "giacenza": 6,
+    "impegnato": 1,
+    "ubicazione": "C-03",
+    "inArrivo": null
+  },
+  {
+    "codice": "SC-503",
+    "giacenza": 3000,
+    "impegnato": 200,
+    "ubicazione": "D-01",
+    "inArrivo": null
+  },
+  {
+    "codice": "SC-DER-100",
+    "giacenza": 400,
+    "impegnato": 40,
+    "ubicazione": "D-02",
+    "inArrivo": null
+  },
+  {
+    "codice": "CIV-PR-1016",
+    "giacenza": 600,
+    "impegnato": 50,
+    "ubicazione": "D-03",
+    "inArrivo": null
+  },
+  {
+    "codice": "CIV-INT-1P",
+    "giacenza": 550,
+    "impegnato": 40,
+    "ubicazione": "D-04",
+    "inArrivo": null
+  },
+  {
+    "codice": "CIV-PL-3M",
+    "giacenza": 500,
+    "impegnato": 40,
+    "ubicazione": "D-05",
+    "inArrivo": null
+  },
+  {
+    "codice": "TUB-COR-25",
+    "giacenza": 2500,
+    "impegnato": 300,
+    "ubicazione": "E-01",
+    "inArrivo": null
+  },
+  {
+    "codice": "TUB-RIG-20",
+    "giacenza": 800,
+    "impegnato": 60,
+    "ubicazione": "E-02",
+    "inArrivo": null
+  },
+  {
+    "codice": "CAN-60X40",
+    "giacenza": 220,
+    "impegnato": 20,
+    "ubicazione": "E-03",
+    "inArrivo": null
+  },
+  {
+    "codice": "LED-PAN-60",
+    "giacenza": 80,
+    "impegnato": 12,
+    "ubicazione": "F-01",
+    "inArrivo": null
+  },
+  {
+    "codice": "LED-PRO-50",
+    "giacenza": 60,
+    "impegnato": 6,
+    "ubicazione": "F-02",
+    "inArrivo": null
+  },
+  {
+    "codice": "LED-TUB-T8",
+    "giacenza": 300,
+    "impegnato": 30,
+    "ubicazione": "F-03",
+    "inArrivo": null
+  },
+  {
+    "codice": "FLU-T8-58",
+    "giacenza": 0,
+    "impegnato": 0,
+    "ubicazione": "—",
+    "inArrivo": null
+  },
+  {
+    "codice": "FV-MOD-450",
+    "giacenza": 72,
+    "impegnato": 0,
+    "ubicazione": "G-01",
+    "inArrivo": null
+  },
+  {
+    "codice": "FV-INV-6K",
+    "giacenza": 5,
+    "impegnato": 0,
+    "ubicazione": "G-02",
+    "inArrivo": null
+  },
+  {
+    "codice": "FV-BAT-5K",
+    "giacenza": 0,
+    "impegnato": 0,
+    "ubicazione": "G-03",
+    "inArrivo": {
+      "quantita": 6,
+      "data": "2026-12-14"
+    }
+  },
+  {
+    "codice": "EV-WB-7K",
+    "giacenza": 8,
+    "impegnato": 1,
+    "ubicazione": "G-04",
+    "inArrivo": null
+  },
+  {
+    "codice": "AUT-CONT-25",
+    "giacenza": 70,
+    "impegnato": 4,
+    "ubicazione": "H-01",
+    "inArrivo": null
+  },
+  {
+    "codice": "AUT-CREP",
+    "giacenza": 30,
+    "impegnato": 2,
+    "ubicazione": "H-02",
+    "inArrivo": null
+  },
+  {
+    "codice": "AUT-ORARIO",
+    "giacenza": 25,
+    "impegnato": 1,
+    "ubicazione": "H-03",
+    "inArrivo": null
+  }
+]

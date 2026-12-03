@@ -1,0 +1,583 @@
+[
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL001",
+    "ragioneSociale": "Impianti Elettrici Greco Antonio",
+    "tipo": "Ditta individuale",
+    "categoria": "Installatore",
+    "partitaIva": "02857610007",
+    "indirizzo": "Via Marconi 45",
+    "cap": "88046",
+    "citta": "Lamezia Terme",
+    "zona": "A",
+    "orarioRicevimento": "7:30–9:00 in magazzino, poi in cantiere",
+    "referente": {
+      "nome": "Antonio Greco",
+      "ruolo": "Titolare",
+      "telefono": "333 0001101",
+      "email": "antonio@impiantigreco.it"
+    },
+    "scontoConcordatoPct": 5,
+    "pagamento": "RiBa 60 gg d.f.f.m.",
+    "fido": 3000,
+    "esposizione": 2450,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "CAV-FS17-15": 300,
+      "CAV-FS17-25": 200,
+      "MT-1PN-16": 12,
+      "DIF-4P-40-A": 2,
+      "SC-503": 100,
+      "CIV-PR-1016": 30,
+      "CIV-PL-3M": 25
+    },
+    "note": "Paga sempre puntuale, ma a fine mese è spesso vicino al fido.",
+    "attivita": [
+      {
+        "data": "2026-11-27",
+        "tipo": "telefonata",
+        "oggetto": "Disponibilità differenziali 4P per quadro villetta",
+        "esito": "Confermati 2 pezzi"
+      },
+      {
+        "data": "2026-11-12",
+        "tipo": "visita",
+        "oggetto": "Cantiere via Po: sopralluogo con Maria",
+        "esito": "Preventivo da inviare"
+      }
+    ],
+    "opportunita": [
+      {
+        "id": "OPP-118",
+        "titolo": "Impianto elettrico villetta via Po",
+        "valore": 4200,
+        "stato": "preventivo inviato"
+      }
+    ]
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL002",
+    "ragioneSociale": "Edil Costruzioni Mazzei S.r.l.",
+    "tipo": "Impresa edile",
+    "categoria": "Impresa",
+    "partitaIva": "03194520002",
+    "indirizzo": "Via del Progresso 8",
+    "cap": "88046",
+    "citta": "Lamezia Terme",
+    "zona": "A",
+    "orarioRicevimento": "8:00–12:00 in cantiere (chiamare il capocantiere)",
+    "referente": {
+      "nome": "Ing. Paolo Mazzei",
+      "ruolo": "Direttore tecnico",
+      "telefono": "333 0001202",
+      "email": "ufficiotecnico@edilmazzei.it"
+    },
+    "scontoConcordatoPct": 8,
+    "pagamento": "Bonifico 90 gg d.f.",
+    "fido": 15000,
+    "esposizione": 6200,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "CAV-FG16-3G25": 400,
+      "TUB-COR-25": 300,
+      "SC-DER-100": 20,
+      "QD-24M": 2
+    },
+    "note": "Tre cantieri aperti a Lamezia: palazzina di 12 appartamenti in via del Progresso.",
+    "attivita": [
+      {
+        "data": "2026-11-30",
+        "tipo": "email",
+        "oggetto": "Programma consegne di dicembre",
+        "esito": "Consegne il venerdì"
+      }
+    ],
+    "opportunita": [
+      {
+        "id": "OPP-121",
+        "titolo": "Fornitura impianti palazzina 12 appartamenti",
+        "valore": 38000,
+        "stato": "in trattativa"
+      }
+    ]
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL003",
+    "ragioneSociale": "Elettrotecnica Ruberto S.n.c.",
+    "tipo": "Installatore",
+    "categoria": "Installatore",
+    "partitaIva": "02561430003",
+    "indirizzo": "Via Fiume Neto 22",
+    "cap": "88100",
+    "citta": "Catanzaro",
+    "zona": "B",
+    "orarioRicevimento": "8:00–12:30",
+    "referente": {
+      "nome": "Marco Ruberto",
+      "ruolo": "Socio",
+      "telefono": "333 0001303",
+      "email": "info@elettrotecnicaruberto.it"
+    },
+    "scontoConcordatoPct": 5,
+    "pagamento": "RiBa 60 gg d.f.f.m.",
+    "fido": 6000,
+    "esposizione": 1900,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "MT-2P-32": 5,
+      "DIF-2P-25-A": 4,
+      "QD-12M": 3
+    },
+    "note": "Lavora soprattutto su capannoni e uffici a Catanzaro.",
+    "attivita": [
+      {
+        "data": "2026-11-25",
+        "tipo": "telefonata",
+        "oggetto": "Richiesta sconto su ordine quadri",
+        "esito": "Concesso 3% extra se ordina entro il 10/12"
+      }
+    ],
+    "opportunita": []
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL004",
+    "ragioneSociale": "Quadri Elettrici Bevilacqua S.r.l.",
+    "tipo": "Quadrista",
+    "categoria": "Industria",
+    "partitaIva": "03021870008",
+    "indirizzo": "Via Nazionale 61",
+    "cap": "88025",
+    "citta": "Maida",
+    "zona": "A",
+    "orarioRicevimento": "8:00–17:00",
+    "referente": {
+      "nome": "Stefania Bevilacqua",
+      "ruolo": "Responsabile acquisti",
+      "telefono": "333 0001404",
+      "email": "acquisti@quadribevilacqua.it"
+    },
+    "scontoConcordatoPct": 10,
+    "pagamento": "Bonifico 60 gg d.f.f.m.",
+    "fido": 12000,
+    "esposizione": 4100,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "AUT-CONT-25": 15,
+      "MT-2P-32": 20,
+      "QD-54M": 3
+    },
+    "note": "Costruisce quadri per l'industria alimentare della piana.",
+    "attivita": [],
+    "opportunita": [
+      {
+        "id": "OPP-125",
+        "titolo": "Quadri per nuova linea di imbottigliamento",
+        "valore": 9500,
+        "stato": "da quotare"
+      }
+    ]
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL005",
+    "ragioneSociale": "Conserve Alimentari Gigliotti S.r.l.",
+    "tipo": "Azienda industriale",
+    "categoria": "Industria",
+    "partitaIva": "02478960001",
+    "indirizzo": "Via dei Mestieri 4, Zona Industriale",
+    "cap": "88046",
+    "citta": "Lamezia Terme",
+    "zona": "A",
+    "orarioRicevimento": "8:00–16:00, ingresso merci lato nord",
+    "referente": {
+      "nome": "Ing. Davide Gigliotti",
+      "ruolo": "Responsabile manutenzione",
+      "telefono": "333 0001505",
+      "email": "manutenzione@conservegigliotti.it"
+    },
+    "scontoConcordatoPct": 6,
+    "pagamento": "Bonifico 60 gg d.f.",
+    "fido": 10000,
+    "esposizione": 3300,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "LED-PAN-60": 10,
+      "LED-PRO-50": 6,
+      "AUT-CREP": 2
+    },
+    "note": "Sta passando tutta l'illuminazione dello stabilimento a LED.",
+    "attivita": [
+      {
+        "data": "2026-11-20",
+        "tipo": "visita",
+        "oggetto": "Relamping reparto confezionamento",
+        "esito": "Ordini a lotti di 12 pannelli"
+      }
+    ],
+    "opportunita": [
+      {
+        "id": "OPP-119",
+        "titolo": "Relamping LED intero stabilimento",
+        "valore": 14500,
+        "stato": "in trattativa"
+      }
+    ]
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL006",
+    "ragioneSociale": "Solare Tirreno Impianti S.r.l.",
+    "tipo": "Installatore fotovoltaico",
+    "categoria": "Installatore",
+    "partitaIva": "03312650001",
+    "indirizzo": "Via Stazione 15",
+    "cap": "89812",
+    "citta": "Pizzo",
+    "zona": "C",
+    "orarioRicevimento": "8:00–13:00",
+    "referente": {
+      "nome": "Giulia Vescio",
+      "ruolo": "Ufficio acquisti",
+      "telefono": "333 0001606",
+      "email": "acquisti@solaretirreno.it"
+    },
+    "scontoConcordatoPct": 7,
+    "pagamento": "Bonifico 30 gg d.f.",
+    "fido": 20000,
+    "esposizione": 8800,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "FV-MOD-450": 60,
+      "FV-INV-6K": 4,
+      "CAV-SOL-6": 500,
+      "FV-BAT-5K": 2,
+      "EV-WB-7K": 2
+    },
+    "note": "Compra il cavo solare sempre a bobine intere da 100 m.",
+    "attivita": [
+      {
+        "data": "2026-12-01",
+        "tipo": "telefonata",
+        "oggetto": "Impianto 12 kWp a Briatico",
+        "esito": "Ordine in arrivo"
+      }
+    ],
+    "opportunita": [
+      {
+        "id": "OPP-124",
+        "titolo": "Fornitura annuale moduli 2027",
+        "valore": 85000,
+        "stato": "in trattativa"
+      }
+    ]
+  },
+  {
+    "chiusuraSettimanale": [
+      "lun",
+      "dom"
+    ],
+    "id": "CL007",
+    "ragioneSociale": "Ferramenta Cimino",
+    "tipo": "Rivendita",
+    "categoria": "Rivenditore",
+    "partitaIva": "02134590005",
+    "indirizzo": "Corso Italia 112",
+    "cap": "88047",
+    "citta": "Nocera Terinese",
+    "zona": "A",
+    "orarioRicevimento": "mar–sab 8:30–12:30",
+    "referente": {
+      "nome": "Rosaria Cimino",
+      "ruolo": "Titolare",
+      "telefono": "333 0001707",
+      "email": "ferramentacimino@ferramentacimino.it"
+    },
+    "scontoConcordatoPct": 10,
+    "pagamento": "Rimessa diretta 30 gg",
+    "fido": 4000,
+    "esposizione": 950,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "CIV-PR-1016": 40,
+      "CIV-INT-1P": 40,
+      "CIV-PL-3M": 40,
+      "SC-503": 200,
+      "LED-TUB-T8": 10
+    },
+    "note": "Il negozio è chiuso il lunedì: non programmare consegne di lunedì.",
+    "attivita": [],
+    "opportunita": []
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL008",
+    "ragioneSociale": "Impiantistica Vescio S.r.l.",
+    "tipo": "Installatore",
+    "categoria": "Installatore",
+    "partitaIva": "02911340006",
+    "indirizzo": "Via Roma 88",
+    "cap": "89900",
+    "citta": "Vibo Valentia",
+    "zona": "C",
+    "orarioRicevimento": "7:30–12:00",
+    "referente": {
+      "nome": "Antonio Vescio",
+      "ruolo": "Amministratore",
+      "telefono": "333 0001808",
+      "email": "info@impiantisticavescio.it"
+    },
+    "scontoConcordatoPct": 5,
+    "pagamento": "RiBa 60 gg d.f.f.m.",
+    "fido": 5000,
+    "esposizione": 1200,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "CAV-FS17-25": 300,
+      "MT-1PN-16": 15
+    },
+    "note": "",
+    "attivita": [],
+    "opportunita": []
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL009",
+    "ragioneSociale": "Elettricista Paonessa Giuseppe",
+    "tipo": "Ditta individuale",
+    "categoria": "Installatore",
+    "partitaIva": "01987450009",
+    "indirizzo": "Via Garibaldi 7",
+    "cap": "88049",
+    "citta": "Soveria Mannelli",
+    "zona": "D",
+    "orarioRicevimento": "7:30–8:30",
+    "referente": {
+      "nome": "Giuseppe Paonessa",
+      "ruolo": "Titolare",
+      "telefono": "333 0001909",
+      "email": "paonessa.impianti@paonessaimpianti.it"
+    },
+    "scontoConcordatoPct": 3,
+    "pagamento": "Contanti o bonifico alla consegna",
+    "fido": 2000,
+    "esposizione": 300,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "CAV-FS17-15": 100,
+      "MT-1PN-16": 6
+    },
+    "note": "",
+    "attivita": [],
+    "opportunita": []
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL010",
+    "ragioneSociale": "Officine Meccaniche Torcasio S.r.l.",
+    "tipo": "Azienda industriale",
+    "categoria": "Industria",
+    "partitaIva": "02745180004",
+    "indirizzo": "Via dell'Artigianato 30",
+    "cap": "88046",
+    "citta": "Lamezia Terme",
+    "zona": "A",
+    "orarioRicevimento": "8:00–17:00",
+    "referente": {
+      "nome": "Salvatore Torcasio",
+      "ruolo": "Responsabile di produzione",
+      "telefono": "333 0002010",
+      "email": "produzione@officinetorcasio.it"
+    },
+    "scontoConcordatoPct": 6,
+    "pagamento": "Bonifico 60 gg d.f.",
+    "fido": 8000,
+    "esposizione": 2100,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "CAV-FG16-5G6": 40,
+      "AUT-CONT-25": 4,
+      "AUT-ORARIO": 1
+    },
+    "note": "Ordina il cavo 5G6 a misura per i collegamenti delle macchine: di solito 30–50 m.",
+    "attivita": [],
+    "opportunita": []
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL011",
+    "ragioneSociale": "Termoidraulica De Sensi S.r.l.",
+    "tipo": "Installatore",
+    "categoria": "Installatore",
+    "partitaIva": "03087210000",
+    "indirizzo": "Viale dei Normanni 15",
+    "cap": "88100",
+    "citta": "Catanzaro",
+    "zona": "B",
+    "orarioRicevimento": "8:00–12:00",
+    "referente": {
+      "nome": "Pietro De Sensi",
+      "ruolo": "Titolare",
+      "telefono": "333 0002111",
+      "email": "info@termoidraulicadesensi.it"
+    },
+    "scontoConcordatoPct": 5,
+    "pagamento": "RiBa 60 gg d.f.f.m.",
+    "fido": 7000,
+    "esposizione": 2600,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "MTD-1PN-16": 8,
+      "QD-12M": 4
+    },
+    "note": "Installa pompe di calore: compra protezioni e centralini.",
+    "attivita": [],
+    "opportunita": []
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL012",
+    "ragioneSociale": "Caruso Elettroimpianti S.r.l.",
+    "tipo": "Installatore",
+    "categoria": "Installatore",
+    "partitaIva": "02690310008",
+    "indirizzo": "Via Santa Ruba 40",
+    "cap": "89900",
+    "citta": "Vibo Valentia",
+    "zona": "C",
+    "orarioRicevimento": "7:30–12:30",
+    "referente": {
+      "nome": "Francesca Caruso",
+      "ruolo": "Ufficio tecnico",
+      "telefono": "333 0002212",
+      "email": "ufficiotecnico@carusoelettroimpianti.it"
+    },
+    "scontoConcordatoPct": 5,
+    "pagamento": "RiBa 60 gg d.f.f.m.",
+    "fido": 6000,
+    "esposizione": 2200,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "CAV-FS17-25": 200,
+      "MTD-1PN-16": 6,
+      "QD-12M": 2
+    },
+    "note": "Zona C: il furgone va a Vibo solo martedì e venerdì.",
+    "attivita": [],
+    "opportunita": []
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL013",
+    "ragioneSociale": "Costruzioni Fazio & Figli S.r.l.",
+    "tipo": "Impresa edile",
+    "categoria": "Impresa",
+    "partitaIva": "03256780002",
+    "indirizzo": "Via Nazionale 140",
+    "cap": "88040",
+    "citta": "Gizzeria",
+    "zona": "A",
+    "orarioRicevimento": "8:00–12:00 in cantiere",
+    "referente": {
+      "nome": "Michele Fazio",
+      "ruolo": "Amministratore",
+      "telefono": "333 0002313",
+      "email": "amministrazione@costruzionifazio.it"
+    },
+    "scontoConcordatoPct": 8,
+    "pagamento": "Bonifico 60 gg d.f.",
+    "fido": 8000,
+    "esposizione": 7640,
+    "scaduto": 1120,
+    "consumoMedioMensile": {
+      "CAV-FG16-3G25": 350,
+      "TUB-COR-25": 250,
+      "QD-24M": 2,
+      "SC-DER-100": 30,
+      "DIF-4P-40-A": 2
+    },
+    "note": "Due fatture scadute a novembre (1.120 €): Anna sta sollecitando. Nuove forniture solo con l'ok di Maria.",
+    "attivita": [
+      {
+        "data": "2026-11-28",
+        "tipo": "telefonata",
+        "oggetto": "Sollecito fatture scadute",
+        "esito": "Promesso bonifico entro il 10/12"
+      }
+    ],
+    "opportunita": []
+  },
+  {
+    "chiusuraSettimanale": [
+      "sab",
+      "dom"
+    ],
+    "id": "CL014",
+    "ragioneSociale": "Illuminazione Amato S.r.l.",
+    "tipo": "Rivendita illuminazione",
+    "categoria": "Rivenditore",
+    "partitaIva": "02398740003",
+    "indirizzo": "Via Indipendenza 31",
+    "cap": "88046",
+    "citta": "Lamezia Terme",
+    "zona": "A",
+    "orarioRicevimento": "9:00–12:30",
+    "referente": {
+      "nome": "Roberto Amato",
+      "ruolo": "Titolare",
+      "telefono": "333 0002414",
+      "email": "info@illuminazioneamato.it"
+    },
+    "scontoConcordatoPct": 10,
+    "pagamento": "RiBa 30 gg d.f.f.m.",
+    "fido": 5000,
+    "esposizione": 1800,
+    "scaduto": 0,
+    "consumoMedioMensile": {
+      "LED-TUB-T8": 30,
+      "LED-PAN-60": 8,
+      "LED-PRO-50": 10
+    },
+    "note": "Fino al 2023 comprava tubi fluorescenti T8: ora vanno proposti i tubi LED.",
+    "attivita": [],
+    "opportunita": []
+  }
+]
