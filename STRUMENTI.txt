@@ -2,7 +2,7 @@ KOBI - GLI STRUMENTI CON CUI È FATTO
 AI Sprint, 3 dicembre 2026 - Squadra Fenice (ITS Academy Cadmo) - sfida Lavoro. Aggiornato al 3 dicembre 2026.
 
 1. CHE COS'È KOBI
-Kobi (Knowledge Oriented Buddy Intelligent) è una mascotte 3D che vive dentro il gestionale aziendale. Indica dove cliccare e ferma l'utente prima che confermi un errore, spiegando il perché. Le regole decidono se c'è un errore; l'intelligenza artificiale lo spiega con le parole della procedura aziendale.
+Kobi (Knowledge Oriented Buddy Intelligent) è una mascotte 3D che vive sul desktop, sopra il gestionale aziendale. Indica dove cliccare e ferma l'utente prima che confermi un errore, spiegando il perché. Le regole decidono se c'è un errore; l'intelligenza artificiale lo spiega con le parole della procedura aziendale.
 L'intelligenza artificiale di Kobi gira tutta in locale, sul portatile della demo: i documenti dell'azienda non escono dal computer e la demo non dipende da internet. Kobi non salva le attività dell'utente: niente database, log o statistiche.
 Kobi è stato costruito dalla Squadra Fenice (ITS Academy Cadmo) all'AI Sprint del 3 dicembre 2026, per la sfida Lavoro.
 
@@ -32,12 +32,13 @@ Tutto gira in locale e ascolta solo su 127.0.0.1.
 - Tailwind CSS 4.3.3, licenza MIT: lo stile delle pagine.
 - TypeScript 5.9.3 (Apache 2.0) ed ESLint 10.16.0 con eslint-config-next 16.5.0 (MIT): controllo del codice durante lo sviluppo.
 - Node.js 26.14, licenza MIT: sviluppo e build del gestionale; esegue il server, il modulo IA e le regole del Guardiano. Il modulo IA (lib/ia/ia.mjs e kobi-client.js) non ha dipendenze esterne: parla con llama-server e con il kit RAG via HTTP.
-Il gestionale non ha database, font remoti o altre dipendenze mentre gira. Si avvia con npm install e poi npm run dev.
+Il gestionale non ha database, font remoti o altre dipendenze mentre gira. Si avvia con npm install e poi npm run demo (npm run dev solo per sviluppare).
 
 ----------
 
 5. LE REGOLE DEL GUARDIANO E L'ANALISI DEI FILE
-- Le regole del Guardiano (elettroforniture-lametine/scripts/regole.mjs) sono 10, da R01 a R10, scritte in JavaScript puro senza librerie esterne. Controllano prezzi, quantità, date di consegna, fido, sconti, unità di misura e confezioni, articoli fuori produzione e il finto cambio IBAN. verifica.mjs le prova sugli 11 casi di prova.
+- Le regole del Guardiano (elettroforniture-lametine/scripts/regole.mjs) sono 10, da R01 a R10, scritte in JavaScript puro senza librerie esterne. Controllano prezzi, quantità, date di consegna, fido, sconti, unità di misura e confezioni, articoli fuori produzione e il finto cambio IBAN. verifica.mjs le prova sugli 11 casi di prova. Funzionano su qualsiasi DDT compilato nel gestionale, non solo sui casi di prova.
+- Il Guardiano si aggancia al gestionale con components/mascotte/KobiGuardiano.jsx, nel layout: alla conferma legge il modulo del DDT (#ddt-form) o del cambio IBAN (#iban-form), chiama le regole e ferma la conferma se c'è un errore. Si attiva solo se c'è Kobi (window.kobi).
 - /api/analizza è il pulsante "Analizzalo" della mascotte: legge i file trascinati su Kobi. Un'email di cambio IBAN (.eml o .txt) la riconosce senza IA, trova il fornitore e la passa alle regole (R10). Per gli altri file di testo, l'IA locale dice in 2 frasi che cosa sono e che cosa farne. Foto e PDF per ora no.
 - La "finta IA" (KOBI_MOTORE=finta) è il piano B: risponde con i messaggi delle regole nello stesso formato, senza il portatile.
 
@@ -45,24 +46,36 @@ Il gestionale non ha database, font remoti o altre dipendenze mentre gira. Si av
 
 6. LA MASCOTTE 3D DI KOBI
 Il codice è in components/mascotte/.
-- Three.js 0.187.0, licenza MIT. La pagina di prova components/mascotte/prova.html lo carica dalla CDN jsDelivr. Nel gestionale arriverà da npm quando la mascotte verrà agganciata: per ora il gestionale esce senza Kobi.
+- Three.js 0.187.0, licenza MIT. Nell'app desktop arriva da npm (desktop/package.json); la pagina di prova components/mascotte/prova.html lo carica dalla CDN jsDelivr.
 - React: componente Mascotte.jsx ('use client').
 - Shader GLSL scritti dalla squadra per il fuoco. Modelli, texture e animazioni sono generati dal codice: nessun file 3D, nessuna immagine esterna, nessuna libreria di animazioni.
-- Pulcino e fenice, schiusa dell'uovo, fumetto, HUD ad arco.
+- Pulcino e fenice, schiusa dell'uovo, fumetto, HUD ad arco, piccoli gesti a riposo.
+- Nel fumetto ci sono i pulsanti del Guardiano: «Correggi», «Confermo comunque» (con il perché nelle Note), «Va bene, conferma» per gli avvisi e «Ho capito» sull'IBAN.
+- La chat scritta si apre dall'HUD (chat.js); la guida passo per passo segue i passi del manuale (window.kobiGuida).
 - Il design viene dallo "Studio Fenice" del 2 dicembre, con prove fatte prima dello sprint.
 
 ----------
 
-7. I DATI USATI DA KOBI NELLA DEMO
-- Elettroforniture Lametine S.r.l. è un'azienda inventata, all'ingrosso di materiale elettrico. Tutti i dati sono sintetici. Partite IVA e IBAN sono costruiti apposta per non essere validi.
-- elettroforniture-lametine/dati/: clienti, prodotti, magazzino, fornitori, calendario, regole e 11 casi di prova.
-- elettroforniture-lametine/procedure/: 6 procedure aziendali per il RAG.
-- manuale/: il manuale del gestionale per il RAG, un file per funzione (in scrittura).
-- demo/: i file da trascinare su Kobi nella demo, email-cambio-iban.eml (dal CASO-09) e ordine-torcasio.txt (in arrivo).
+7. KOBI SUL DESKTOP
+Il codice è in desktop/.
+- Electron 45.6, licenza MIT: l'app desktop. Una finestra trasparente grande quanto lo schermo, sempre in primo piano, in cui vola la mascotte; i clic passano ai programmi sotto, tranne su Kobi, sul fumetto e sull'HUD.
+- Il gestionale si apre in una finestra dell'app, collegata alla mascotte con window.kobi (preload-crm.cjs).
+- Uno script PowerShell (finestra-attiva.ps1) usa le funzioni di Windows (user32) per leggere, ogni 300 millisecondi, titolo, programma e posizione della finestra in primo piano. Kobi si siede sulla sua barra del titolo; se apri la posta o il gestionale saluta una volta con un consiglio; titolo e programma vanno all'IA locale come contesto (kobi.contesto()).
+- Non legge il contenuto delle finestre, non salva niente e non manda niente fuori dal PC.
+In breve: Kobi sa su che finestra lavori, non che cosa c'è dentro; controlla davvero solo il gestionale e i file che gli consegni.
 
 ----------
 
-8. COME È STATO SVILUPPATO KOBI
+8. I DATI USATI DA KOBI NELLA DEMO
+- Elettroforniture Lametine S.r.l. è un'azienda inventata, all'ingrosso di materiale elettrico. Tutti i dati sono sintetici. Partite IVA e IBAN sono costruiti apposta per non essere validi.
+- elettroforniture-lametine/dati/: clienti, prodotti, magazzino, fornitori, calendario, regole e 11 casi di prova.
+- elettroforniture-lametine/procedure/: 6 procedure aziendali per il RAG.
+- manuale/: il manuale del gestionale per il RAG, un file per funzione, 7 schede.
+- demo/: i file da trascinare su Kobi nella demo, email-cambio-iban.eml (dal CASO-09) e ordine-torcasio.txt.
+
+----------
+
+9. COME È STATO SVILUPPATO KOBI
 - Claude Code è stato l'assistente di programmazione, con una sessione per PC (Claude Opus 5.5 sui PC di Davide e di Antonio): Kobi-AI-Mariano per l'IA locale e il RAG sul portatile della demo, Kobi-Gestionale-Tommy per il gestionale, Kobi-Guardiano-Antonio per le regole del Guardiano e la consegna, Kobi-Mascotte-Davide per la mascotte 3D.
 - Per la mascotte: le skill three.js di CloudAI-X/threejs-skills (MIT) come riferimento, e Chrome headless per gli screenshot di verifica.
 - Remote Control di Claude Code: le quattro sessioni si mandano avvisi brevi, per esempio a fine task. Contratti e codice restano in git.
@@ -71,7 +84,7 @@ Il codice è in components/mascotte/.
 
 ----------
 
-9. COME SI COLLEGANO I PEZZI DI KOBI
+10. COME SI COLLEGANO I PEZZI DI KOBI
 a) L'utente preme "Conferma e stampa" nel gestionale.
 b) Le regole del Guardiano girano nel browser: se trovano un errore, Kobi va subito in allerta sul campo sbagliato.
 c) Il server chiama /api/spiega: il kit RAG trova la procedura giusta e Ministral scrive una frase di spiegazione, in circa 5 secondi; intanto Kobi "pensa". I numeri vengono solo dalle regole: se l'IA ne inventa uno, la sua frase si scarta.
