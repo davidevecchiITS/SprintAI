@@ -10,7 +10,7 @@
 // il fumetto e l'HUD. Fuori da React c'è anche window.kobi (stessi metodi).
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 
-const METODI = ['esegui', 'stato', 'vaiA', 'torna', 'dici', 'zitto', 'cambiaPersonaggio', 'schiudi', 'evolvi'];
+const METODI = ['esegui', 'stato', 'vaiA', 'torna', 'dici', 'ritesto', 'zitto', 'cambiaPersonaggio', 'schiudi', 'evolvi'];
 
 const Mascotte = forwardRef(function Mascotte({ altezza = 110, personaggio, schiusa = false, onAzione, onFile }, ref) {
   const kobi = useRef(null);

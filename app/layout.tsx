@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { ElencoMenu, Menu } from "@/components/gestionale/Menu";
-import { azienda, OGGI, OPERATORE_RUOLO, posta } from "@/lib/dati";
+import KobiGuardiano from "@/components/mascotte/KobiGuardiano";
+import { azienda, datiGuardiano, OGGI, OPERATORE_RUOLO, posta } from "@/lib/dati";
 import { dataEstesa } from "@/lib/formato";
 import "./globals.css";
 
@@ -48,6 +49,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             </main>
           </div>
         </div>
+        {/* Kobi: il Guardiano si attiva solo se c'è la mascotte (app desktop di Kobi o <Mascotte />) */}
+        <KobiGuardiano dati={datiGuardiano} />
       </body>
     </html>
   );
