@@ -1,0 +1,132 @@
+KOBI - STRUMENTI USATI PER COSTRUIRLO
+AI Sprint, 3 dicembre 2026 - Squadra Fenice (ITS Academy Cadmo) - sfida Lavoro
+Aggiornato al 3 dicembre 2026
+
+Kobi e' una mascotte 3D che vive dentro il gestionale aziendale: indica dove
+cliccare e ferma l'utente prima che confermi un errore, spiegando il perche'.
+L'intelligenza artificiale gira tutta in locale, sul portatile della demo.
+
+
+1. MODELLI DI INTELLIGENZA ARTIFICIALE (tutti in locale)
+
+- Ministral 3 8B Instruct 2512 (Mistral AI), quantizzato IQ4_XS - licenza Apache 2.0
+  Il modello che scrive le frasi di Kobi: la spiegazione di un errore
+  (/api/spiega), le risposte alle domande (/api/ask) e il riassunto dei file
+  (/api/analizza).
+  Ministral 3 3B Instruct 2512 (Apache 2.0) e' solo il ripiego: nella demo
+  non e' caricato.
+
+- BAAI bge-m3 - licenza MIT
+  Trasforma i testi in vettori (embedding) per cercare per significato.
+
+- BAAI bge-reranker-v2-m3 - licenza Apache 2.0
+  Riordina i pezzi di testo trovati e tiene i piu' pertinenti.
+
+Claude non e' usato nel prodotto: lo usiamo solo come assistente di sviluppo,
+attraverso Claude Code (vedi punto 5).
+
+
+2. INFRASTRUTTURA IA (tutto in locale, solo su 127.0.0.1)
+
+- llama.cpp b12930, compilato con CUDA 12.4 - licenza MIT
+  Fa girare i tre modelli con tre llama-server:
+    embedding porta 8121 - reranker porta 8122 - LLM porta 8123.
+  LLM avviato con: -c 4096 -ngl 99 --jinja --reasoning off -fa on -ctk q8_0 -ctv q8_0
+  Nelle richieste: reasoning_format "none" e response_format json_schema, cosi'
+  il modello risponde solo con un JSON che rispetta lo schema.
+
+- Qdrant 1.19.2 - licenza Apache 2.0 - porta 6333
+  Database dei vettori. Contiene le procedure aziendali e, in una collezione
+  separata, il manuale del gestionale.
+
+- Kit RAG (kit.py servi), in Python con qdrant-client e httpx
+  Indicizza i documenti e fa la ricerca ibrida: per significato (bge-m3) e
+  per parole (BM25 di Qdrant), unite con RRF e poi riordinate dal reranker.
+
+- Portatile della demo: Intel i7-13620H, 16 GB di RAM,
+  NVIDIA RTX 3050 Laptop da 6 GB (tutti i modelli stanno sulla GPU).
+
+
+3. APPLICAZIONE
+
+- Next.js e React - licenza MIT
+  Il gestionale finto (il CRM di Elettroforniture Lametine) e il server con
+  le API /api/ask, /api/spiega e /api/analizza.
+
+- Node.js - licenza MIT
+  Esegue il server, il modulo IA e le regole del Guardiano.
+  Il modulo IA (lib/ia/ia.mjs e kobi-client.js) non ha dipendenze esterne:
+  parla con llama-server e con il kit RAG via HTTP.
+
+- /api/analizza (pulsante "Analizzalo" della mascotte)
+  Legge i file trascinati su Kobi. Un'email di cambio IBAN (.eml o .txt) la
+  riconosce senza IA, trova il fornitore e la passa alle regole (R10). Per
+  gli altri file di testo, l'IA locale dice in 2 frasi che cosa sono e che
+  cosa farne. Foto e PDF per ora no.
+
+- Regole del Guardiano (elettroforniture-lametine/scripts/regole.mjs)
+  10 regole (R01-R10) in JavaScript puro, senza librerie esterne. Trovano gli
+  errori nel DDT e il finto cambio IBAN. verifica.mjs le prova sugli 11 casi.
+
+- La mascotte 3D (components/mascotte/)
+  - Three.js 0.187.0 (MIT): nel gestionale arriva da npm; la pagina di prova
+    components/mascotte/prova.html lo carica dalla CDN jsDelivr.
+  - React: componente Mascotte.jsx ('use client').
+  - Shader GLSL scritti da noi per il fuoco. Modelli, texture e animazioni
+    sono generati dal codice: nessun file 3D, nessuna immagine esterna,
+    nessuna libreria di animazioni.
+  - Pulcino e fenice, schiusa dell'uovo, fumetto, HUD ad arco.
+  - Il design viene dallo "Studio Fenice" del 2 dicembre (prove fatte prima
+    dello sprint).
+
+- "Finta IA" (KOBI_MOTORE=finta)
+  Piano B: risponde con i messaggi delle regole nello stesso formato, senza
+  il portatile.
+
+
+4. DATI
+
+- Elettroforniture Lametine S.r.l.: azienda inventata, all'ingrosso di
+  materiale elettrico. Tutti i dati sono sintetici. Partite IVA e IBAN sono
+  costruiti apposta per non essere validi.
+  elettroforniture-lametine/dati/       clienti, prodotti, magazzino, fornitori,
+                                        calendario, regole, 11 casi di prova
+  elettroforniture-lametine/procedure/  6 procedure aziendali per il RAG
+- manuale/: il manuale del gestionale per il RAG, un file per funzione
+  (in scrittura).
+- demo/: i file da trascinare su Kobi nella demo, email-cambio-iban.eml
+  (dal CASO-09) e ordine-torcasio.txt (in arrivo).
+
+
+5. SVILUPPO E LAVORO DI SQUADRA
+
+- Claude Code: assistente di programmazione, una sessione per PC
+  (con Claude Opus 5.5 sui PC di Davide e di Antonio):
+    Kobi-AI-Mariano         IA locale e RAG, portatile della demo
+    Kobi-Gestionale-Tommy   gestionale (CRM)
+    Kobi-Guardiano-Antonio  regole del Guardiano e consegna
+    Kobi-Mascotte-Davide    mascotte 3D
+- Per la mascotte: le skill three.js di CloudAI-X/threejs-skills (MIT) come
+  riferimento, e Chrome headless per gli screenshot di verifica.
+- Remote Control di Claude Code: le quattro sessioni si mandano avvisi brevi,
+  per esempio a fine task. Contratti e codice restano in git.
+- Git, GitHub e GitHub Desktop: repo davidevecchiITS/SprintAI, un branch per
+  persona, unione su main con pull request.
+- Documento di progetto su claude.ai: "Kobi - l'idea e la struttura per AI Sprint".
+
+
+6. COME SI COLLEGANO I PEZZI
+
+1. L'utente preme "Conferma e stampa" nel gestionale.
+2. Le regole del Guardiano girano nel browser: se trovano un errore, Kobi va
+   subito in allerta sul campo sbagliato.
+3. Il server chiama /api/spiega: il kit RAG trova la procedura giusta e
+   Ministral scrive una frase di spiegazione (circa 5 secondi; intanto Kobi
+   "pensa"). I numeri vengono solo dalle regole: se l'IA ne inventa uno,
+   la sua frase si scarta.
+4. La risposta arriva in JSON e Kobi la dice nel fumetto.
+Le domande libere ("Come faccio un reso?") seguono lo stesso percorso
+attraverso /api/ask.
+Un file trascinato su Kobi passa da /api/analizza. Se e' un'email di cambio
+IBAN, scatta la regola R10, Kobi va in allerta e /api/spiega aggiunge il
+perche' (circa 4 secondi sul CASO-09).
