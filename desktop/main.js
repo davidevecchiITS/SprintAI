@@ -11,7 +11,8 @@ const readline = require('node:readline');
 
 if (!app.requestSingleInstanceLock()) app.quit();
 
-const CRM = (process.env.KOBI_CRM || 'http://localhost:3000').replace(/\/$/, '');
+// 127.0.0.1 e non localhost: il gestionale ascolta solo su 127.0.0.1, e Windows a volte risolve localhost come ::1
+const CRM = (process.env.KOBI_CRM || 'http://127.0.0.1:3000').replace(/\/$/, '');
 let kobiWin = null, crmWin = null, tray = null, watcher = null, chiusura = false;
 let kobiHwnd = 0, interattivo = false, zona = null, cliccabile = null, segui = true, timerVuota = null;
 const attese = new Map();
@@ -25,12 +26,12 @@ const CSS_EVIDENZIA = `[data-kobi-evidenzia]{outline:3px solid #ff8a1a !importan
 const log = (...a) => { if (process.env.KOBI_LOG) console.log('[kobi]', ...a); };
 const invia = (canale, dato) => { if (kobiWin && !kobiWin.isDestroyed()) kobiWin.webContents.send(canale, dato); };
 // chiede qualcosa alla mascotte (nella finestra trasparente) e aspetta la risposta
-function chiedi(metodo, args = []) {
+function chiedi(metodo, args = [], attesaMs = 20000) {
   return new Promise((ok) => {
     const id = ++seq;
     attese.set(id, ok);
     invia('comando', { id, metodo, args });
-    setTimeout(() => { if (attese.has(id)) { attese.delete(id); ok(false); } }, 20000);
+    setTimeout(() => { if (attese.has(id)) { attese.delete(id); ok(null); } }, attesaMs);
   });
 }
 
@@ -202,7 +203,9 @@ ipcMain.handle('kobi', async (_e, metodo, ...args) => {
     if (!rect) return false;
     args[0] = { id, rect };
   }
-  return chiedi(metodo, args);
+  // con i pulsanti nel fumetto si aspetta la scelta dell'utente (fino a 10 minuti)
+  const pulsanti = (metodo === 'esegui' && args[0] && args[0].pulsanti) || (metodo === 'dici' && args[1] && args[1].pulsanti);
+  return chiedi(metodo, args, pulsanti ? 600000 : 20000);
 });
 
 // ---------------------------------------------------------------- icona nella barra delle applicazioni

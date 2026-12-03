@@ -54,6 +54,14 @@ const STILE = `
   border:inherit;border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
 .kobi-fumetto[data-umore=allerta]{border-color:#c41616}
 .kobi-fumetto[data-umore=avviso]{border-color:#d98200}
+.kobi-fumetto[data-coda=no]::after{display:none}
+.kobi-pulsanti{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;opacity:.35;pointer-events:none;transition:opacity .2s}
+.kobi-pulsanti.pronti{opacity:1;pointer-events:auto}
+.kobi-pulsanti[hidden]{display:none}
+.kobi-pulsanti button{font:600 13px/1 system-ui,"Segoe UI",sans-serif;color:#24161c;background:#fff;border:2px solid #24161c;border-radius:8px;padding:8px 12px;cursor:pointer}
+.kobi-pulsanti button:hover,.kobi-pulsanti button:focus-visible{background:#ffe9d6;outline:none}
+.kobi-pulsanti button[data-primario]{background:#24161c;color:#fff}
+.kobi-fumetto[data-umore=allerta] .kobi-pulsanti button[data-primario]{background:#c41616;border-color:#c41616}
 .kobi-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .kobi-menu{position:fixed;min-width:180px;padding:6px;background:#fffdf8;border:2px solid #24161c;border-radius:12px;
   box-shadow:0 6px 20px rgba(36,22,28,.18);font:500 14px/1.3 system-ui,"Segoe UI",sans-serif;color:#24161c}
@@ -486,10 +494,11 @@ export function createKobi(opzioni = {}) {
   }
 
   // ---------------------------------------------------------------- parole
+  // opz.pulsanti = [{ id, etichetta, primario }]: restituisce una Promise con l'id scelto (null se il fumetto si chiude prima)
   function dici(testo, opz = {}) {
-    if (testo == null || testo === '') return;
+    if (testo == null || testo === '') return Promise.resolve(null);
     attivita();
-    fumetto.mostra(testo, { resta: opz.resta ?? !aRiposo() });
+    return fumetto.mostra(testo, { resta: opz.resta ?? !aRiposo(), pulsanti: opz.pulsanti });
   }
   function zitto() { fumetto.nascondi(); }
 
@@ -503,6 +512,8 @@ export function createKobi(opzioni = {}) {
     const el = intenzione.indica ? trovaCampo(intenzione.indica) : null;
     const ok = el ? await vaiA(el) : await torna();
     if (mio !== giro) return false; // nel frattempo è arrivata un'intenzione più nuova
+    // con i pulsanti esegui restituisce la scelta dell'utente (o null); senza, true se è arrivato dove doveva
+    if (intenzione.pulsanti && intenzione.pulsanti.length) return dici(testo || '…', { pulsanti: intenzione.pulsanti });
     if (testo) dici(testo);
     return ok && (!intenzione.indica || !!el);
   }
