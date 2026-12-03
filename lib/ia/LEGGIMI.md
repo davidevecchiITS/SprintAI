@@ -10,8 +10,9 @@ Il modello e la ricerca girano sul portatile della demo, tutti su 127.0.0.1: i d
 | `prova.mjs` | `node lib/ia/prova.mjs [spiega|ask]`: gli 11 casi del Guardiano e 15 domande, con i tempi |
 
 ## Il contratto
-- `POST /api/ask` `{domanda, pagina?, campi?: [{id, etichetta?, valore?}]}` → `{testo, trovato, fonti: [{file, tipo, titolo, estratto}], stato: parla|allerta|avviso, indica: id|null, passi: [id], origine, avvisi, tempi_ms}`
+- `POST /api/ask` `{domanda, pagina?, campi?: [{id, etichetta?, valore?}]}` → `{testo, trovato, fonti: [{file, tipo, titolo, estratto}], stato: parla|allerta|avviso, indica: id|null, passi: [id], schermata: percorso|null, origine, avvisi, tempi_ms}`
   - `passi`: gli id/name del gestionale dalla scheda del manuale usata (per una guida passo per passo); `indica` è il primo visibile, se l'IA non ne sceglie un altro.
+  - `schermata`: la pagina del gestionale della stessa scheda (`/ddt/nuovo`, `/posta`, `/clienti`, `/calendario`; `/posta/[id]` diventa `/posta`). Se il gestionale è chiuso, l'app desktop la apre prima di «Fammi vedere». È `null` se non ci sono passi.
 - `POST /api/spiega` l'uscita di `controlla(doc, dati)` di `regole.mjs` → `{testo, messaggio, perche, fonti, stato: allerta|avviso|felice, indica, esito, problemi, origine, avvisi, tempi_ms}`
   - `testo` = `messaggio` della regola (con tutti i numeri) + `perche`, una frase dell'IA presa dalla procedura. Se l'IA scrive un numero che non c'è né nella regola né nella procedura, la sua frase si scarta.
   - `stato` e `indica` (il campo del primo problema "blocco") li decide il codice, non l'IA.
