@@ -94,8 +94,13 @@ export default function KobiGuardiano({ dati }) {
       const blocco = esito.esito === 'blocco';
       const correggibile = p.suggerimento != null && !!campo(form, p.campo);
       const pulsanti = [];
-      if (correggibile) pulsanti.push({ id: 'correggi', etichetta: 'Correggi', primario: true });
-      pulsanti.push(blocco ? { id: 'comunque', etichetta: 'Confermo comunque' } : { id: 'conferma', etichetta: 'Va bene, conferma', primario: !correggibile });
+      if (form.id === 'iban-form') {
+        // un cambio di IBAN non si conferma «comunque»: la strada è la telefonata al numero in anagrafica (casella nel modulo)
+        pulsanti.push({ id: 'capito', etichetta: 'Ho capito', primario: true });
+      } else {
+        if (correggibile) pulsanti.push({ id: 'correggi', etichetta: 'Correggi', primario: true });
+        pulsanti.push(blocco ? { id: 'comunque', etichetta: 'Confermo comunque' } : { id: 'conferma', etichetta: 'Va bene, conferma', primario: !correggibile });
+      }
       const coda = altri > 0 ? ` Poi ${altri === 1 ? "c'è un'altra cosa" : `ci sono altre ${altri} cose`} da controllare.` : '';
       const scelta = await kobi.esegui({ stato: esito.statoKobi, indica: p.campo, testo: p.messaggio + coda, pulsanti });
 
@@ -108,6 +113,10 @@ export default function KobiGuardiano({ dati }) {
           return;
         }
         return guida(form, nuovo); // resta qualcos'altro (per esempio l'avviso sul fido)
+      }
+      if (scelta === 'capito') {
+        kobi.esegui({ stato: 'felice', testo: 'Bene. Prima di cambiare un IBAN si telefona sempre al numero in anagrafica, mai a quello della mail.' });
+        return;
       }
       if (scelta === 'conferma') { // avviso accettato: il documento parte
         form.dataset.kobiVia = '1';
