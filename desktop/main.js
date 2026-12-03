@@ -150,6 +150,25 @@ ipcMain.on('risposta', (_e, id, valore) => { const ok = attese.get(id); if (ok) 
 ipcMain.on('campo', (_e, cosa, id, tipo) => suCampo(cosa, id, tipo));
 ipcMain.handle('rettangolo', (_e, id) => rettangoloCampo(id, false));
 ipcMain.on('azione', (_e, id) => { if (id === 'gestionale') apriCRM('/'); });
+// apre il gestionale su una pagina e, appena il Guardiano è pronto (window.kobiGuida), fa partire la guida passo per passo
+async function guidaNelGestionale(passi, schermata) {
+  const giaAperto = crmWin && !crmWin.isDestroyed();
+  const caricato = new Promise((ok) => {
+    const t = setTimeout(ok, 15000);
+    const attacca = () => crmWin.webContents.once('did-finish-load', () => { clearTimeout(t); ok(); });
+    if (giaAperto) attacca();
+    apriCRM(schermata);
+    if (!giaAperto) attacca();
+  });
+  await caricato;
+  if (!crmWin || crmWin.isDestroyed()) return;
+  const js = `new Promise((ok) => { const t = Date.now(); (function p() {
+    if (typeof window.kobiGuida === 'function') { window.kobiGuida(${JSON.stringify(passi)}, '', ${JSON.stringify(schermata)}); ok(true); }
+    else if (Date.now() - t < 10000) setTimeout(p, 200); else ok(false);
+  })(); })`;
+  const ok = await crmWin.webContents.executeJavaScript(js, true).catch(() => false);
+  log('guida nel gestionale:', schermata, ok);
+}
 // "Analizzalo": il testo del file va a /api/analizza; se la risposta indica un campo del gestionale aperto, Kobi ci vola
 ipcMain.handle('analizza', async (_e, dati) => {
   try {
@@ -182,7 +201,11 @@ ipcMain.on('domanda', async (_e, testo) => {
     const r = await fetch(`${CRM}/api/ask`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ domanda: String(testo) }) });
     if (!r.ok) throw new Error(String(r.status));
     const j = await r.json();
-    chiedi('esegui', [{ stato: j.stato || 'parla', testo: j.testo || j.risposta || 'Non lo trovo nelle procedure.' }]);
+    const base = { stato: j.stato || 'parla', testo: j.testo || j.risposta || 'Non lo trovo nelle procedure.' };
+    if (!Array.isArray(j.passi) || !j.passi.length) { chiedi('esegui', [base]); return; }
+    // ci sono i passi del manuale: «Fammi vedere» apre il gestionale sulla pagina giusta e lì parte la guida
+    const scelta = await chiedi('esegui', [{ ...base, pulsanti: [{ id: 'guida', etichetta: 'Fammi vedere', primario: true }, { id: 'no', etichetta: 'Grazie' }] }], 600000);
+    if (scelta === 'guida') guidaNelGestionale(j.passi, j.schermata || '/');
   } catch (err) {
     log('domanda: errore', String(err));
     chiedi('esegui', [{ stato: 'parla', testo: "Non riesco a raggiungere l'IA: il gestionale è acceso? Aprilo dal mio menu." }]);
