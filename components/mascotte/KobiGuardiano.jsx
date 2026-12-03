@@ -7,11 +7,10 @@
 // I dati (listino, clienti, calendario…) arrivano dal layout, che è un componente server: <KobiGuardiano dati={datiGuardiano} />
 import { useEffect } from 'react';
 import { controlla } from '@/elettroforniture-lametine/scripts/regole.mjs';
+import { leggiNumero } from '@/lib/calcoli';
 
-const numero = (v) => {
-  const n = parseFloat(String(v ?? '').replace(/\s/g, '').replace(',', '.'));
-  return Number.isFinite(n) ? n : 0;
-};
+// lo stesso lettore di numeri del gestionale ("9,16", "9.16"…): le regole vedono esattamente quello che il gestionale salva
+const numero = (v) => leggiNumero(String(v ?? '')) ?? 0;
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // il DDT letto dai name del form: "righe[0].prezzo", "dataConsegna", "clienteId"…
