@@ -63,8 +63,39 @@ kobi.stato('pensa');                                   // mentre /api/spiega lav
 kobi.dici(testo);                                      // quando arriva la spiegazione, dopo circa 5 s
 ```
 
+## Kobi sul desktop (cartella `desktop/`)
+
+App Electron: Kobi libero sopra Windows, sempre in primo piano.
+- **Clic**: passano alle app sotto, tranne quando il mouse è su Kobi, sull'HUD o sul fumetto.
+- **Finestra attiva**: `finestra-attiva.ps1` dice su quale finestra lavori (titolo, programma, posizione: niente contenuto, niente salvataggi). Kobi si siede sulla sua barra del titolo.
+- **Gestionale**: si apre in una sua finestra, dall'icona a uovo nella barra delle applicazioni o dall'HUD ("Apri il gestionale"). Lì la pagina ha `window.kobi` e Kobi vola sui campi.
+- **File**: "Brucialo" manda il file trascinato nel **Cestino** di Windows, da cui si recupera.
+
+Avvio, con il gestionale acceso su 127.0.0.1:3000:
+
+```bash
+cd desktop
+npm install
+npm start
+```
+
+**L'uovo sul desktop:** `node crea-collegamento.cjs` (dentro `desktop/`, dopo `npm install`) disegna `kobi.ico` e crea sul desktop di Windows il collegamento «Kobi» con l'icona a uovo. Con un doppio clic l'uovo si schiude ed esce Kobi.
+
+Per le prove: `KOBI_APRI=/ddt/nuovo?caso=CASO-03` apre il gestionale dopo la schiusa; `KOBI_PROVA=1` preme anche Conferma; `KOBI_LOG=1` scrive il log.
+
+## Il Guardiano nel gestionale
+
+`KobiGuardiano.jsx`, montato in `app/layout.tsx`, si attiva solo se c'è `window.kobi`.
+- Intercetta la conferma di `#ddt-form` e `#iban-form`, fa decidere `regole.mjs` e manda Kobi sul campo.
+- Nel fumetto:
+  - **Correggi** riempie il campo con il suggerimento della regola e ricontrolla;
+  - **Confermo comunque** vuole il perché nelle Note;
+  - **Va bene, conferma** lascia passare gli avvisi.
+- `esegui({ …, pulsanti: [{ id, etichetta, primario }] })` restituisce l'id scelto.
+
 ## HUD ed eventi
 
+- **Scrivi a Kobi:** se c'è `onDomanda({ testo })`, l'HUD apre una casella sopra Kobi e lui intanto "pensa". Sul desktop la domanda va al gestionale (`window.kobiChiedi`) oppure a `/api/ask`.
 - **Clic su Kobi:** si apre l'HUD ad arco con le voci "Ritaglia lo schermo", "Scrivi a Kobi", "Parla con Kobi" e "Cambia personaggio". Il motore manda solo l'evento: le funzioni vere le collega il gestionale.
   - Callback: `onAzione({ id })`.
   - Evento: `window` riceve `kobi:azione`, con `id` uguale a `ritaglio`, `chat` o `voce`.

@@ -191,3 +191,6 @@ next-env.d.ts
 !.env.example
 .vercel
 npm-debug.log*
+
+# brag: video di presentazione generato in locale
+brag-output/

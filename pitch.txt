@@ -1,0 +1,100 @@
+Ho cercato le pratiche consolidate (Y Combinator, Sequoia, Minto, Duarte, Raskin) e i dati più recenti su come vengono letti i pitch. Ecco cosa ne esce, applicabile sia a investitori sia ad aziende clienti o partner.
+
+## 1. Prima delle slide: obiettivo, pubblico, messaggio
+
+- **Decidi la richiesta prima di tutto.** Cosa vuoi ottenere alla fine? Un incontro, un progetto pilota, un investimento, un voto. Y Combinator insiste che la richiesta sia esplicita, non "cosa ne pensate?".
+- **Una frase sola.** Il test di Y Combinator: scrivi in due frasi cosa fai e mandale via email a un amico sveglio. Se ti fa domande per capire, riscrivi. Michael Seibel lo dice così: "Your elevator pitch should be like baby food", cioè semplice, niente gergo, niente "piattaforma".
+- **Prima la risposta, poi le ragioni.** Con i dirigenti vale il principio della piramide di Barbara Minto (McKinsey): la conclusione in apertura, poi gli argomenti raggruppati.
+- **Conosci chi ascolta.** Per un'azienda, studia prima la sua strategia di innovazione pubblicata e cosa hanno detto i suoi dirigenti nelle interviste, così sai quali obiettivi aiuti a raggiungere.
+
+## 2. Quattro strutture collaudate: scegli in base al pubblico
+
+| Struttura | Come funziona | Quando usarla |
+|---|---|---|
+| **Sequoia / Y Combinator** | Scopo → problema → soluzione → perché ora → mercato → concorrenza → prodotto → modello di business → team → numeri e richiesta | Investitori, giurie con profilo business |
+| **Narrazione strategica (Andy Raskin)** | 1. un grande cambiamento nel mondo; 2. chi si adatta vince, chi no perde; 3. la "terra promessa", il futuro possibile; 4. il prodotto come strumento per arrivarci; 5. le prove | Vendere ad aziende: Zuora e Salesforce sono gli esempi classici |
+| **Sparkline (Nancy Duarte)** | Si alterna più volte "com'è oggi" e "come potrebbe essere", e si chiude con un invito all'azione | Presentazioni dal vivo che devono convincere ed emozionare |
+| **SCQA (Minto)** | Situazione → complicazione → domanda → risposta | Aprire davanti a dirigenti con poco tempo |
+
+Il consiglio più interessante per le aziende viene da Raskin: lo schema "hai un problema, io ho la soluzione" rischia di suonare arrogante e porta al confronto voce per voce con i concorrenti. Funziona meglio partire da un cambiamento in atto che rende urgente agire, e puntare su cosa si rischia, non solo sul fastidio di oggi.
+
+## 3. Cosa dicono i dati
+
+- **Le prime slide decidono.** Dati Storydoc 2026 su 1,3 milioni di sessioni:
+  - il 31% dei lettori chiude entro 10 secondi;
+  - l'82% di chi arriva alla quarta slide legge tutto.
+
+  Anche Waveup, che ha analizzato oltre 1.000 presentazioni, dice che si decide entro le prime quattro slide.
+- **Lunghezza:** 10–18 slide per una presentazione da inviare. Quelle da circa 10 slide vengono lette fino in fondo nel 32% dei casi, contro una media del 22%. Gli investitori dedicano in media circa 4 minuti a una presentazione prima di decidere se incontrarti (DocSend 2026).
+- **La personalizzazione paga**, sempre secondo Storydoc:
+  - nome e logo del destinatario aumentano il coinvolgimento del 29%;
+  - slide adattate a lui del 33%;
+  - le due cose insieme fino al 47%;
+  - una slide "Cosa ci avete detto" in apertura del 31%.
+- **Chiudi con un passo successivo concreto:** le presentazioni che lo fanno ottengono il 22% di incontri in più.
+- **Le prove contano:** casi studio e testimonianze sono le parti più consultate (64% delle sessioni).
+
+## 4. Se il pubblico è un'azienda
+
+- **Proponi un progetto pilota, non solo una prova tecnica:** obiettivi misurabili, ritorno atteso e un dirigente che lo segue.
+- **Racconta perché, cosa e come.** Chi presenta spesso è forte sul "cosa" e debole sul "perché" e sul "come": l'azienda deve credere che sapete consegnare.
+- **Le quattro mosse di Greentown Labs:**
+  1. fai ricerca sull'azienda;
+  2. proponi una visione specifica della collaborazione;
+  3. chiedi il loro parere;
+  4. non attaccarti alla tua proposta, così ascolti davvero.
+- **Attenzione al "teatro dell'innovazione":** aziende che invitano startup solo per farsi vedere. Chiedi presto chi decide e qual è il percorso per arrivare a un contratto.
+
+## 5. Slide e presentazione dal vivo
+
+- **Regola 10/20/30 di Guy Kawasaki:** al massimo 10 slide, 20 minuti, caratteri non sotto i 30 punti.
+- **Un'idea per slide.** Le slide sono la scenografia di quello che dici, non il copione: è un consiglio di Y Combinator.
+- **Due versioni:** una da presentare (poco testo, immagini forti) e una da inviare (che si capisce da sola).
+- **Linguaggio semplice e concreto.** Per Seibel conta più il progresso che l'idea geniale: mostra cosa avete già fatto.
+- **Prepara le obiezioni:**
+  - chi paga;
+  - perché ora;
+  - cosa vi distingue dai concorrenti;
+  - cosa è reale e cosa è ancora da costruire.
+
+## 6. Errori più comuni
+
+- Aprire col prodotto invece che col motivo per cui conta.
+- Gergo tecnico.
+- Più modelli di business proposti insieme.
+- Esagerare con le cifre del mercato invece di stimarle dal basso (Y Combinator).
+- Curriculum irrilevanti.
+- Entusiasmo senza sostanza.
+- Nessuna richiesta finale chiara.
+
+## Lo schema "ideale" che ne risulta
+
+1. Chi siete e cosa fate, in una frase.
+2. Il cambiamento in atto e cosa si rischia.
+3. Il futuro possibile.
+4. Il prodotto, meglio se mostrato dal vivo.
+5. Le prove: risultati, utenti, prototipo funzionante.
+6. Perché voi e perché ora.
+7. Modello di business.
+8. Team.
+9. La richiesta concreta, con il passo successivo.
+
+Dalla 1 alla 5 è la parte che decide tutto; il resto serve a chi è già convinto.
+
+Se vuoi, lo applichiamo a Capito. in due versioni: una per la giuria e una da inviare alle aziende dopo l'evento.
+
+Fonti:
+- [Y Combinator – How to Pitch Your Company (Michael Seibel)](https://www.ycombinator.com/blog/how-to-pitch-your-company/)
+- [Y Combinator – Practical Design: Pitching](https://ycombinator.com/blog/practical-design-pitching)
+- [Sequoia – Writing a Business Plan](https://sequoiacap.com/article/writing-a-business-plan)
+- [Storydoc – The State of Pitch Deck Presentations in 2026](https://www.storydoc.com/blog/pitch-deck-statistics)
+- [DocSend – Pre-seed pitch deck (aggiornato febbraio 2026)](https://www.docsend.com/blog/what-to-include-when-building-your-pre-seed-pitch-deck)
+- [Waveup – Pitch Deck Structure in 2026](https://waveup.com/blog/pitch-deck-structure/)
+- [High Alpha – Salesforce e la struttura di Andy Raskin](https://highalpha.com/the-second-greatest-sales-deck-and-pitch-ive-ever-seen/)
+- [OpenView – Pitch stakes, not pain (Andy Raskin)](https://openviewpartners.com/blog/pitch-stakes-not-pain)
+- [Duarte – Come strutturare una presentazione come una storia](https://www.duarte.com/move-presentation-audience-with-story-techniques-in-presentations/)
+- [Management Consulted – The Pyramid Principle](https://managementconsulted.com/the-pyramid-principle/)
+- [Guy Kawasaki – The 10/20/30 Rule](https://guykawasaki.com/the_102030_rule/)
+- [Greentown Labs – Pitching partnership to corporates](https://greentownlabs.com/?p=32733)
+- [Maddyness – POC vs pilota con le aziende](https://www.maddyness.com/uk/?p=553495)
+- [The Pitch – How startups can win corporate clients](https://thepitch.uk/?p=4487)

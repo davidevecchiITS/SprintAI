@@ -1,0 +1,16 @@
+{
+  "name": "kobi-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kobi sul desktop: la mascotte sopra Windows, con il gestionale in una sua finestra",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0"
+  }
+}
