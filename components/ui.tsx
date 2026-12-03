@@ -27,18 +27,21 @@ export function IntestazionePagina({
 }
 
 export function Riquadro({
+  id,
   titolo,
   azioni,
   children,
   className = "",
 }: {
+  /** id HTML stabile, per chi si aggancia al CRM */
+  id?: string;
   titolo?: ReactNode;
   azioni?: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
   return (
-    <section className={`min-w-0 rounded-xl border border-slate-200 bg-white shadow-sm ${className}`}>
+    <section id={id} className={`min-w-0 rounded-xl border border-slate-200 bg-white shadow-sm ${className}`}>
       {titolo && (
         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
           <h2 className="text-sm font-semibold text-slate-800">{titolo}</h2>

@@ -13,10 +13,10 @@ export default function Posta() {
   return (
     <>
       <IntestazionePagina briciole="Amministrazione" titolo="Posta" sottotitolo={`${elenco.filter((e) => !e.letta).length} da leggere`} />
-      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white shadow-sm">
+      <ul id="posta.elenco" className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white shadow-sm">
         {elenco.map((e) => (
           <li key={e.id}>
-            <Link href={`/posta/${e.id}`} className="flex items-start gap-4 px-5 py-4 hover:bg-slate-50">
+            <Link id={`posta.${e.id}`} href={`/posta/${e.id}`} className="flex items-start gap-4 px-5 py-4 hover:bg-slate-50">
               <span className={`mt-1.5 size-2.5 shrink-0 rounded-full ${e.letta ? "bg-transparent" : "bg-sky-600"}`} aria-hidden />
               <div className="min-w-0 flex-1">
                 <div className="flex justify-between gap-4">

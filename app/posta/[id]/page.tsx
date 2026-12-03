@@ -36,7 +36,7 @@ export default async function DettaglioEmail({ params }: PageProps<"/posta/[id]"
       />
       <div className="grid gap-6 lg:grid-cols-3">
         <Riquadro className="lg:col-span-2">
-          <dl className="mb-4 grid gap-1 border-b border-slate-100 pb-4 text-sm">
+          <dl id="email.intestazione" className="mb-4 grid gap-1 border-b border-slate-100 pb-4 text-sm">
             <div className="flex gap-2">
               <dt className="w-10 text-slate-500">Da</dt>
               <dd className="font-medium break-all">{e.da}</dd>
@@ -52,7 +52,7 @@ export default async function DettaglioEmail({ params }: PageProps<"/posta/[id]"
               </dd>
             </div>
           </dl>
-          <div className="text-sm leading-relaxed whitespace-pre-line text-slate-800">{e.testo}</div>
+          <div id="email.testo" className="text-sm leading-relaxed whitespace-pre-line text-slate-800">{e.testo}</div>
         </Riquadro>
 
         {richiesta && f && (

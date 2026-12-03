@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useId, useState } from "react";
+import { useState } from "react";
 
 import { BarraFido, Bollino, stileBottone } from "@/components/ui";
 import { prezzoProposto, totaliDocumento } from "@/lib/calcoli";
@@ -157,7 +157,6 @@ export function ModuloDdtDaUrl({ dati }: { dati: DatiModuloDdt }) {
 
 export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiModuloDdt; parametri?: ParametriModulo }) {
   const router = useRouter();
-  const idBase = useId();
   const [s, setS] = useState<StatoModulo>(() => statoIniziale(dati, parametri));
   const [confermato, setConfermato] = useState<Ddt | null>(null);
 
@@ -195,7 +194,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
 
   if (confermato) {
     return (
-      <section className="max-w-2xl rounded-xl border border-emerald-200 bg-emerald-50 p-6">
+      <section id="ddt-confermato" className="max-w-2xl rounded-xl border border-emerald-200 bg-emerald-50 p-6">
         <h2 className="text-lg font-semibold text-emerald-900">DDT {confermato.numero} confermato</h2>
         <p className="mt-1 text-sm text-emerald-900">
           {cliente?.ragioneSociale} · consegna {data(confermato.dataConsegna)} · totale {euro(totali.totale)} IVA inclusa.
@@ -304,7 +303,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
         <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3">
             <h2 className="text-sm font-semibold">Righe</h2>
-            <button type="button" onClick={() => setS((x) => ({ ...x, righe: [...x.righe, rigaVuota()] }))} className="text-sm text-sky-700 hover:underline">
+            <button id="ddt-aggiungi-riga" type="button" onClick={() => setS((x) => ({ ...x, righe: [...x.righe, rigaVuota()] }))} className="text-sm text-sky-700 hover:underline">
               + Aggiungi riga
             </button>
           </div>
@@ -453,11 +452,11 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
         </section>
 
         <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <label htmlFor={`${idBase}-note`} className="text-xs font-medium text-slate-600">
+          <label htmlFor="note" className="text-xs font-medium text-slate-600">
             Note
           </label>
           <textarea
-            id={`${idBase}-note`}
+            id="note"
             name="note"
             rows={2}
             value={s.note}
@@ -468,7 +467,7 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
       </div>
 
       <aside className="min-w-0 space-y-6">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Scheda del cliente">
+        <section id="ddt-scheda-cliente" className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm" aria-label="Scheda del cliente">
           {cliente ? (
             <>
               <div className="flex items-start justify-between gap-2">

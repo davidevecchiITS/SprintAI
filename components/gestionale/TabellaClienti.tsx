@@ -73,7 +73,7 @@ export function TabellaClienti({ righe }: { righe: RigaCliente[] }) {
         <p className="ml-auto self-center text-sm text-slate-500">{visibili.length} clienti</p>
       </div>
 
-      <div className="overflow-x-auto">
+      <div id="clienti.elenco" className="overflow-x-auto">
         <table className={t.tabella}>
           <thead className={t.testa}>
             <tr>
