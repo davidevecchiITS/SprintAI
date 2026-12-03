@@ -10,6 +10,9 @@ const { spawn } = require('node:child_process');
 const readline = require('node:readline');
 
 if (!app.requestSingleInstanceLock()) app.quit();
+// la finestra trasparente di Kobi copre tutto lo schermo: senza questo Chromium crede il gestionale "coperto"
+// e non lo disegna (resta bianco finché non ci clicchi). Trovato da Mariano sul portatile della demo.
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 
 // 127.0.0.1 e non localhost: il gestionale ascolta solo su 127.0.0.1, e Windows a volte risolve localhost come ::1
 const CRM = (process.env.KOBI_CRM || 'http://127.0.0.1:3000').replace(/\/$/, '');
@@ -100,13 +103,15 @@ function apriCRM(percorso = '/') {
   }
   crmWin = new BrowserWindow({
     width: 1320, height: 840, title: 'Gestionale · Elettroforniture Lametine', autoHideMenuBar: true, icon: iconaUovo(256),
-    webPreferences: { preload: path.join(__dirname, 'preload-crm.cjs'), contextIsolation: true, sandbox: true },
+    webPreferences: { preload: path.join(__dirname, 'preload-crm.cjs'), contextIsolation: true, sandbox: true, backgroundThrottling: false },
   });
   crmWin.loadURL(CRM + percorso);
   crmWin.webContents.on('did-finish-load', () => crmWin.webContents.insertCSS(CSS_EVIDENZIA));
+  // pagina nuova caricata (non i cambi interni di Next): un fumetto rimasto aperto (guida, pulsanti) non vale più
+  crmWin.webContents.on('did-navigate', () => { chiedi('zitto'); chiedi('torna'); });
   crmWin.webContents.on('did-fail-load', (_e, codice, descr, url) => {
     if (codice === -3) return; // navigazione annullata
-    crmWin.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(`<body style="font:16px system-ui;padding:40px"><h2>Il gestionale non risponde</h2><p>${url}: ${descr}</p><p>Avvialo dalla radice del repo con <b>npm run dev</b> e riapri il gestionale dal menu di Kobi.</p></body>`)}`);
+    crmWin.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(`<body style="font:16px system-ui;padding:40px"><h2>Il gestionale non risponde</h2><p>${url}: ${descr}</p><p>Avvialo dalla radice del repo con <b>npm run demo</b> (o <b>npm run dev</b> mentre si sviluppa) e riapri il gestionale dal menu di Kobi.</p></body>`)}`);
   });
   crmWin.on('closed', () => { crmWin = null; });
 }

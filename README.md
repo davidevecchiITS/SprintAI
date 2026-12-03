@@ -1,14 +1,17 @@
 # Gestionale Elettroforniture Lametine (CRM)
 
-Il CRM della demo di **Kobi** (AI Sprint, 3 dicembre 2026, squadra Fenice). Legge i dati di fantasia in `elettroforniture-lametine/dati/`. Kobi non è dentro il CRM: si aggancia dopo, dall'esterno, tramite i `name` e gli `id` qui sotto.
+Il CRM della demo di **Kobi** (AI Sprint, 3 dicembre 2026, squadra Fenice). Legge i dati di fantasia in `elettroforniture-lametine/dati/`. Kobi è fatto da Davide (`components/mascotte/`, `desktop/`). Nel CRM c'è solo `<KobiGuardiano />` in `app/layout.tsx`, che si attiva quando Kobi è acceso e si aggancia ai `name` e agli `id` qui sotto. Le pagine del CRM non dipendono da Kobi: senza Kobi funzionano uguale.
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
+npm run demo    # per la demo e le prove generali: compila e avvia la versione finale su http://localhost:3000
+npm run dev     # mentre si sviluppa: si ricarica da solo a ogni modifica
 npm run build   # controllo completo: tipi, lint, prerender
 ```
 
-Il gestionale ascolta solo su `127.0.0.1`: si apre da questo PC (http://localhost:3000), non dagli altri della stessa rete. Vale anche per le route `/api/*`. Per avviarlo a mano su un'altra porta: `npx next dev -H 127.0.0.1 -p 3100`.
+**Sul palco si usa `npm run demo`, non `npm run dev`.** La versione finale apre ogni pagina subito, mentre `dev` la compila al primo clic. In più, il riquadro «Casi di prova» in fondo al Nuovo DDT c'è solo con `dev`. Con `demo` un caso si apre dall'indirizzo, per esempio http://localhost:3000/ddt/nuovo?caso=CASO-03. Dopo ogni modifica al codice si rilancia `npm run demo`.
+
+Il gestionale ascolta solo su `127.0.0.1`: si apre da questo PC (http://localhost:3000), non dagli altri della stessa rete. Vale anche per le route `/api/*`. Per avviarlo a mano su un'altra porta: `npx next start -H 127.0.0.1 -p 3100` dopo `npm run build`.
 
 Next.js 16.5 (App Router, Cache Components, Turbopack) · React 19 · TypeScript strict · Tailwind CSS 4. Nessun database e nessun log: i dati si leggono dai JSON e basta. Nessuna dipendenza da internet: niente font remoti.
 
@@ -39,7 +42,7 @@ lib/formato.ts            euro, date e giorni in italiano
 
 In `manuale/` c'è la guida del gestionale per il RAG di Kobi: una funzione per file, con i passi legati agli id qui sotto. Vedi `manuale/README.md`.
 
-## Agganci per Kobi (HTML normale, nessun codice di Kobi nel CRM)
+## Agganci per Kobi (HTML normale: name e id stabili)
 
 I `name` dei campi sono gli stessi percorsi usati dalle regole del Guardiano (`campo` in `scripts/regole.mjs`), così un documento si ricostruisce leggendo il modulo.
 
@@ -47,6 +50,7 @@ I `name` dei campi sono gli stessi percorsi usati dalle regole del Guardiano (`c
 - nascosti: `tipo` = `DDT`, `clienteId`, `operatoreRuolo`, `dataDocumento`, `numero`
 - visibili: `cliente` (valore = codice, per esempio `CL001`), `causale` (`vendita`, `reso`, `conto_visione`), `dataConsegna` (AAAA-MM-GG), `note`
 - righe: `righe[0].codice`, `righe[0].qta`, `righe[0].um`, `righe[0].prezzo`, `righe[0].scontoExtraPct` (contate da 0); il totale è in `#totale`
+- numeri nelle caselle all'italiana: virgola per i decimali, punto per le migliaia (`9,16`, `1.000`, `1.234,50`). Si leggono con `leggiNumero` e si scrivono con `scriviNumero`, tutti e due in `lib/calcoli.ts`. `9.16` non è un numero valido: la casella diventa rossa e la conferma si blocca
 - altri elementi: `#ddt-aggiungi-riga`, `#ddt-scheda-cliente` (zona, giri, chiusure, fido), `#ddt-confermato` (messaggio dopo la conferma)
 - il modulo si costruisce nel browser (legge `?cliente=`, `?caso=`, `?data=`): i suoi elementi non sono nell'HTML del server
 
