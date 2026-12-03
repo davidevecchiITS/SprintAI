@@ -62,10 +62,20 @@ async function aspettaElemento(id, ms = 2500) {
   return null;
 }
 
-// la guida passo per passo: passi = id o name degli elementi, come nel manuale (li restituisce /api/ask)
-export async function guidaPassi(passi, titolo = '') {
+// la guida passo per passo: passi = id o name degli elementi, come nel manuale (li restituisce /api/ask);
+// schermata = la pagina dove stanno (r.schermata): se il primo passo non è qui, Kobi ci porta prima lì
+export async function guidaPassi(passi, titolo = '', schermata = null) {
   const kobi = window.kobi;
   if (!kobi || !passi || !passi.length) return;
+  if (schermata && !trova(passi[0]) && location.pathname !== schermata) {
+    const voce = document.querySelector(`a[href="${CSS.escape(schermata)}"]`);
+    if (voce) voce.click(); // la voce di menu: il gestionale cambia pagina senza ricaricare, la guida continua
+    else { // altrimenti si ricarica: la guida riparte all'arrivo (KobiGuardiano la ritrova in sessionStorage)
+      sessionStorage.setItem('kobi-guida', JSON.stringify({ passi, titolo }));
+      location.assign(schermata);
+      return;
+    }
+  }
   for (let i = 0; i < passi.length; i++) {
     const el = await aspettaElemento(passi[i]);
     if (!el) continue; // un passo che non c'è in questa pagina: si salta
@@ -90,7 +100,7 @@ export async function chiediAKobi(testo) {
   const base = { stato: r.stato || 'parla', indica: r.indica || null, testo: r.testo };
   if (r.passi && r.passi.length) {
     const scelta = await kobi.esegui({ ...base, pulsanti: [{ id: 'guida', etichetta: 'Fammi vedere', primario: true }, { id: 'no', etichetta: 'Grazie' }] });
-    if (scelta === 'guida') await guidaPassi(r.passi);
+    if (scelta === 'guida') await guidaPassi(r.passi, '', r.schermata || null);
   } else kobi.esegui(base);
 }
 
@@ -98,6 +108,12 @@ export default function KobiGuardiano({ dati }) {
   useEffect(() => {
     window.kobiGuida = guidaPassi;
     window.kobiChiedi = chiediAKobi;
+    // una guida lasciata a metà da un cambio pagina: riparte qui
+    const sospesa = sessionStorage.getItem('kobi-guida');
+    if (sospesa && window.kobi) {
+      sessionStorage.removeItem('kobi-guida');
+      try { const g = JSON.parse(sospesa); setTimeout(() => guidaPassi(g.passi, g.titolo), 600); } catch { /* niente */ }
+    }
     const avvisati = new Set(); // con un semplice avviso, la seconda conferma passa anche senza pulsanti
 
     // un problema alla volta: Kobi lo indica e chiede che cosa fare
