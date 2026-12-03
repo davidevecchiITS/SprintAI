@@ -49,8 +49,41 @@ function riempi(el, v) {
   el.dispatchEvent(new Event(el instanceof HTMLSelectElement ? 'change' : 'input', { bubbles: true }));
 }
 
+// il nome che l'utente vede: l'etichetta del campo, il testo del pulsante o della voce di menu
+function etichetta(el) {
+  const l = el.labels && el.labels[0];
+  const t = (l && l.textContent) || el.getAttribute('aria-label') || el.getAttribute('title')
+    || (/^(A|BUTTON)$/.test(el.tagName) ? el.textContent : '') || el.getAttribute('placeholder') || el.name || el.id;
+  return String(t).replace(/\s+/g, ' ').trim();
+}
+const trova = (id) => document.querySelector(`[name="${CSS.escape(id)}"]`) || document.getElementById(id);
+async function aspettaElemento(id, ms = 2500) {
+  for (let t = 0; t < ms; t += 100) { const el = trova(id); if (el) return el; await pausa(100); }
+  return null;
+}
+
+// la guida passo per passo: passi = id o name degli elementi, come nel manuale (li restituisce /api/ask)
+export async function guidaPassi(passi, titolo = '') {
+  const kobi = window.kobi;
+  if (!kobi || !passi || !passi.length) return;
+  for (let i = 0; i < passi.length; i++) {
+    const el = await aspettaElemento(passi[i]);
+    if (!el) continue; // un passo che non c'è in questa pagina: si salta
+    const ultimo = i === passi.length - 1;
+    const naviga = el.tagName === 'A'; // una voce di menu: «Avanti» la apre
+    const testo = `${i === 0 && titolo ? `${titolo}\n` : ''}Passo ${i + 1} di ${passi.length}: ${naviga ? 'apri ' : ''}${etichetta(el)}.`;
+    const pulsanti = [{ id: 'avanti', etichetta: ultimo ? 'Fatto' : naviga ? 'Apri' : 'Avanti', primario: true }];
+    if (!ultimo) pulsanti.push({ id: 'basta', etichetta: 'Basta così' });
+    const scelta = await kobi.esegui({ stato: 'parla', indica: passi[i], testo, pulsanti });
+    if (scelta !== 'avanti') break;
+    if (naviga) el.click();
+  }
+  kobi.torna();
+}
+
 export default function KobiGuardiano({ dati }) {
   useEffect(() => {
+    window.kobiGuida = guidaPassi;
     const avvisati = new Set(); // con un semplice avviso, la seconda conferma passa anche senza pulsanti
 
     // un problema alla volta: Kobi lo indica e chiede che cosa fare
@@ -128,7 +161,7 @@ export default function KobiGuardiano({ dati }) {
       guida(form, esito).catch((err) => console.error('[kobi]', err));
     }
     window.addEventListener('submit', onSubmit, true); // in cattura: prima del gestionale
-    return () => window.removeEventListener('submit', onSubmit, true);
+    return () => { window.removeEventListener('submit', onSubmit, true); delete window.kobiGuida; };
   }, [dati]);
   return null;
 }
