@@ -35,14 +35,14 @@ export default async function SchedaCliente({ params }: PageProps<"/clienti/[id]
         titolo={c.ragioneSociale}
         sottotitolo={`${c.tipo} · ${c.citta} · codice ${c.id}`}
         azioni={
-          <Link href={`/ddt/nuovo?cliente=${c.id}`} className={stileBottone.primario}>
+          <Link id="scheda.nuovo-ddt" href={`/ddt/nuovo?cliente=${c.id}`} className={stileBottone.primario}>
             Nuovo DDT per questo cliente
           </Link>
         }
       />
 
       {c.scaduto > 0 && (
-        <div role="alert" className="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-5 py-3 text-sm text-red-800">
+        <div id="scheda.fatture-scadute" role="alert" className="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-5 py-3 text-sm text-red-800">
           <span className="size-3 shrink-0 rounded-full bg-red-600" aria-hidden />
           <p>
             <strong>Fatture scadute: {euro(c.scaduto)}.</strong> Prima di aprire nuove forniture senti la responsabile commerciale.
@@ -51,7 +51,7 @@ export default async function SchedaCliente({ params }: PageProps<"/clienti/[id]
       )}
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Riquadro titolo="Fido ed esposizione">
+        <Riquadro id="scheda.fido" titolo="Fido ed esposizione">
           <BarraFido esposizione={c.esposizione} fido={c.fido} />
           <dl className="mt-4 grid grid-cols-2 gap-4">
             <Dato etichetta="Fido">{euro(c.fido)}</Dato>
@@ -61,7 +61,7 @@ export default async function SchedaCliente({ params }: PageProps<"/clienti/[id]
           </dl>
         </Riquadro>
 
-        <Riquadro titolo="Consegna">
+        <Riquadro id="scheda.consegna" titolo="Consegna">
           <dl className="grid grid-cols-2 gap-4">
             <Dato etichetta="Zona">
               {c.zona} · {zona.nome}
@@ -77,7 +77,7 @@ export default async function SchedaCliente({ params }: PageProps<"/clienti/[id]
           </dl>
         </Riquadro>
 
-        <Riquadro titolo="Condizioni e referente">
+        <Riquadro id="scheda.condizioni" titolo="Condizioni e referente">
           <dl className="grid grid-cols-2 gap-4">
             <Dato etichetta="Sconto concordato">{c.scontoConcordatoPct}%</Dato>
             <Dato etichetta="Pagamento">{c.pagamento}</Dato>
@@ -95,7 +95,7 @@ export default async function SchedaCliente({ params }: PageProps<"/clienti/[id]
           {c.note && <p className="mt-4 rounded-md bg-slate-50 p-3 text-sm text-slate-700">{c.note}</p>}
         </Riquadro>
 
-        <Riquadro titolo="Consumo medio mensile" className="lg:col-span-2">
+        <Riquadro id="scheda.consumi" titolo="Consumo medio mensile" className="lg:col-span-2">
           {consumi.length === 0 ? (
             <p className="text-sm text-slate-500">Nessuno storico.</p>
           ) : (
@@ -122,7 +122,7 @@ export default async function SchedaCliente({ params }: PageProps<"/clienti/[id]
           )}
         </Riquadro>
 
-        <Riquadro titolo="Opportunità">
+        <Riquadro id="scheda.opportunita" titolo="Opportunità">
           {c.opportunita.length === 0 ? (
             <p className="text-sm text-slate-500">Nessuna opportunità aperta.</p>
           ) : (
@@ -140,7 +140,7 @@ export default async function SchedaCliente({ params }: PageProps<"/clienti/[id]
           )}
         </Riquadro>
 
-        <Riquadro titolo="Attività" className="lg:col-span-2">
+        <Riquadro id="scheda.attivita" titolo="Attività" className="lg:col-span-2">
           {c.attivita.length === 0 ? (
             <p className="text-sm text-slate-500">Nessuna attività registrata.</p>
           ) : (
@@ -159,7 +159,7 @@ export default async function SchedaCliente({ params }: PageProps<"/clienti/[id]
           )}
         </Riquadro>
 
-        <Riquadro titolo="DDT recenti">
+        <Riquadro id="scheda.ddt" titolo="DDT recenti">
           {ddt.length === 0 ? (
             <p className="text-sm text-slate-500">Nessun DDT recente.</p>
           ) : (

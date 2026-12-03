@@ -14,9 +14,9 @@ export default function Fornitori() {
         titolo="Fornitori"
         sottotitolo="L'IBAN di un fornitore si cambia solo dopo una telefonata al numero in anagrafica: vedi la procedura «Sicurezza dei pagamenti»."
       />
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div id="fornitori.elenco" className="grid gap-6 lg:grid-cols-2">
         {fornitori.map((f) => (
-          <Riquadro key={f.id} titolo={f.ragioneSociale} azioni={<span className="text-xs text-slate-500">{f.id}</span>}>
+          <Riquadro key={f.id} id={`fornitore.${f.id}`} titolo={f.ragioneSociale} azioni={<span className="text-xs text-slate-500">{f.id}</span>}>
             <dl className="grid grid-cols-2 gap-4">
               <Dato etichetta="Categoria">{f.categoria}</Dato>
               <Dato etichetta="Sede">{f.citta}</Dato>

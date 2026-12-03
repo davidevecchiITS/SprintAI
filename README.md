@@ -33,6 +33,10 @@ lib/calcoli.ts            prezzo proposto (listino meno sconto concordato) e tot
 lib/formato.ts            euro, date e giorni in italiano
 ```
 
+## Manuale
+
+In `manuale/` c'è la guida del gestionale per il RAG di Kobi: una funzione per file, con i passi legati agli id qui sotto. Vedi `manuale/README.md`.
+
 ## Agganci per Kobi (HTML normale, nessun codice di Kobi nel CRM)
 
 I `name` dei campi sono gli stessi percorsi usati dalle regole del Guardiano (`campo` in `scripts/regole.mjs`), così un documento si ricostruisce leggendo il modulo.
@@ -41,9 +45,17 @@ I `name` dei campi sono gli stessi percorsi usati dalle regole del Guardiano (`c
 - nascosti: `tipo` = `DDT`, `clienteId`, `operatoreRuolo`, `dataDocumento`, `numero`
 - visibili: `cliente` (valore = codice, per esempio `CL001`), `causale` (`vendita`, `reso`, `conto_visione`), `dataConsegna` (AAAA-MM-GG), `note`
 - righe: `righe[0].codice`, `righe[0].qta`, `righe[0].um`, `righe[0].prezzo`, `righe[0].scontoExtraPct` (contate da 0); il totale è in `#totale`
+- altri elementi: `#ddt-aggiungi-riga`, `#ddt-scheda-cliente` (zona, giri, chiusure, fido), `#ddt-confermato` (messaggio dopo la conferma)
+- il modulo si costruisce nel browser (legge `?cliente=`, `?caso=`, `?data=`): i suoi elementi non sono nell'HTML del server
 
 **Modifica IBAN** (Posta, CASO-09): `<form id="iban-form">`, pulsante `#iban-conferma`
-- `tipo` = `MODIFICA_IBAN`, `operatoreRuolo`, `fornitoreId`, `nuovoIban`, `nuovoIntestatario`, `verificaTelefonica` (checkbox), `email.da`, `email.oggetto`, `email.testo`
+- `tipo` = `MODIFICA_IBAN`, `operatoreRuolo`, `fornitoreId`, `nuovoIban`, `nuovoIntestatario`, `verificaTelefonica` (checkbox), `email.da`, `email.oggetto`, `email.testo`; dopo l'invio `#iban-registrata`
+
+**Posta**: `#posta.elenco`, ogni email `#posta.<id>` (per esempio `#posta.email-iban`), nel dettaglio `#email.intestazione` e `#email.testo`
+
+**Clienti**: ricerca `#cerca-cliente`, elenco `#clienti.elenco`; nella scheda `#scheda.fatture-scadute` (solo se ci sono), `#scheda.fido`, `#scheda.consegna`, `#scheda.condizioni`, `#scheda.consumi`, `#scheda.opportunita`, `#scheda.attivita`, `#scheda.ddt`, `#scheda.nuovo-ddt`
+
+**Fornitori**: `#fornitori.elenco`, ogni fornitore `#fornitore.F01` …
 
 **Calendario**: `#calendario.mese`, `#calendario.mese-precedente`, `#calendario.mese-successivo`, ogni giorno `#calendario.giorno-AAAA-MM-GG` (per esempio `#calendario.giorno-2026-12-08`), `#calendario.dettaglio`, `#calendario.nuovo-ddt`, `#calendario.zone`
 

@@ -33,7 +33,7 @@ export function ModuloCambioIban({
 
   if (inviata) {
     return (
-      <section className="h-fit rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900">
+      <section id="iban-registrata" className="h-fit rounded-xl border border-amber-300 bg-amber-50 p-5 text-sm text-amber-900">
         <h2 className="font-semibold">Richiesta di modifica registrata</h2>
         <p className="mt-1">
           L&apos;IBAN in anagrafica non cambia finché non approvano: {approvatori.join(" e ")}.
