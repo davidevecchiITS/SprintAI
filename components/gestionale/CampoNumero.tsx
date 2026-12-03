@@ -1,17 +1,17 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import { stileCampo, stileEtichetta } from "@/components/ui";
-import { leggiNumero, scriviNumero } from "@/lib/calcoli";
+import { leggiNumero, puntoAlPostoDellaVirgola, scriviNumero } from "@/lib/calcoli";
 
 /**
  * Casella per numeri, pensata per chi scrive in fretta:
  * - è una casella di testo con tastierino numerico: niente frecce, niente rotellina che cambia il valore;
- * - accetta la virgola italiana ("9,16") e il punto ("9.16");
+ * - numeri all'italiana: virgola per i decimali ("9,16"), punto per le migliaia ("1.000"); vedi leggiNumero;
  * - al clic seleziona tutto, così si scrive sopra il valore invece di aggiungere cifre ("9" non diventa "90");
- * - con `decimali`, uscendo dalla casella riscrive il numero per intero ("90" → "90,00");
- * - se il testo non è un numero, bordo rosso e messaggio sotto.
+ * - uscendo dalla casella riscrive il numero come l'ha capito: "1500" → "1.500", e con `decimali` per intero ("90" → "90,00");
+ * - se il testo non è un numero, bordo rosso e messaggio sotto; per "9.16" dice di usare la virgola.
  * `id` e `name` coincidono: chi si aggancia al CRM trova la casella con [name="…"] o #… .
  */
 export function CampoNumero({
@@ -41,11 +41,20 @@ export function CampoNumero({
   const vuoto = valore.trim() === "";
   const errore =
     !vuoto && n === null
-      ? "Scrivi solo un numero, per esempio 9,16"
+      ? puntoAlPostoDellaVirgola(valore)
+        ? "Per i decimali usa la virgola, per esempio 9,16 (il punto è per le migliaia: 1.000)"
+        : "Scrivi solo un numero, per esempio 9,16"
       : n !== null && max !== undefined && n > max
         ? `Al massimo ${max}`
         : null;
   const idAiuto = `${id}-aiuto`;
+
+  // Un numero sbagliato blocca la conferma del modulo, come una casella obbligatoria vuota:
+  // il DDT non parte con "9.16" letto come zero dal gestionale e come altro da chi lo controlla.
+  const casella = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    casella.current?.setCustomValidity(errore ?? "");
+  }, [errore]);
 
   return (
     <div>
@@ -54,6 +63,7 @@ export function CampoNumero({
       </label>
       <div className="relative">
         <input
+          ref={casella}
           id={id}
           name={id}
           type="text"
@@ -67,10 +77,9 @@ export function CampoNumero({
           onFocus={(e) => e.currentTarget.select()}
           onChange={(e) => onCambia(e.target.value)}
           onBlur={() => {
-            if (decimali !== undefined && n !== null) {
-              const riscritto = scriviNumero(n, decimali);
-              if (riscritto !== valore) onCambia(riscritto);
-            }
+            if (n === null) return;
+            const riscritto = scriviNumero(n, decimali);
+            if (riscritto !== valore) onCambia(riscritto);
           }}
           className={`${stileCampo} cifre text-right text-lg font-semibold ${suffisso ? "pr-11" : ""}`}
         />
