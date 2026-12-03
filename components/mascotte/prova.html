@@ -110,7 +110,12 @@
 import { createKobi, STATI } from './engine.js';
 
 const q = new URLSearchParams(location.search);
-const kobi = createKobi({ personaggio: q.get('personaggio') || undefined, schiusa: q.has('schiusa') });
+const kobi = createKobi({
+  personaggio: q.get('personaggio') || undefined,
+  schiusa: q.has('schiusa'),
+  // la chat dell'HUD: nel gestionale risponde l'IA (/api/ask); qui una risposta di prova
+  onDomanda: ({ testo }) => setTimeout(() => kobi.esegui({ stato: 'parla', testo: `[prova] Mi hai chiesto: «${testo}». Qui risponde l'IA del gestionale.` }), 1500),
+});
 const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // testi presi da elettroforniture-lametine/dati/casi.json (CASO-03 e CASO-09); quelli di reso e fuori dominio sono di prova

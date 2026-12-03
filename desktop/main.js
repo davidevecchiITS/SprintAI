@@ -184,6 +184,24 @@ ipcMain.on('risposta', (_e, id, valore) => { const ok = attese.get(id); if (ok) 
 ipcMain.on('campo', (_e, cosa, id, tipo) => suCampo(cosa, id, tipo));
 ipcMain.handle('rettangolo', (_e, id) => rettangoloCampo(id, false));
 ipcMain.on('azione', (_e, id) => { if (id === 'gestionale') apriCRM('/'); });
+// la chat scritta: se il gestionale è aperto risponde lui (sa che pagina hai davanti), altrimenti chiediamo noi a /api/ask
+ipcMain.on('domanda', async (_e, testo) => {
+  const q = JSON.stringify(String(testo));
+  if (crmWin && !crmWin.isDestroyed()) {
+    const ok = await crmWin.webContents.executeJavaScript(
+      `typeof window.kobiChiedi === 'function' ? (window.kobiChiedi(${q}), true) : false`, true).catch(() => false);
+    if (ok) return;
+  }
+  try {
+    const r = await fetch(`${CRM}/api/ask`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ domanda: String(testo) }) });
+    if (!r.ok) throw new Error(String(r.status));
+    const j = await r.json();
+    chiedi('esegui', [{ stato: j.stato || 'parla', testo: j.testo || j.risposta || 'Non lo trovo nelle procedure.' }]);
+  } catch (err) {
+    log('domanda: errore', String(err));
+    chiedi('esegui', [{ stato: 'parla', testo: "Non riesco a raggiungere l'IA: il gestionale è acceso? Aprilo dal mio menu." }]);
+  }
+});
 // "Brucialo": il file va nel Cestino di Windows, da cui si recupera
 ipcMain.handle('cestina', async (_e, percorso) => {
   try {

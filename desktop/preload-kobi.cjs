@@ -5,6 +5,7 @@ contextBridge.exposeInMainWorld('desk', {
   interattivo: (on) => ipcRenderer.send('interattivo', !!on), // il mouse è su qualcosa di cliccabile
   zona: (z) => ipcRenderer.send('zona', z), // dove sta Kobi (lì i clic e i file non passano sotto)
   azione: (id) => ipcRenderer.send('azione', id), // voce dell'HUD
+  domanda: (testo) => ipcRenderer.send('domanda', testo), // la chat scritta: risponde l'IA del gestionale
   campo: (cosa, id, tipo) => ipcRenderer.send('campo', cosa, id, tipo), // evidenzia / togli / scorri nel gestionale
   rettangolo: (id) => ipcRenderer.invoke('rettangolo', id), // dove sta un campo del gestionale
   cestina: (file) => ipcRenderer.invoke('cestina', webUtils.getPathForFile(file)), // "Brucialo": nel Cestino

@@ -13,6 +13,7 @@ import { PERSONAGGI } from './personaggi.js';
 import { creaFumetto } from './fumetto.js';
 import { creaUovo, creaScintille, pulcinoInSchiusa, SCHIUSA, UOVO_DX } from './schiusa.js';
 import { creaHud, creaCarta, VOCI_HUD, VOCI_FILE, STILE_HUD } from './hud.js';
+import { creaChat, STILE_CHAT } from './chat.js';
 
 export const STATI = ['riposo', 'ascolta', 'pensa', 'parla', 'felice', 'allerta', 'avviso', 'dorme'];
 const ALIAS = {
@@ -90,6 +91,7 @@ export function createKobi(opzioni = {}) {
     voci: VOCI_HUD, // le voci dell'HUD ad arco che si apre cliccando Kobi
     onAzione: null, // (detail: { id }) quando si sceglie una voce dell'HUD; c'è anche l'evento window «kobi:azione»
     onFile: null, // (detail: { azione: 'analizza' | 'elimina', file }) quando gli consegni un file; evento «kobi:file»
+    onDomanda: null, // (detail: { testo }) la domanda scritta nella chat dell'HUD; senza, «Scrivi a Kobi» manda solo kobi:azione
     ...opzioni,
   };
   const { damp, clamp, lerp } = THREE.MathUtils;
@@ -99,7 +101,7 @@ export function createKobi(opzioni = {}) {
   if (!document.getElementById('kobi-stile')) {
     const st = document.createElement('style');
     st.id = 'kobi-stile';
-    st.textContent = STILE + STILE_HUD;
+    st.textContent = STILE + STILE_HUD + STILE_CHAT;
     document.head.append(st);
   }
   const canvas = document.createElement('canvas');
@@ -256,7 +258,7 @@ export function createKobi(opzioni = {}) {
   const COL_FUOCO = FUOCO.norm.map((h) => new THREE.Color(h));
   let hudModo = null, carta = null, rogo = null, fileDrag = null;
   function emetti(tipo, detail) {
-    const cb = tipo === 'azione' ? o.onAzione : o.onFile;
+    const cb = { azione: o.onAzione, file: o.onFile, domanda: o.onDomanda }[tipo];
     try { cb?.(detail); } catch (err) { console.error('[kobi]', err); }
     window.dispatchEvent(new CustomEvent(`kobi:${tipo}`, { detail }));
   }
@@ -285,9 +287,12 @@ export function createKobi(opzioni = {}) {
     hud.chiudi();
     if (modo === 'file') return decidiFile(id);
     if (id === 'personaggio') { const { cx, cy } = centroKobi(); apriMenu(cx - 220, cy - 140); stato('riposo'); return; }
+    if (id === 'chat' && o.onDomanda) { const t = pg.top(); chat.apri(sx(t.x), sy(t.y), view.w); stato('ascolta'); return; }
     if (id !== 'chat' && id !== 'voce') stato('riposo'); // chat e voce: resta in ascolto
     emetti('azione', { id });
   }
+  // la chat scritta: la domanda va a chi monta Kobi (o.onDomanda), Kobi intanto pensa
+  const chat = creaChat({ zIndex: o.zIndex + 3, onInvia: (testo) => { stato('pensa'); emetti('domanda', { testo }); } });
   // un file lasciato su Kobi: lo tiene sopra la testa e chiede che cosa farne
   function riceviFile(file) {
     zitto();
@@ -610,7 +615,7 @@ export function createKobi(opzioni = {}) {
     }
     if (!press) setHover(hit(e.clientX, e.clientY));
     else setHover(true);
-    aggiornaInterattivo(e.target && e.target.closest && e.target.closest('.kobi-hud-btn, .kobi-fumetto, .kobi-menu'));
+    aggiornaInterattivo(e.target && e.target.closest && e.target.closest('.kobi-hud-btn, .kobi-fumetto, .kobi-menu, .kobi-chat'));
   };
   // sul desktop la finestra di Kobi lascia passare i clic: l'app deve sapere quando il mouse è su qualcosa di cliccabile
   let interattivo = false;
@@ -648,6 +653,7 @@ export function createKobi(opzioni = {}) {
   const onDocDown = (e) => {
     if (!menu.hidden && !menu.contains(e.target)) chiudiMenu();
     if (hud.aperto && !hud.contiene(e.target) && e.target !== canvas) chiudiHud();
+    if (chat.aperta && !chat.contiene(e.target) && e.target !== canvas) { chat.chiudi(); if (S.umore === 'ascolta') stato('riposo'); }
   };
   // un file trascinato sopra la pagina: Kobi lo guarda quando si avvicina, lo prende se lo lasci su di lui
   const haFile = (e) => !!e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
@@ -917,6 +923,7 @@ export function createKobi(opzioni = {}) {
     window.removeEventListener('drop', onDrop, true);
     document.removeEventListener('pointerdown', onDocDown, true);
     hud.distruggi();
+    chat.distruggi();
     if (carta) carta.el.remove();
     if (rogo) rogo.c.el.remove();
     if (volo) { volo.risolvi(false); volo = null; }

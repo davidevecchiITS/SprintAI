@@ -32,8 +32,7 @@ setInterval(async () => {
 // ---------------------------------------------------------------- la mascotte
 const PROSSIMAMENTE = {
   ritaglio: 'Il ritaglio dello schermo arriva presto: per ora trascinami un file.',
-  chat: 'La chat scritta arriva presto: per ora chiedimi dal gestionale.',
-  voce: 'Il microfono arriva presto.',
+  voce: 'Il microfono arriva presto: per ora scrivimi.',
 };
 const kobi = createKobi({
   altezza: 120,
@@ -42,6 +41,7 @@ const kobi = createKobi({
   voci: [...VOCI_HUD, { id: 'gestionale', etichetta: 'Apri il gestionale', icona: 'documento' }],
   onInterattivo: (on) => desk.interattivo(on),
   onZona: (z) => desk.zona(z),
+  onDomanda: ({ testo }) => desk.domanda(testo),
   onAzione: ({ id }) => {
     desk.azione(id);
     if (PROSSIMAMENTE[id]) kobi.dici(PROSSIMAMENTE[id]);
