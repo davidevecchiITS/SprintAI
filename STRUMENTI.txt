@@ -49,12 +49,20 @@ attraverso Claude Code (vedi punto 5).
 
 3. APPLICAZIONE
 
-- Next.js e React - licenza MIT
-  Il gestionale finto (il CRM di Elettroforniture Lametine) e il server con
-  le API /api/ask, /api/spiega e /api/analizza.
+- Next.js 16.5.0 - licenza MIT (App Router, Cache Components, Turbopack)
+  Il gestionale finto, cioe' il CRM di Elettroforniture Lametine: clienti,
+  DDT, calendario delle consegne, listino, fornitori e posta. E' anche il
+  server con le API /api/ask, /api/spiega e /api/analizza.
+- React 19.3.1 e React DOM 19.3.1 - licenza MIT
+- Tailwind CSS 4.3.3 - licenza MIT: lo stile delle pagine.
+- TypeScript 5.9.3 (Apache 2.0) ed ESLint 10.16.0 con eslint-config-next
+  16.5.0 (MIT): controllo del codice durante lo sviluppo.
+  Il gestionale non ha database, font remoti o altre dipendenze mentre gira.
+  Avvio: npm install, poi npm run dev.
 
-- Node.js - licenza MIT
-  Esegue il server, il modulo IA e le regole del Guardiano.
+- Node.js 26.14 - licenza MIT
+  Sviluppo e build del gestionale; esegue il server, il modulo IA e le
+  regole del Guardiano.
   Il modulo IA (lib/ia/ia.mjs e kobi-client.js) non ha dipendenze esterne:
   parla con llama-server e con il kit RAG via HTTP.
 
@@ -69,8 +77,9 @@ attraverso Claude Code (vedi punto 5).
   errori nel DDT e il finto cambio IBAN. verifica.mjs le prova sugli 11 casi.
 
 - La mascotte 3D (components/mascotte/)
-  - Three.js 0.187.0 (MIT): nel gestionale arriva da npm; la pagina di prova
-    components/mascotte/prova.html lo carica dalla CDN jsDelivr.
+  - Three.js 0.187.0 (MIT): la pagina di prova components/mascotte/prova.html
+    lo carica dalla CDN jsDelivr. Nel gestionale arrivera' da npm quando la
+    mascotte verra' agganciata (per ora il gestionale esce senza Kobi).
   - React: componente Mascotte.jsx ('use client').
   - Shader GLSL scritti da noi per il fuoco. Modelli, texture e animazioni
     sono generati dal codice: nessun file 3D, nessuna immagine esterna,
