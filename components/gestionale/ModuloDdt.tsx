@@ -513,7 +513,9 @@ export function ModuloDdt({ dati, parametri = NESSUN_PARAMETRO }: { dati: DatiMo
           <p className="mt-2 text-center text-xs text-slate-500">Operatore: {dati.etichettaRuolo}</p>
         </section>
 
-        {dati.casi.length > 0 && (
+        {/* Solo mentre si sviluppa (npm run dev): sul palco (npm run demo) la giuria non vede i casi di prova.
+            Un caso si apre comunque dall'indirizzo, per esempio /ddt/nuovo?caso=CASO-03. */}
+        {process.env.NODE_ENV === "development" && dati.casi.length > 0 && (
           <details className="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-600">
             <summary className="cursor-pointer font-medium">Casi di prova</summary>
             <ul className="mt-2 space-y-1">
