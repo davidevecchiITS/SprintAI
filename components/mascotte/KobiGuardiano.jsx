@@ -7,7 +7,7 @@
 // I dati (listino, clienti, calendario…) arrivano dal layout, che è un componente server: <KobiGuardiano dati={datiGuardiano} />
 import { useEffect } from 'react';
 import { controlla } from '@/elettroforniture-lametine/scripts/regole.mjs';
-import { leggiNumero } from '@/lib/calcoli';
+import { leggiNumero, scriviNumero } from '@/lib/calcoli';
 import { chiedi as chiediIA, spiegaProblemi } from '@/lib/ia/kobi-client';
 
 // lo stesso lettore di numeri del gestionale ("9,16", "9.16"…): le regole vedono esattamente quello che il gestionale salva
@@ -126,7 +126,9 @@ export default function KobiGuardiano({ dati }) {
       attesa = false;
 
       if (scelta === 'correggi') {
-        riempi(campo(form, p.campo), p.suggerimento);
+        // come scrive il gestionale: virgola per i decimali ("91,58"), interi senza decimali; date e codici così come sono
+        const v = p.suggerimento;
+        riempi(campo(form, p.campo), typeof v === 'number' ? (Number.isInteger(v) ? String(v) : scriviNumero(v, 2)) : v);
         await pausa(120); // React aggiorna lo stato (e per il codice anche U.M. e prezzo)
         const nuovo = controlla(leggi(form), dati);
         if (nuovo.esito === 'ok') {
