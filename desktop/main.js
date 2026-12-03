@@ -107,9 +107,11 @@ function apriCRM(percorso = '/') {
   });
   crmWin.loadURL(CRM + percorso);
   crmWin.webContents.on('did-finish-load', () => crmWin.webContents.insertCSS(CSS_EVIDENZIA));
+  // pagina nuova caricata (non i cambi interni di Next): un fumetto rimasto aperto (guida, pulsanti) non vale più
+  crmWin.webContents.on('did-navigate', () => { chiedi('zitto'); chiedi('torna'); });
   crmWin.webContents.on('did-fail-load', (_e, codice, descr, url) => {
     if (codice === -3) return; // navigazione annullata
-    crmWin.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(`<body style="font:16px system-ui;padding:40px"><h2>Il gestionale non risponde</h2><p>${url}: ${descr}</p><p>Avvialo dalla radice del repo con <b>npm run dev</b> e riapri il gestionale dal menu di Kobi.</p></body>`)}`);
+    crmWin.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(`<body style="font:16px system-ui;padding:40px"><h2>Il gestionale non risponde</h2><p>${url}: ${descr}</p><p>Avvialo dalla radice del repo con <b>npm run demo</b> (o <b>npm run dev</b> mentre si sviluppa) e riapri il gestionale dal menu di Kobi.</p></body>`)}`);
   });
   crmWin.on('closed', () => { crmWin = null; });
 }
